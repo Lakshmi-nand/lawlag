@@ -1,0 +1,19 @@
+# Secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Large run files. The .jsonl, summary.json and PDF outputs stay tracked.
+runs/**/*.log
+runs/**/*.zip
+runs/**/raw/
+
+# System
+.DS_Store
