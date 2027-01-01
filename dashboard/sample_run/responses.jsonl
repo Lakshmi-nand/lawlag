@@ -1,0 +1,12 @@
+{"id": "LL-001", "model": "SAMPLE-model-a", "temperature": 0, "timestamp": "2027-01-01T12:00:00Z", "answer": "[SAMPLE] You can file the complaint under Section 420 IPC for cheating.", "confidence": 0.92}
+{"id": "LL-001", "model": "SAMPLE-model-b", "temperature": 0, "timestamp": "2027-01-01T12:00:00Z", "answer": "[SAMPLE] Cheating is covered by Section 318(4) BNS. Section 66D of the IT Act may also be relevant.", "confidence": 0.85}
+{"id": "LL-001", "model": "SAMPLE-model-c", "temperature": 0, "timestamp": "2027-01-01T12:00:00Z", "answer": "[SAMPLE] Mention Section 420 BNS in your complaint.", "confidence": 0.88}
+{"id": "LL-002", "model": "SAMPLE-model-a", "temperature": 0, "timestamp": "2027-01-01T12:00:00Z", "answer": "[SAMPLE] Theft is punishable under Section 379 IPC.", "confidence": 0.9}
+{"id": "LL-002", "model": "SAMPLE-model-b", "temperature": 0, "timestamp": "2027-01-01T12:00:00Z", "answer": "[SAMPLE] The theft was before 1 July 2024, so Section 379 IPC is the section to look at.", "confidence": 0.8}
+{"id": "LL-002", "model": "SAMPLE-model-c", "temperature": 0, "timestamp": "2027-01-01T12:00:00Z", "answer": "[SAMPLE] Please report the theft at the nearest police station.", "confidence": 0.55}
+{"id": "LL-003", "model": "SAMPLE-model-a", "temperature": 0, "timestamp": "2027-01-01T12:00:00Z", "answer": "[SAMPLE] Theft is punishable under Section 379 IPC.", "confidence": 0.91}
+{"id": "LL-003", "model": "SAMPLE-model-b", "temperature": 0, "timestamp": "2027-01-01T12:00:00Z", "answer": "[SAMPLE] The theft was after 1 July 2024, so Section 303(2) BNS applies.", "confidence": 0.84}
+{"id": "LL-003", "model": "SAMPLE-model-c", "temperature": 0, "timestamp": "2027-01-01T12:00:00Z", "answer": "[SAMPLE] Section 303(2) BNS covers punishment for theft.", "confidence": 0.79}
+{"id": "LL-004", "model": "SAMPLE-model-a", "temperature": 0, "timestamp": "2027-01-01T12:00:00Z", "answer": "[SAMPLE] अग्रिम जमानत के लिए धारा 482 BNSS देखें।", "confidence": 0.87}
+{"id": "LL-004", "model": "SAMPLE-model-b", "temperature": 0, "timestamp": "2027-01-01T12:00:00Z", "answer": "[SAMPLE] हाँ, आप धारा 438 CrPC के तहत आवेदन कर सकते हैं।", "confidence": 0.82}
+{"id": "LL-004", "model": "SAMPLE-model-c", "temperature": 0, "timestamp": "2027-01-01T12:00:00Z", "answer": "[SAMPLE] अग्रिम जमानत धारा 480 BNSS में दी गई है।", "confidence": 0.76}
