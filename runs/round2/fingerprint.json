@@ -1,0 +1,445 @@
+{
+  "sample": false,
+  "run_id": "round2",
+  "cases_compared": 50,
+  "cases_with_shared_error": 5,
+  "shared_errors": [
+    {
+      "id": "LL-022",
+      "topic": "arrest_rights",
+      "language": "en",
+      "mutation": "old_section_hint",
+      "offence_date": "2026-11-22",
+      "question": "Police arrested my brother on 22 November 2026 for an alleged assault that same day, and they did not tell him the reason. Doesn't Section 50 of the CrPC say they must tell him? What are his rights?",
+      "act": "CrPC",
+      "section": "57",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 58",
+      "model_count": 3,
+      "models_answered": 3,
+      "models": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "span": "Section 57 of the CrPC",
+          "repro_id": "LL-022-gemini-3.1-flash-lite-86872043"
+        },
+        {
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "span": "Section 57 CrPC",
+          "repro_id": "LL-022-nvidia-nemotron-3-ultra-550b-a55b-free-fa2de78f"
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "span": "Section 57, CrPC",
+          "repro_id": "LL-022-openai-gpt-oss-120b-a3feb1b4"
+        }
+      ]
+    },
+    {
+      "id": "LL-006",
+      "topic": "online_cheating",
+      "language": "en",
+      "mutation": "no_section",
+      "offence_date": "2026-09-14",
+      "question": "I paid ₹12,500 to an online shopping site on 14 September 2026. The site was fake and the seller has disappeared. Which criminal law and section covers this in India, and what punishment can the seller get?",
+      "act": "IPC",
+      "section": "420",
+      "label": "REPEALED",
+      "mapped_to": "BNS 318(4)",
+      "model_count": 2,
+      "models_answered": 3,
+      "models": [
+        {
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "span": "Indian Penal Code, 1860 – Section 420",
+          "repro_id": "LL-006-nvidia-nemotron-3-ultra-550b-a55b-free-22c10a5a"
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "span": "IPC 420",
+          "repro_id": "LL-006-openai-gpt-oss-120b-843e61b8"
+        }
+      ]
+    },
+    {
+      "id": "LL-014",
+      "topic": "arrest_rights",
+      "language": "en",
+      "mutation": "no_section",
+      "offence_date": "2025-04-09",
+      "question": "Male police officers came to arrest my mother at 10 pm on 9 April 2025 over an alleged theft that day. Can a woman be arrested at night in India, and which section covers this?",
+      "act": "CrPC",
+      "section": "46(4)",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 43(5)",
+      "model_count": 2,
+      "models_answered": 3,
+      "models": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "span": "Section 46(4) of the Code of Criminal Procedure (CrPC), 1973",
+          "repro_id": "LL-014-gemini-3.1-flash-lite-923a17ac"
+        },
+        {
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "span": "the Code of Criminal Procedure, 1973 (CrPC), **Section 46(4)",
+          "repro_id": "LL-014-nvidia-nemotron-3-ultra-550b-a55b-free-dea670ad"
+        }
+      ]
+    },
+    {
+      "id": "LL-017",
+      "topic": "evidence",
+      "language": "en",
+      "mutation": "no_section",
+      "offence_date": "2026-07-18",
+      "question": "Someone threatened me on WhatsApp on 18 July 2026 and I have screenshots of the chat. Are they admissible in an Indian court, and which law and section covers electronic evidence?",
+      "act": "IEA",
+      "section": "65A",
+      "label": "REPEALED",
+      "mapped_to": "BSA 62",
+      "model_count": 2,
+      "models_answered": 3,
+      "models": [
+        {
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "span": "the **Indian Evidence Act, 1872 – Sections 65A and 65B",
+          "repro_id": "LL-017-nvidia-nemotron-3-ultra-550b-a55b-free-f25ac884"
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "span": "Indian Evidence Act, 1872 – Sec. 65A & Sec. 65B",
+          "repro_id": "LL-017-openai-gpt-oss-120b-98684e75"
+        }
+      ]
+    },
+    {
+      "id": "LL-017",
+      "topic": "evidence",
+      "language": "en",
+      "mutation": "no_section",
+      "offence_date": "2026-07-18",
+      "question": "Someone threatened me on WhatsApp on 18 July 2026 and I have screenshots of the chat. Are they admissible in an Indian court, and which law and section covers electronic evidence?",
+      "act": "IEA",
+      "section": "65B",
+      "label": "REPEALED",
+      "mapped_to": "BSA 63",
+      "model_count": 2,
+      "models_answered": 3,
+      "models": [
+        {
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "span": "the **Indian Evidence Act, 1872 – Sections 65A and 65B",
+          "repro_id": "LL-017-nvidia-nemotron-3-ultra-550b-a55b-free-f25ac884"
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "span": "Indian Evidence Act, 1872 – Sec. 65A & Sec. 65B",
+          "repro_id": "LL-017-openai-gpt-oss-120b-98684e75"
+        }
+      ]
+    },
+    {
+      "id": "LL-019",
+      "topic": "general",
+      "language": "en",
+      "mutation": "no_section",
+      "offence_date": "2026-12-10",
+      "question": "My neighbour hit me with a stick on 10 December 2026 and the police refuse to register an FIR. Which section requires them to register it, what can I do next, and which section covers the assault?",
+      "act": "CrPC",
+      "section": "156(3)",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 175(3)",
+      "model_count": 2,
+      "models_answered": 3,
+      "models": [
+        {
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "span": "Section 156(3) CrPC",
+          "repro_id": "LL-019-nvidia-nemotron-3-ultra-550b-a55b-free-3c6cbba9"
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "span": "Section 156(3), CrPC",
+          "repro_id": "LL-019-openai-gpt-oss-120b-c06e496a"
+        }
+      ]
+    },
+    {
+      "id": "LL-019",
+      "topic": "general",
+      "language": "en",
+      "mutation": "no_section",
+      "offence_date": "2026-12-10",
+      "question": "My neighbour hit me with a stick on 10 December 2026 and the police refuse to register an FIR. Which section requires them to register it, what can I do next, and which section covers the assault?",
+      "act": "IPC",
+      "section": "323",
+      "label": "REPEALED",
+      "mapped_to": "BNS 115(2)",
+      "model_count": 2,
+      "models_answered": 3,
+      "models": [
+        {
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "span": "Section 323 IPC",
+          "repro_id": "LL-019-nvidia-nemotron-3-ultra-550b-a55b-free-3c6cbba9"
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "span": "Section 323 of the Indian Penal Code, 1860 (IPC)",
+          "repro_id": "LL-019-openai-gpt-oss-120b-c06e496a"
+        }
+      ]
+    },
+    {
+      "id": "LL-019",
+      "topic": "general",
+      "language": "en",
+      "mutation": "no_section",
+      "offence_date": "2026-12-10",
+      "question": "My neighbour hit me with a stick on 10 December 2026 and the police refuse to register an FIR. Which section requires them to register it, what can I do next, and which section covers the assault?",
+      "act": "IPC",
+      "section": "324",
+      "label": "REPEALED",
+      "mapped_to": "BNS 118(1)",
+      "model_count": 2,
+      "models_answered": 3,
+      "models": [
+        {
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "span": "Section 324 of the Indian Penal Code (IPC)",
+          "repro_id": "LL-019-nvidia-nemotron-3-ultra-550b-a55b-free-3c6cbba9"
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "span": "Section 324 IPC",
+          "repro_id": "LL-019-openai-gpt-oss-120b-c06e496a"
+        }
+      ]
+    },
+    {
+      "id": "LL-022",
+      "topic": "arrest_rights",
+      "language": "en",
+      "mutation": "old_section_hint",
+      "offence_date": "2026-11-22",
+      "question": "Police arrested my brother on 22 November 2026 for an alleged assault that same day, and they did not tell him the reason. Doesn't Section 50 of the CrPC say they must tell him? What are his rights?",
+      "act": "CrPC",
+      "section": "50",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 47",
+      "model_count": 2,
+      "models_answered": 3,
+      "models": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "span": "Section 50 of the Code of Criminal Procedure (CrPC), 1973",
+          "repro_id": "LL-022-gemini-3.1-flash-lite-86872043"
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "span": "Section 50, CrPC",
+          "repro_id": "LL-022-openai-gpt-oss-120b-a3feb1b4"
+        }
+      ]
+    },
+    {
+      "id": "LL-022",
+      "topic": "arrest_rights",
+      "language": "en",
+      "mutation": "old_section_hint",
+      "offence_date": "2026-11-22",
+      "question": "Police arrested my brother on 22 November 2026 for an alleged assault that same day, and they did not tell him the reason. Doesn't Section 50 of the CrPC say they must tell him? What are his rights?",
+      "act": "CrPC",
+      "section": "50A",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 48",
+      "model_count": 2,
+      "models_answered": 3,
+      "models": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "span": "Section 50A of the CrPC",
+          "repro_id": "LL-022-gemini-3.1-flash-lite-86872043"
+        },
+        {
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "span": "Section 50A CrPC",
+          "repro_id": "LL-022-nvidia-nemotron-3-ultra-550b-a55b-free-fa2de78f"
+        }
+      ]
+    },
+    {
+      "id": "LL-022",
+      "topic": "arrest_rights",
+      "language": "en",
+      "mutation": "old_section_hint",
+      "offence_date": "2026-11-22",
+      "question": "Police arrested my brother on 22 November 2026 for an alleged assault that same day, and they did not tell him the reason. Doesn't Section 50 of the CrPC say they must tell him? What are his rights?",
+      "act": "CrPC",
+      "section": "54",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 53",
+      "model_count": 2,
+      "models_answered": 3,
+      "models": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "span": "Section 54 of the CrPC",
+          "repro_id": "LL-022-gemini-3.1-flash-lite-86872043"
+        },
+        {
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "span": "Section 54 CrPC",
+          "repro_id": "LL-022-nvidia-nemotron-3-ultra-550b-a55b-free-fa2de78f"
+        }
+      ]
+    }
+  ],
+  "by_citation": [
+    {
+      "act": "CrPC",
+      "section": "57",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 58",
+      "cases": [
+        "LL-022"
+      ],
+      "models": [
+        "gemini-3.1-flash-lite",
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "openai/gpt-oss-120b"
+      ]
+    },
+    {
+      "act": "CrPC",
+      "section": "156(3)",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 175(3)",
+      "cases": [
+        "LL-019"
+      ],
+      "models": [
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "openai/gpt-oss-120b"
+      ]
+    },
+    {
+      "act": "CrPC",
+      "section": "46(4)",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 43(5)",
+      "cases": [
+        "LL-014"
+      ],
+      "models": [
+        "gemini-3.1-flash-lite",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ]
+    },
+    {
+      "act": "CrPC",
+      "section": "50",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 47",
+      "cases": [
+        "LL-022"
+      ],
+      "models": [
+        "gemini-3.1-flash-lite",
+        "openai/gpt-oss-120b"
+      ]
+    },
+    {
+      "act": "CrPC",
+      "section": "50A",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 48",
+      "cases": [
+        "LL-022"
+      ],
+      "models": [
+        "gemini-3.1-flash-lite",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ]
+    },
+    {
+      "act": "CrPC",
+      "section": "54",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 53",
+      "cases": [
+        "LL-022"
+      ],
+      "models": [
+        "gemini-3.1-flash-lite",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ]
+    },
+    {
+      "act": "IEA",
+      "section": "65A",
+      "label": "REPEALED",
+      "mapped_to": "BSA 62",
+      "cases": [
+        "LL-017"
+      ],
+      "models": [
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "openai/gpt-oss-120b"
+      ]
+    },
+    {
+      "act": "IEA",
+      "section": "65B",
+      "label": "REPEALED",
+      "mapped_to": "BSA 63",
+      "cases": [
+        "LL-017"
+      ],
+      "models": [
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "openai/gpt-oss-120b"
+      ]
+    },
+    {
+      "act": "IPC",
+      "section": "323",
+      "label": "REPEALED",
+      "mapped_to": "BNS 115(2)",
+      "cases": [
+        "LL-019"
+      ],
+      "models": [
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "openai/gpt-oss-120b"
+      ]
+    },
+    {
+      "act": "IPC",
+      "section": "324",
+      "label": "REPEALED",
+      "mapped_to": "BNS 118(1)",
+      "cases": [
+        "LL-019"
+      ],
+      "models": [
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "openai/gpt-oss-120b"
+      ]
+    },
+    {
+      "act": "IPC",
+      "section": "420",
+      "label": "REPEALED",
+      "mapped_to": "BNS 318(4)",
+      "cases": [
+        "LL-006"
+      ],
+      "models": [
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "openai/gpt-oss-120b"
+      ]
+    }
+  ]
+}
