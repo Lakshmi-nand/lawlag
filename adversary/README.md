@@ -1,10 +1,11 @@
 # adversary
 
 Question generation, mutations, multilingual versions and the model arena.
+The challenge questions were drafted with GenAI. See [the dataset page](../data/README_dataset.md).
 
 | File | Job |
 |---|---|
-| models.py | Calls the three target models and the separate generator/fixer model |
+| models.py | Calls the three target models and the separate fixer model |
 | arena.py | Asks all three targets one question; the API's `/evaluate` uses it |
 | run_arena.py | Runs the whole challenge set and saves the answers in `runs/<run_id>/` |
 | tests/ | `pip install pytest`, then `python -m pytest adversary` (no keys needed) |
@@ -23,7 +24,7 @@ Checked on 1 January 2027. Free limits change often, so check them again before 
 | Target | gemini-3.1-flash-lite | Google | about 500 |
 | Target | openai/gpt-oss-120b | Groq | 100 |
 | Target | nvidia/nemotron-3-ultra-550b-a55b:free | OpenRouter | 50, shared by all its free models |
-| Generator and fixer | qwen/qwen3.8-27b | Groq | 100 |
+| Fixer | qwen/qwen3.8-27b | Groq | 100 |
 
 Every target gets the same system prompt, temperature (0) and token limit. Each can be swapped in `.env`.
 Free plans may keep what you send them, so never send real personal details.

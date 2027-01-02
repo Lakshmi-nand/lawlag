@@ -1,8 +1,8 @@
 """LawLag model client: one OpenAI-compatible client for every model we call.
 
 Three TARGET models (the ones being tested) come from three different families.
-One separate FIXER model generates challenge questions and rewrites wrong
-answers, so no model is ever asked to correct itself.
+One separate FIXER model rewrites wrong answers, so no model is ever asked to
+correct itself.
 
     from adversary.models import TARGETS, FIXER, ask
     reply = ask(TARGETS["gemini"], "My phone was stolen. What law applies?")
