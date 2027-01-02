@@ -217,7 +217,10 @@ def label_citation(c: Citation, answer: str, offence: Optional[date], db: Mappin
             claimed = [db.find(a, s) for a, s in c.paired_with]
             used = [r for group in claimed for r in group]
             targets = [s for r in used for s in r["new"]]
-            if all(claimed) and not any(same_or_parent(c.section, t) for t in targets):
+            # "Sections 303 and 304 BNS (formerly IPC 379)": with uneven lists nobody can tell which new section
+            # is claimed, so one right section is enough. Even lists ("323/324 -> 115/116") are checked one by one.
+            claims = [c.section] if len(c.siblings) <= len(c.paired_with) else c.siblings
+            if all(claimed) and not any(same_or_parent(s, t) for s in claims for t in targets):
                 right = _names(c.act, targets)
                 text = f"The answer links it to {', '.join(f'{a} {s}' for a, s in c.paired_with)}, " \
                        f"which the database maps to {right or 'no new section'}."
