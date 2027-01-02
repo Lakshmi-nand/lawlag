@@ -26,6 +26,13 @@ _ACTS = [
 ]
 _ACT_RES = [(a, re.compile(r"(?<![A-Za-z«])(?:" + p + ")", re.I)) for a, p in _ACTS]
 
+# Any other Act, such as the IT Act. Recognised only so its sections are not read as ours.
+OTHER = "OTHER"
+_OTHER_RE = re.compile(
+    r"(?<![A-Za-z0-9«])(?:(?:[A-Z][A-Za-z&.]*|of|and|for|to|the|\([^)\n]{1,40}\))\s+){1,10}Act(?![A-Za-z])"
+    r"|(?<![A-Za-z])(?:POCSO|NDPS|PMLA|UAPA|CPC)(?![A-Za-z])"
+    r"|(?:आईटी|सूचना\s+प्रौद्योगिकी|मोटर\s+वाहन)\s+(?:एक्ट|अधिनियम)")
+
 _WORD = (r"(?:\b(?:sections?|secs?\.?|ss?\.|u/s\.?)|§+|धाराओं|धारा|सेक्शन|"
          r"பிரிவுகள்|பிரிவு|செக்ஷன்|വകുപ്പുകൾ|വകുപ്പ്|സെക്ഷൻ)")
 _NUM = (r"\d{1,3}(?!\d)(?:(?:-?[A-Za-z]{1,2}|\s?-?\s?(?-i:[A-Z]))(?![A-Za-z]))?(?:\s?\([0-9A-Za-z]{1,4}\))*"
@@ -39,7 +46,7 @@ _CITE = re.compile(
 
 
 class Ref(NamedTuple):
-    act: Optional[str]  # None when the text gives a section number but no act we cover
+    act: Optional[str]  # None: a number with no act. OTHER: an act LawLag does not cover
     section: str
 
     def __str__(self):
@@ -77,8 +84,9 @@ def extract(text: str) -> list:
                    for c in text or "")
     for act, rx in _ACT_RES:
         text = rx.sub(f"«{act}»", text)
+    text = _OTHER_RE.sub(f"«{OTHER}»", text)
     text = re.sub(r"«(\w+)»(?:\s*\(\s*«\1»\s*\))", r"«\1»", text)        # Full Name (BNS)
-    text = re.sub(r"(«\w+»)\s*,?\s*\(?(?:1860|1872|1973|2023)\)?", r"\1", text)  # the year
+    text = re.sub(r"(«\w+»)\s*,?\s*\(?(?:18|19|20)\d\d\)?", r"\1", text)  # the year
     found = []
     for m in _CITE.finditer(text):
         act = m.group("a1") or m.group("a2")

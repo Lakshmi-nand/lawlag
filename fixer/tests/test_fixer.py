@@ -6,7 +6,7 @@ from fixer.engine import FixEngine, summarise
 from fixer.llm import ChatModel, FixerError, ScriptedModel
 from fixer.refs import Ref, extract
 from fixer.retrieval import MappingDB
-from fixer.run import SAMPLE, check_separate, read_jsonl
+from fixer.run import SAMPLE, check_separate, main, read_jsonl
 from fixer.sample.build_sample_db import build
 from fixer.verifiers import StandInVerifier
 
@@ -32,7 +32,10 @@ def run(db, answer, fixes, date="2026-12-01", verify=None):
     ("Cr.P.C. 438", ["CrPC 438"]),
     ("आईपीसी की धारा ३७९", ["IPC 379"]),
     ("Section 318(4) BNS, 7 years in prison, since 1 July 2024", ["BNS 318(4)"]),
-    ("Section 185 of the Motor Vehicles Act", ["? 185"]),
+    ("Section 185 of the Motor Vehicles Act", ["OTHER 185"]),
+    ("Section 420 IPC and Section 66D of the Information Technology Act, 2000", ["IPC 420", "OTHER 66D"]),
+    ("IT Act, 2000 Section 66C", ["OTHER 66C"]),
+    ("Section 77 applies", ["? 77"]),
     ("Section 304 A of IPC or section 12 in BNS", ["IPC 304A", "BNS 12"]),
     ("no law named", []),
 ])
@@ -66,6 +69,23 @@ def test_gate_rejects(db, fix, reason):
     result, _ = run(db, "Section 420 IPC applies.", [fix])
     assert result["status"] == "FIX_FAILED" and result["reason"].startswith(reason)
     assert len(result["attempts"]) == 2
+
+
+def test_other_acts_may_stay_but_not_be_added(db):
+    it_act = " Section 66D of the IT Act also applies."
+    assert run(db, "Section 420 IPC applies." + it_act, ["Section 318(4) BNS applies." + it_act])[0]["status"] == "FIXED"
+    added, _ = run(db, "Section 420 IPC applies.", ["Section 318(4) BNS applies." + it_act])
+    assert added["reason"].startswith("OUTSIDE_DB_ROWS")
+    repeated, _ = run(db, "Section 420 IPC applies.", ["Section 318(4) BNS applies. Section 318(4) covers cheating."])
+    assert repeated["status"] == "FIXED"
+
+
+def test_fixes_file_is_what_the_dashboard_reads():
+    main(["--sample"])
+    rows = read_jsonl(SAMPLE / "out" / "fixes.jsonl")
+    assert {r["status"] for r in rows} == {"FIXED", "FIX_FAILED"}
+    assert rows[0]["fixed_answer"] and rows[0]["citations"] == rows[0]["after_verdict"]["citations"]
+    assert [r["status"] for r in read_jsonl(SAMPLE / "out" / "fixes_skipped.jsonl")] == ["LEFT_UNCHANGED"]
 
 
 def test_verifier_has_the_last_word(db):

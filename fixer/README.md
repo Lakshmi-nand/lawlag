@@ -18,14 +18,22 @@ python -m fixer.run --run-id RUN --case LL-001     # one case, printed only, for
 
 `--sample` uses made-up cases, scripted "model" text and a stand-in verifier. Its counts are **not results** and its output says so.
 
-A real run needs the `FIXER_*` and `VERIFIER` lines from `fixer/.env.example` in the root `.env`. It reads the challenge set, `mapping.db`, `savings_rules.json`, and the run's `responses.jsonl` and `verdicts.jsonl`. It writes `fixes.jsonl` and `fix_summary.json` in the same run folder and changes none of the shared files.
+A real run uses the team's fixer model from `adversary/models.py` (it needs `GROQ_API_KEY` in the root `.env`) and Gokul's verifier. Copy the `VERIFIER` line from `fixer/.env.example` into `.env`. The same file shows how to switch to another provider.
+
+It reads the challenge set, `mapping.db`, `savings_rules.json`, and the run's `responses.jsonl` and `verdicts.jsonl`, and changes none of them. It writes to the same run folder:
+
+- `fixes.jsonl`: only `FIXED` and `FIX_FAILED` rows. The dashboard reads `fixed_answer` and `citations`, the re-check of the rewritten answer.
+- `fixes_skipped.jsonl`: answers left alone because the old law may apply, and model outages (`ERROR`).
+- `fix_summary.json`: before and after counts.
+
+If some rows are `ERROR`, for example because the daily free limit ran out, run the same command again later. Replies already received are remembered and cost nothing.
 
 ## How one answer is fixed
 
 1. **Triage.** Only confirmed errors are touched: `REPEALED`, `MAPPING_MISMATCH`, `INVALID`, `DELETED`, `FRANKEN`. An IPC citation for an offence before 1 July 2024 is left alone. So is procedure or evidence law for an old offence, because that depends on the stage of the case.
 2. **Retrieve.** The matching rows are read from `mapping.db`. With no row, the result is `FIX_FAILED` and the model is never asked to guess.
 3. **Rewrite.** The fixer model gets the answer, the rows and a list of allowed sections, at low temperature.
-4. **Gate.** Plain code, not AI, rejects the rewrite if it cites anything outside the supplied rows, gives a section without an act, or simply deletes the wrong citation.
+4. **Gate.** Plain code, not AI, rejects the rewrite if it cites anything outside the supplied rows (sections of other Acts, such as the IT Act, may stay if they were already there), gives a section without an act, or simply deletes the wrong citation.
 5. **Retest.** The same verifier checks the new answer. One retry is allowed, with the reason for the rejection.
 
 | Status | Meaning |
@@ -45,7 +53,7 @@ new_text = fix_answer(question, answer, offence_date, citations)
 
 `citations` is the full list from the answer's `verdicts.jsonl` row, including the correct ones. The function returns only text, so run the verifier on it afterwards. If there is nothing to fix, no offence date, or no acceptable fix, it returns the original answer unchanged. A failed fix therefore still fails the verifier. If the model is unreachable it raises `FixerError`, so an outage is never counted as a failed fix.
 
-This function cannot see which models you tested, so the same-family check runs only in `fixer.run`. Check that the fixer is a separate family yourself.
+This function cannot see which models you tested, so the same-family check runs only in `fixer.run`. If you change the fixer model, check that yourself.
 
 ## Files
 
@@ -55,8 +63,8 @@ This function cannot see which models you tested, so the same-family check runs 
 | `retrieval.py` | Reads `mapping.db`, applies the offence date, picks the rows |
 | `fix.py` | `fix_answer(...)`, the one-call version for the pipeline |
 | `engine.py` | The prompt, the gate, the retry, the before and after counts |
-| `llm.py` | Calls the fixer model. The provider is set in `.env` |
-| `verifiers.py` | Where Gokul's verifier plugs in, plus the sample stand-in |
+| `llm.py` | Calls the team's fixer model, or another provider set in `.env` |
+| `verifiers.py` | `lawlag_verifier` calls Gokul's verifier. Also holds the sample stand-in |
 | `run.py` | Command line |
 
 Gokul's `/fix` endpoint can call `FixEngine(db, model, verify).fix(case, response, verdict)`.

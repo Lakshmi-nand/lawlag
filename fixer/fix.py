@@ -10,7 +10,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from .engine import FixEngine
-from .llm import ChatModel, FixerError, load_env
+from .llm import FixerError, load_env, make_model
 from .retrieval import MappingDB, load_commencement
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -22,7 +22,7 @@ def _engine() -> FixEngine:
     """Built once, on the first call: reads .env, data/mapping.db and data/savings_rules.json."""
     load_env(ROOT / ".env")
     # The caller runs the real verifier afterwards, so only the code gate runs in here.
-    return FixEngine(MappingDB(ROOT / "data" / "mapping.db"), ChatModel(), lambda case, response: {},
+    return FixEngine(MappingDB(ROOT / "data" / "mapping.db"), make_model(), lambda case, response: {},
                      load_commencement(ROOT / "data" / "savings_rules.json"))
 
 

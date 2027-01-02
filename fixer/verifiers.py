@@ -4,19 +4,18 @@ A verifier is any function
     verify(case, response) -> verdict
 where case is a row of data/challenge_set.jsonl, response is a row of
 runs/<run_id>/responses.jsonl, and verdict is a row of runs/<run_id>/verdicts.jsonl.
-To plug in Gokul's, set VERIFIER=package.module:function in .env.
+lawlag_verifier, at the end, calls Gokul's. VERIFIER=package.module:function in .env picks the verifier.
 """
 import importlib
 
-from .refs import NEW_ACTS, OLD_ACTS, PARTNER, Ref, extract
+from .refs import NEW_ACTS, OLD_ACTS, OTHER, PARTNER, Ref, extract
 from .retrieval import MappingDB, which_law
 
 
 def load_verifier(spec: str):
     module, sep, name = (spec or "").partition(":")
     if not sep:
-        raise SystemExit("Set VERIFIER=package.module:function in .env. The built-in stand-in"
-                         " verifier is for --sample only.")
+        raise SystemExit("VERIFIER in .env must look like package.module:function.")
     return getattr(importlib.import_module(module), name)
 
 
@@ -45,6 +44,8 @@ class StandInVerifier:
     def __call__(self, case: dict, response: dict) -> dict:
         law, citations, previous = which_law(case), [], None
         for ref in extract(response["answer"]):
+            if ref.act == OTHER:
+                continue
             label, rows = self._label(ref, law), self.db.lookup(ref) if ref.act else []
             mapped = sorted({str(r) for row in rows
                              for r in row["new_refs" if ref.act in OLD_ACTS else "old_refs"]})
@@ -63,3 +64,8 @@ class StandInVerifier:
                      "CURRENT" if labels else "UNVERIFIED")
         return {"id": response["id"], "model": response["model"], "citations": citations,
                 "response_label": worst, "repro_id": "SAMPLE"}
+
+
+def lawlag_verifier(case, response):
+    from verifier.verify import to_verdict, verify_answer
+    return to_verdict(response, verify_answer(response.get("answer") or "", case.get("offence_date")))

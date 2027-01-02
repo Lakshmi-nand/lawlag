@@ -1,7 +1,8 @@
 """Command line.
 
     python -m fixer.run --sample               practice run on labelled sample data, no API key
-    python -m fixer.run --run-id RUN           real run: writes runs/RUN/fixes.jsonl and fix_summary.json
+    python -m fixer.run --run-id RUN           real run: writes runs/RUN/fixes.jsonl, fixes_skipped.jsonl
+                                               and fix_summary.json
     python -m fixer.run --run-id RUN --case LL-001   one case, printed only (for the demo video)
 """
 import argparse
@@ -11,7 +12,7 @@ import sys
 from pathlib import Path
 
 from .engine import FixEngine, summarise
-from .llm import ChatModel, ScriptedModel, families, load_env
+from .llm import ScriptedModel, families, load_env, make_model
 from .retrieval import MappingDB, error_citations, load_commencement
 from .verifiers import StandInVerifier, load_verifier
 
@@ -74,13 +75,15 @@ def main(argv=None):
         cases = read_jsonl(ROOT / "data" / "challenge_set.jsonl")
         responses, verdicts = read_jsonl(out / "responses.jsonl"), read_jsonl(out / "verdicts.jsonl")
         sys.path.insert(0, str(ROOT))
-        verify, model = load_verifier(os.environ.get("VERIFIER")), ChatModel()
+        verify, model = load_verifier(os.environ.get("VERIFIER") or "fixer.verifiers:lawlag_verifier"), make_model()
         check_separate(model.model, {r["model"] for r in responses})
         engine = FixEngine(db, model, verify, load_commencement(ROOT / "data" / "savings_rules.json"))
 
     case_by_id = {c["id"]: c for c in cases}
     verdict_by_key = {(v["id"], v["model"]): v for v in verdicts}
-    responses = [r for r in responses if args.case in (None, r["id"])]
+    # If a call was repeated, the last answer counts, as in the verifier.
+    responses = [r for r in {(r["id"], r["model"]): r for r in responses}.values()
+                 if args.case in (None, r["id"])]
     missing = [r["id"] for r in responses
                if r["id"] not in case_by_id or (r["id"], r["model"]) not in verdict_by_key]
     if missing or not responses:
@@ -99,9 +102,17 @@ def main(argv=None):
         return
     summary = {"sample": args.sample, **({"warning": BANNER} if args.sample else {}),
                "fixer_model": model.model, **summarise(results)}
-    with open(out / "fixes.jsonl", "w", encoding="utf-8") as f:
-        for result in results:
-            f.write(json.dumps({"sample": args.sample, **result}, ensure_ascii=False) + "\n")
+    # The dashboard counts every row of fixes.jsonl that is not FIXED as a failure, so only real
+    # attempts go there. Old-law answers left alone and model outages go to fixes_skipped.jsonl.
+    with open(out / "fixes.jsonl", "w", encoding="utf-8") as fixes, \
+            open(out / "fixes_skipped.jsonl", "w", encoding="utf-8") as skipped:
+        for r in results:
+            if r["status"] in ("FIXED", "FIX_FAILED"):
+                row = {"fixed_answer": r["after_answer"] or "",
+                       "citations": (r["after_verdict"] or {}).get("citations", [])}
+                fixes.write(json.dumps({"sample": args.sample, **r, **row}, ensure_ascii=False) + "\n")
+            elif r["status"] != "NOT_NEEDED":
+                skipped.write(json.dumps({"sample": args.sample, **r}, ensure_ascii=False) + "\n")
     (out / "fix_summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), "utf-8")
     print("\n" + json.dumps({k: v for k, v in summary.items() if k != "by_model"}, indent=2))
     print("Saved to", out)
