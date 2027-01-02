@@ -69,7 +69,7 @@ def cell_lines(cell):
 def refs(line):
     """All section references that a line begins with (usually one)."""
     found = []
-    rest = line
+    rest = re.sub(r"^(\d+[A-Z]) (\d) ?(?=\()", r"\1(\2)", line)    # NCRB: "65B 5 (b)"
     while True:
         m = NUM.match(rest)
         if not m:
