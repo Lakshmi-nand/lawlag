@@ -80,6 +80,24 @@ def test_other_acts_may_stay_but_not_be_added(db):
     assert repeated["status"] == "FIXED"
 
 
+HEADING = "Information Technology Act:\n\n* **Cheating online:** Section 66D"
+
+
+@pytest.mark.parametrize("answer,fix,status", [
+    # a bare number from the original may stay
+    (f"Section 420 IPC. {HEADING}", f"Section 318(4) BNS. {HEADING}", "FIXED"),
+    # a bare number that was not there may not be added
+    (f"Section 420 IPC. {HEADING}", f"Section 318(4) BNS. {HEADING} and Section 67", "FIX_FAILED"),
+    # the flagged number may not stay, with or without its act
+    ("Section 420 IPC. Cheating: Section 420 covers it", "Section 318(4) BNS. Cheating: Section 420 covers it", "FIX_FAILED"),
+    ("Section 420 IPC.", "Section 318(4) BNS and Section 420 IPC.", "FIX_FAILED"),
+    # a bare number may not be given one of our acts
+    (f"Section 420 IPC. {HEADING}", "Section 318(4) BNS and Section 66 BNS.", "FIX_FAILED"),
+])
+def test_sections_already_in_the_original(db, answer, fix, status):
+    assert run(db, answer, [fix])[0]["status"] == status
+
+
 def test_fixes_file_is_what_the_dashboard_reads():
     main(["--sample"])
     rows = read_jsonl(SAMPLE / "out" / "fixes.jsonl")
