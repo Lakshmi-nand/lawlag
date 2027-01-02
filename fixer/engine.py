@@ -8,7 +8,7 @@ import json
 from datetime import datetime, timezone
 
 from .llm import FixerError
-from .refs import OTHER, Ref, extract
+from .refs import PARTNER, Ref, extract
 from .retrieval import (COMMENCEMENT, KEEP_LABELS, citation_ref, error_citations, rows_for,
                         targets, triage, which_law)
 
@@ -96,7 +96,8 @@ class FixEngine:
             after = self.verify(case, {**response, "answer": answer, "confidence": None,
                                        "temperature": self.model.temperature,
                                        "timestamp": result["timestamp"]})
-            reason = self.gate(answer, after, allowed, groups, response["answer"])
+            reason = self.gate(answer, after, allowed, groups,
+                               {"answer": response["answer"], "citations": verdict["citations"]})
             result["attempts"].append({"answer": answer, "verdict": after, "rejected_because": reason})
             result.update(after_answer=answer, after_verdict=after, reason=reason,
                           status="FIX_FAILED" if reason else "FIXED")
@@ -105,26 +106,32 @@ class FixEngine:
             request["previous_attempt_rejected"] = {"answer": answer, "reason": reason}
         return result
 
-    def gate(self, answer: str, after: dict, allowed: set, groups: list, original: str = ""):
+    def gate(self, answer: str, after: dict, allowed: set, groups: list, original: dict):
         """Plain code, no AI. None means the fix passes; otherwise the reason it fails."""
-        read, before = set(extract(answer)), set(extract(original))
-        refs = read | {citation_ref(c) for c in after.get("citations") or []}
-        # Sections of other Acts (IT Act 66D) are outside our database. They may stay if the
-        # original answer had them, but the fixer may not add one.
-        other = {r for r in read if r.act == OTHER}
-        new_other = sorted(r.section for r in other - before)
-        if new_other:
-            return f"OUTSIDE_DB_ROWS: section {', '.join(new_other)} of another Act was added"
-        refs = {r for r in refs if r.section not in {o.section for o in other} or _allowed(r, allowed)}
+        read, before = set(extract(answer)), set(extract(original["answer"]))
+        named = {r.section for r in read if r.act in PARTNER}  # written with one of the six acts
+        wrong = {citation_ref(c) for c in error_citations(original)}
+        kept = (before | {citation_ref(c) for c in original["citations"]}) - wrong
+        # Numbers the original gave with no act beside them, such as "Section 66D" under an IT Act
+        # heading. They may stay, but not the number of a citation the verifier flagged.
+        kept_bare = {r.section for r in before if r.act is None} - {r.section for r in wrong}
+
+        def fine(ref):
+            if _allowed(ref, allowed) or ref in kept - {r for r in kept if r.act is None}:
+                return True
+            # With no act in the text, the verifier may guess one. Judge the number alone.
+            return ref.section not in named and ref.section in kept_bare
+
         # "Section 318(4) BNS ... Section 318(4) says" repeats an allowed number: not unclear.
-        named = {r.section for r in read if r.act and _allowed(r, allowed)}
-        refs = {r for r in refs if r.act or r.section not in named}
-        unclear = sorted(r.section for r in refs if r.act is None)
+        repeats = {r.section for r in read if r.act in PARTNER and _allowed(r, allowed)}
+        refs = {r for r in read | {citation_ref(c) for c in after.get("citations") or []}
+                if r.act or r.section not in repeats}
+        bad = sorted((r for r in refs if not fine(r)), key=lambda r: (r.section, str(r)))
+        unclear = [r.section for r in bad if r.act is None]
         if unclear:
             return f"UNCLEAR_CITATION: section {', '.join(unclear)} has no recognised act"
-        outside = sorted(str(r) for r in refs if not _allowed(r, allowed))
-        if outside:
-            return f"OUTSIDE_DB_ROWS: {', '.join(outside)}"
+        if bad:
+            return f"OUTSIDE_DB_ROWS: {', '.join(map(str, bad))}"
         for group in groups:
             # Deleting a citation must not count as fixing it.
             if group and not any(_allowed(r, group) for r in refs):
