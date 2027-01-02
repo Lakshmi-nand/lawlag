@@ -5,6 +5,8 @@ Question generation, mutations, multilingual versions and the model arena.
 | File | Job |
 |---|---|
 | models.py | Calls the three target models and the separate generator/fixer model |
+| arena.py | Asks all three targets one question; the API's `/evaluate` uses it |
+| run_arena.py | Runs the whole challenge set and saves the answers in `runs/<run_id>/` |
 | tests/ | `pip install pytest`, then `python -m pytest adversary` (no keys needed) |
 
 ## Set up
@@ -40,3 +42,26 @@ For a fix, call `ask(FIXER, prompt, system="your own instructions")`.
 - **Cache:** the same question with the same settings is answered from `.cache/` and uses no quota.
   Pass `use_cache=False` to ask again.
 - **Log:** `.cache/calls.jsonl` records model, temperature, time and result. It never holds keys or questions.
+
+## Running the challenge set
+
+    python -m adversary.run_arena --run-id round2              # start or continue
+    python -m adversary.run_arena --run-id round2 --status     # what is left; makes no calls
+    python -m adversary.run_arena --run-id try1 --limit 2      # small test: first 2 cases only
+
+`--models gemini gpt_oss` calls only those models for now. `--challenge FILE` uses another question file.
+
+| File in `runs/<run_id>/` | What it holds |
+|---|---|
+| challenge_set.jsonl | The exact questions used, copied when the run starts |
+| run.json | The prompt, settings and models used |
+| responses.jsonl | One line per answer: id, model, temperature, timestamp, answer, confidence |
+| failed_requests.jsonl | One line per failed request: id, model, time and kind of error |
+
+- **Same test for everyone:** each model gets the same questions, prompt, temperature and token limit.
+- **Continuing:** each answer is saved at once. Give the same command again and only missing answers are asked for.
+  If the questions or settings changed, the runner refuses and asks for a new run id.
+- **Failures:** a used-up daily limit or a bad key stops that model only. So do 3 failed questions in a row.
+  A cut-off answer counts as failed, because sections may be missing from it.
+- **Confidence:** each model ends with `CONFIDENCE: N` (0 to 100). That line is removed from the answer and N is stored.
+  It is self-reported, not calibrated. If a model gives no valid number, we store `null`.
