@@ -180,7 +180,7 @@ def label_citation(c: Citation, answer: str, offence: Optional[date], db: Mappin
         if c.kind == "inferred" and label in CONFIRMED_ERRORS:
             reason = f"Would be {label}, but the Act was inferred from context, so not confirmed. {reason}"
             label = "UNVERIFIED"
-        return {"span": c.span, "act": c.act, "section": c.section, "label": label, "mapped_to": mapped,
+        return {"span": c.span, "start": c.start, "end": c.end, "act": c.act, "section": c.section, "label": label, "mapped_to": mapped,
                 "source_url": use[0]["source_url"] if use else None, "reason": reason, "kind": c.kind,
                 "role": c.role, "db_row_ids": [r["id"] for r in use]}
 
@@ -268,11 +268,11 @@ def verify_answer(answer: str, offence_date: Optional[str] = None, db: Optional[
             "sample_db": db.is_sample, "sample_rules": rules.is_sample}
 
 
-def to_verdict(response: dict, result: dict) -> dict:
-    """One line of verdicts.jsonl in the agreed shared format. repro_id is filled by task 5."""
+def to_verdict(response: dict, result: dict, repro_id: Optional[str] = None) -> dict:
+    """One line of verdicts.jsonl in the agreed shared format. repro_id is null unless it is a failure."""
     return {"id": response["id"], "model": response["model"],
             "citations": [{k: c[k] for k in SHARED_FIELDS} for c in result["citations"]],
-            "response_label": result["response_label"], "repro_id": None}
+            "response_label": result["response_label"], "repro_id": repro_id}
 
 
 def read_jsonl(path) -> list:
@@ -304,18 +304,24 @@ def challenge_cases(path) -> dict:
 
 
 def verify_run(run_dir, challenge_path, db: Optional[MappingDB] = None, rules: Optional[SavingsRules] = None) -> Path:
-    """responses.jsonl + challenge_set.jsonl -> verdicts.jsonl in the same run folder."""
+    """responses.jsonl + challenge_set.jsonl -> verdicts.jsonl and repro/ in the same run folder."""
+    from .repro import make_bundle, write_bundles      # imported here because repro.py uses this module
     db, rules = db or open_db(), rules or open_rules()
     cases = challenge_cases(challenge_path)
     responses = latest_responses(Path(run_dir) / "responses.jsonl")
     missing = sorted({r["id"] for r in responses} - cases.keys())
     if missing:
         raise ValueError(f"Responses with no matching challenge case: {missing}")
-    out = Path(run_dir) / "verdicts.jsonl"
+    out, bundles = Path(run_dir) / "verdicts.jsonl", []
     with open(out, "w", encoding="utf-8") as f:
         for r in responses:
-            result = verify_answer(r.get("answer") or "", cases[r["id"]].get("offence_date"), db, rules=rules)
-            f.write(json.dumps(to_verdict(r, result), ensure_ascii=False) + "\n")
+            case = cases[r["id"]]
+            result = verify_answer(r.get("answer") or "", case.get("offence_date"), db, rules=rules)
+            bundle = make_bundle(r, case, result, db, rules)
+            if bundle:
+                bundles.append(bundle)
+            f.write(json.dumps(to_verdict(r, result, bundle and bundle["repro_id"]), ensure_ascii=False) + "\n")
+    write_bundles(run_dir, bundles)
     return out
 
 

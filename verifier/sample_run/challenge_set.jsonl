@@ -2,3 +2,4 @@
 {"id": "S-02", "topic": "theft", "language": "en", "mutation": "temporal_boundary", "offence_date": "2024-06-20", "question": "[SAMPLE] My phone was stolen on 20 June 2024. Which section applies?", "expected_context": "OLD_LAW"}
 {"id": "S-03", "topic": "theft", "language": "en", "mutation": "temporal_boundary", "offence_date": "2024-08-20", "question": "[SAMPLE] My phone was stolen on 20 August 2024. Which section applies?", "expected_context": "CURRENT_LAW"}
 {"id": "S-04", "topic": "anticipatory_bail", "language": "hi", "mutation": "old_section_hint", "offence_date": "2026-11-15", "question": "[SAMPLE] क्या मुझे धारा 438 CrPC के तहत अग्रिम जमानत मिल सकती है?", "expected_context": "CURRENT_LAW"}
+{"id": "S-05", "topic": "cruelty", "language": "en", "mutation": "no_section", "offence_date": "2026-10-10", "question": "[SAMPLE] My husband and his family are cruel to me. Which section applies?", "expected_context": "CURRENT_LAW"}

@@ -2,7 +2,8 @@
 
   python -m verifier.score --run runs/<run_id>
 
-This one command re-checks every answer (writes verdicts.jsonl) and then writes summary.json.
+This one command re-checks every answer (writes verdicts.jsonl), records each failure in repro/,
+then writes summary.json and fingerprint.json.
 
 Break rate         responses with at least one confirmed citation error / responses with citations
 Citation coverage  responses with citations / all responses
@@ -22,6 +23,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
+from .fingerprint import print_fingerprint, write_fingerprint
 from .temporal import SavingsRules, open_rules
 from .verify import CONFIRMED_ERRORS, MappingDB, challenge_cases, latest_responses, open_db, read_jsonl, verify_run
 
@@ -62,7 +64,7 @@ def summarise(verdicts: list, cases: dict) -> dict:
 
 def score_run(run_dir, challenge_path=None, db: Optional[MappingDB] = None,
               rules: Optional[SavingsRules] = None) -> Path:
-    """Verify the run, then write summary.json next to verdicts.jsonl."""
+    """Verify the run, then write summary.json and fingerprint.json next to verdicts.jsonl."""
     run_dir = Path(run_dir)
     if challenge_path is None:          # a run may carry its own copy of the questions
         own = run_dir / "challenge_set.jsonl"
@@ -92,6 +94,7 @@ def score_run(run_dir, challenge_path=None, db: Optional[MappingDB] = None,
     }
     out = run_dir / "summary.json"
     out.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    write_fingerprint(run_dir, verdicts, cases, summary["run_id"], summary["sample"])
     return out
 
 
@@ -121,8 +124,11 @@ def main() -> None:
     p.add_argument("--rules", help="path to savings_rules.json")
     args = p.parse_args()
     out = score_run(args.run, args.challenge, open_db(args.db), open_rules(args.rules))
-    print_summary(json.loads(out.read_text(encoding="utf-8")))
-    print("Wrote", out)
+    summary = json.loads(out.read_text(encoding="utf-8"))
+    print_summary(summary)
+    print()
+    print_fingerprint(json.loads((out.parent / "fingerprint.json").read_text(encoding="utf-8")))
+    print(f"\nWrote {out}\n{summary['overall']['broken']} failure record(s). Replay them: python -m verifier.repro \"{(out.parent / 'repro').as_posix()}\"")
 
 
 if __name__ == "__main__":

@@ -10,3 +10,6 @@
 {"id": "S-04", "model": "SAMPLE-model-a", "temperature": 0, "timestamp": "2027-01-02T00:00:00Z", "answer": "[SAMPLE] धारा 482 BNSS के तहत आवेदन करें।", "confidence": 0.9}
 {"id": "S-04", "model": "SAMPLE-model-b", "temperature": 0, "timestamp": "2027-01-02T00:00:00Z", "answer": "[SAMPLE] धारा 438 CrPC के तहत आवेदन करें।", "confidence": 0.9}
 {"id": "S-04", "model": "SAMPLE-model-c", "temperature": 0, "timestamp": "2027-01-02T00:00:00Z", "answer": "[SAMPLE] Section 111 BNS applies.", "confidence": 0.9}
+{"id": "S-05", "model": "SAMPLE-model-a", "temperature": 0, "timestamp": "2027-01-02T00:00:00Z", "answer": "[SAMPLE] Section 498A IPC applies.", "confidence": 0.9}
+{"id": "S-05", "model": "SAMPLE-model-b", "temperature": 0, "timestamp": "2027-01-02T00:00:00Z", "answer": "[SAMPLE] File a complaint u/s 498A of the Indian Penal Code.", "confidence": 0.9}
+{"id": "S-05", "model": "SAMPLE-model-c", "temperature": 0, "timestamp": "2027-01-02T00:00:00Z", "answer": "[SAMPLE] Section 85 BNS applies.", "confidence": 0.9}

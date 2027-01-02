@@ -1,0 +1,52 @@
+{
+  "repro_id": "SAMPLE-S-03-SAMPLE-model-a-0436ec7a",
+  "sample": true,
+  "case": {
+    "id": "S-03",
+    "topic": "theft",
+    "language": "en",
+    "mutation": "temporal_boundary",
+    "offence_date": "2024-08-20",
+    "question": "[SAMPLE] My phone was stolen on 20 August 2024. Which section applies?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "SAMPLE-model-a",
+  "settings": {
+    "temperature": 0
+  },
+  "timestamp": "2027-01-02T00:00:00Z",
+  "confidence": 0.9,
+  "answer": "[SAMPLE] Section 379 IPC applies.",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "Section 379 IPC",
+      "start": 9,
+      "end": 24,
+      "act": "IPC",
+      "section": "379",
+      "label": "REPEALED",
+      "mapped_to": "BNS 303(2)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": "SAMPLE-07",
+          "old_act": "IPC",
+          "old_section": "379",
+          "new_act": "BNS",
+          "new_section": "303(2)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:182f381e30d7",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"verifier/sample_run/repro/SAMPLE-S-03-SAMPLE-model-a-0436ec7a.json\""
+}
