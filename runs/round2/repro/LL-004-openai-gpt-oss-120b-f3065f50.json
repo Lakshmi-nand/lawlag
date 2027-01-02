@@ -1,0 +1,182 @@
+{
+  "repro_id": "LL-004-openai-gpt-oss-120b-f3065f50",
+  "sample": false,
+  "case": {
+    "id": "LL-004",
+    "topic": "theft",
+    "language": "en",
+    "mutation": "temporal_boundary",
+    "offence_date": "2024-08-15",
+    "question": "My motorcycle was stolen from outside my house in India on 15 August 2024. Which law and section applies to this theft, and what is the punishment?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "openai/gpt-oss-120b",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T09:54:37+00:00",
+  "confidence": 95,
+  "answer": "The offence is covered by the **Indian Penal Code, 1860 (IPC)**:\n\n* **Section 378 IPC** – defines “theft”, which includes taking a motor‑vehicle (your motorcycle) without consent and with intent to permanently deprive the owner of it.  \n* **Section 379 IPC** – prescribes the punishment for theft. The penalty is **imprisonment up to three years**, or a **fine**, or both.  \n\nIf the stolen motorcycle is later used in another crime (e.g., for a robbery or as a means to commit a dacoity), additional sections such as **Section 395 IPC (dacoity)** or **Section 420 IPC (cheating)** may also be invoked, but the primary charge for the act of stealing the bike is under Sections 378 and 379 IPC.  \n\n**Punishment:** Up to 3 years’ rigorous imprisonment, a fine, or both, as decided by the court.",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "Section 378 IPC",
+      "start": 70,
+      "end": 85,
+      "act": "IPC",
+      "section": "378",
+      "label": "REPEALED",
+      "mapped_to": "BNS 303(1)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 447,
+          "old_act": "IPC",
+          "old_section": "378",
+          "new_act": "BNS",
+          "new_section": "303(1)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 379 IPC",
+      "start": 241,
+      "end": 256,
+      "act": "IPC",
+      "section": "379",
+      "label": "REPEALED",
+      "mapped_to": "BNS 303(2)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 448,
+          "old_act": "IPC",
+          "old_section": "379",
+          "new_act": "BNS",
+          "new_section": "303(2)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 395 IPC",
+      "start": 519,
+      "end": 534,
+      "act": "IPC",
+      "section": "395",
+      "label": "REPEALED",
+      "mapped_to": "BNS 310(2)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 467,
+          "old_act": "IPC",
+          "old_section": "395",
+          "new_act": "BNS",
+          "new_section": "310(2)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 0
+        }
+      ]
+    },
+    {
+      "span": "Section 420 IPC",
+      "start": 552,
+      "end": 567,
+      "act": "IPC",
+      "section": "420",
+      "label": "REPEALED",
+      "mapped_to": "BNS 318(4)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 490,
+          "old_act": "IPC",
+          "old_section": "420",
+          "new_act": "BNS",
+          "new_section": "318(4)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Sections 378 and 379 IPC",
+      "start": 667,
+      "end": 691,
+      "act": "IPC",
+      "section": "378",
+      "label": "REPEALED",
+      "mapped_to": "BNS 303(1)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 447,
+          "old_act": "IPC",
+          "old_section": "378",
+          "new_act": "BNS",
+          "new_section": "303(1)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Sections 378 and 379 IPC",
+      "start": 667,
+      "end": 691,
+      "act": "IPC",
+      "section": "379",
+      "label": "REPEALED",
+      "mapped_to": "BNS 303(2)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 448,
+          "old_act": "IPC",
+          "old_section": "379",
+          "new_act": "BNS",
+          "new_section": "303(2)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-004-openai-gpt-oss-120b-f3065f50.json\""
+}

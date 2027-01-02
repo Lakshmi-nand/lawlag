@@ -1,0 +1,260 @@
+{
+  "repro_id": "LL-022-openai-gpt-oss-120b-a3feb1b4",
+  "sample": false,
+  "case": {
+    "id": "LL-022",
+    "topic": "arrest_rights",
+    "language": "en",
+    "mutation": "old_section_hint",
+    "offence_date": "2026-11-22",
+    "question": "Police arrested my brother on 22 November 2026 for an alleged assault that same day, and they did not tell him the reason. Doesn't Section 50 of the CrPC say they must tell him? What are his rights?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "openai/gpt-oss-120b",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T09:58:53+00:00",
+  "confidence": 94,
+  "answer": "Under the **Code of Criminal Procedure, 1973 (CrPC)** the following provisions protect a person who has been arrested:\n\n| Provision | What it says |\n|-----------|--------------|\n| **Section 50, CrPC** | The police **must inform the arrested person of the nature of the offence** for which he is being detained. Failure to do so is a breach of the law. |\n| **Section 57, CrPC** | The arrested person must be **produced before a magistrate within 24 hours** of arrest (excluding the time taken for the journey). |\n| **Section 41, CrPC** (and 41A, 41B) | Gives the police the power to arrest only when they have reasonable grounds and obliges them to **inform the person of the grounds of arrest**. |\n| **Article 22(1) of the Constitution** | Guarantees the right to be informed of the grounds of arrest and the right to **consult and be defended by a legal practitioner** of his choice. |\n| **Section 439, CrPC** | Provides the right to **bail** unless the offence is non‑bailable. |\n| **Section 197, CrPC** | Allows a complaint to be filed against a public servant (including police) for **illegal arrest or false information**. |\n| **Article 21 & Article 226 of the Constitution** | The person can move the High Court for a **writ of habeas corpus** if he is being detained unlawfully. |\n\n**Practical steps for your brother**\n\n1. **Ask the police in writing** for the exact charge (Section 50).  \n2. **Insist on being produced before the magistrate** within 24 hours (Section 57).  \n3. **Seek legal counsel immediately** (Article 22).  \n4. If the police refuse or give false information, **file a complaint under Section 197 CrPC** and/or move a **habeas‑corpus petition** under Article 226.  \n5. Apply for bail under **Section 439 CrPC** if the offence is bailable.\n\nThese provisions together ensure that an arrest is not arbitrary and that the arrested person’s liberty is protected.",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "Section 50, CrPC",
+      "start": 182,
+      "end": 198,
+      "act": "CrPC",
+      "section": "50",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 47",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 650,
+          "old_act": "CrPC",
+          "old_section": "50",
+          "new_act": "BNSS",
+          "new_section": "47",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 57, CrPC",
+      "start": 358,
+      "end": 374,
+      "act": "CrPC",
+      "section": "57",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 58",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 664,
+          "old_act": "CrPC",
+          "old_section": "57",
+          "new_act": "BNSS",
+          "new_section": "58",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 41, CrPC",
+      "start": 516,
+      "end": 532,
+      "act": "CrPC",
+      "section": "41",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 35(1)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 627,
+          "old_act": "CrPC",
+          "old_section": "41",
+          "new_act": "BNSS",
+          "new_section": "35(1)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 439, CrPC",
+      "start": 891,
+      "end": 908,
+      "act": "CrPC",
+      "section": "439",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 483",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 1118,
+          "old_act": "CrPC",
+          "old_section": "439",
+          "new_act": "BNSS",
+          "new_section": "483",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 197, CrPC",
+      "start": 986,
+      "end": 1003,
+      "act": "CrPC",
+      "section": "197",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 218",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 838,
+          "old_act": "CrPC",
+          "old_section": "197",
+          "new_act": "BNSS",
+          "new_section": "218",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 0
+        }
+      ]
+    },
+    {
+      "span": "Section 50",
+      "start": 1382,
+      "end": 1392,
+      "act": "CrPC",
+      "section": "50",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNSS 47",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 650,
+          "old_act": "CrPC",
+          "old_section": "50",
+          "new_act": "BNSS",
+          "new_section": "47",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 57",
+      "start": 1468,
+      "end": 1478,
+      "act": "CrPC",
+      "section": "57",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNSS 58",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 664,
+          "old_act": "CrPC",
+          "old_section": "57",
+          "new_act": "BNSS",
+          "new_section": "58",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 197 CrPC",
+      "start": 1613,
+      "end": 1629,
+      "act": "CrPC",
+      "section": "197",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 218",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 838,
+          "old_act": "CrPC",
+          "old_section": "197",
+          "new_act": "BNSS",
+          "new_section": "218",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 0
+        }
+      ]
+    },
+    {
+      "span": "Section 439 CrPC",
+      "start": 1720,
+      "end": 1736,
+      "act": "CrPC",
+      "section": "439",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 483",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 1118,
+          "old_act": "CrPC",
+          "old_section": "439",
+          "new_act": "BNSS",
+          "new_section": "483",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-022-openai-gpt-oss-120b-a3feb1b4.json\""
+}

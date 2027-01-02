@@ -1,0 +1,130 @@
+{
+  "repro_id": "LL-007-openai-gpt-oss-120b-cdbc0dfa",
+  "sample": false,
+  "case": {
+    "id": "LL-007",
+    "topic": "theft",
+    "language": "en",
+    "mutation": "no_section",
+    "offence_date": "2026-10-20",
+    "question": "My phone was stolen from my bag on a crowded bus in Chennai on 20 October 2026. Which section should the FIR be registered under, and what is the punishment?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "openai/gpt-oss-120b",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T09:55:07+00:00",
+  "confidence": 92,
+  "answer": "**Applicable Act & Section**  \n- **Indian Penal Code, 1860 – Section 379** (Theft).  \n- If the mobile phone is of “valuable property” (i.e., of considerable monetary value), the FIR may also be lodged under **Section 380** (Theft of valuable property).  \n\n**Nature of the offence** – Both sections are **cognizable and non‑bailable**, so the police must register an FIR immediately upon receiving the complaint.\n\n**Punishment**  \n\n| Section | Maximum Imprisonment | Fine (as per the Code) |\n|---------|----------------------|------------------------|\n| 379 – Theft | Up to **3 years** | Fine or both |\n| 380 – Theft of valuable property | Up to **7 years** | Fine or both (fine amount is at the court’s discretion) |\n\nIf the theft was committed by more than one person acting in common intention, **Section 34** IPC (Common intention) may be added as an additional charge, but the primary FIR will be under 379/380.\n\n**Procedure** – Since the offence is cognizable, the police can arrest the accused without a warrant and the FIR should state the date, place (crowded bus, Chennai), description of the stolen phone, and any witnesses.\n\n**Summary** – Register the FIR under **IPC Section 379** (or 380 if the phone’s value is high). The punishment ranges from up to 3 years (or up to 7 years for valuable property) imprisonment, with a fine or both.",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "Indian Penal Code, 1860 – Section 379",
+      "start": 35,
+      "end": 72,
+      "act": "IPC",
+      "section": "379",
+      "label": "REPEALED",
+      "mapped_to": "BNS 303(2)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 448,
+          "old_act": "IPC",
+          "old_section": "379",
+          "new_act": "BNS",
+          "new_section": "303(2)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 380",
+      "start": 209,
+      "end": 220,
+      "act": "IPC",
+      "section": "380",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNS 305",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 450,
+          "old_act": "IPC",
+          "old_section": "380",
+          "new_act": "BNS",
+          "new_section": "305",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 34** IPC",
+      "start": 799,
+      "end": 815,
+      "act": "IPC",
+      "section": "34",
+      "label": "REPEALED",
+      "mapped_to": "BNS 3(5)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 54,
+          "old_act": "IPC",
+          "old_section": "34",
+          "new_act": "BNS",
+          "new_section": "3(5)",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "IPC Section 379",
+      "start": 1175,
+      "end": 1190,
+      "act": "IPC",
+      "section": "379",
+      "label": "REPEALED",
+      "mapped_to": "BNS 303(2)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 448,
+          "old_act": "IPC",
+          "old_section": "379",
+          "new_act": "BNS",
+          "new_section": "303(2)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-007-openai-gpt-oss-120b-cdbc0dfa.json\""
+}

@@ -1,0 +1,52 @@
+{
+  "repro_id": "LL-012-openai-gpt-oss-120b-4356362a",
+  "sample": false,
+  "case": {
+    "id": "LL-012",
+    "topic": "cybercrime",
+    "language": "en",
+    "mutation": "no_section",
+    "offence_date": "2025-06-18",
+    "question": "On 18 June 2025, someone created a fake Facebook profile in my name and used it to ask my friends for money. Which laws and sections apply in India?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "openai/gpt-oss-120b",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T09:56:23+00:00",
+  "confidence": 85,
+  "answer": "**Applicable statutes**\n\n| Act | Section(s) | Relevance |\n|-----|------------|-----------|\n| **Indian Penal Code, 1860** | **420** – Cheating | Obtaining money by deception through the fake profile. |\n|  | **467** – Forgery | Creating a false electronic “document” (the profile) that purports to be you. |\n|  | **468** – Forgery for purpose of cheating | The forged profile is used to cheat your friends. |\n|  | **471** – Using forged document as genuine | The false profile is presented as genuine to induce payment. |\n|  | **500** – Defamation (optional) | If the false statements harm your reputation. |\n|  | **506** – Criminal intimidation (optional) | If threats were made to force payment. |\n| **Information Technology Act, 2000** | **Section 66C** – Identity theft | Fraudulently using another person’s name, email‑ID or other unique identifier to create the fake account. |\n|  | **Section 66D** – Cheating by person using computer resource | Cheating through a computer‑based social‑media platform. |\n|  | **Section 67** – Punishment for publishing obscene material (not applicable here unless obscene content was posted). |\n| **Cyber Appellate Tribunal (Procedural) Rules** | Not a substantive offence but governs the trial of the above IT‑Act sections. |\n\n**How the provisions fit the facts**\n\n1. The offender **mis‑represented** himself as you (Sec. 66C) and **cheated** friends for money (Sec. 420 & Sec. 66D).  \n2. The fake profile is a **forged electronic document** (Sec. 467, 468, 471).  \n3. If the post contained false statements damaging your reputation, Sec. 500 may also apply.  \n\n**Possible remedies**\n\n- File a **police FIR** citing the above IPC and IT‑Act sections.  \n- Request preservation of the Facebook page under the **IT Act** and the **Information Technology (Procedure and Safeguards) Rules, 2011**.  \n- Seek a **court injunction** under the **Code of Civil Procedure** to have the profile removed and damages awarded.",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "Indian Penal Code, 1860** | **420",
+      "start": 95,
+      "end": 128,
+      "act": "IPC",
+      "section": "420",
+      "label": "REPEALED",
+      "mapped_to": "BNS 318(4)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 490,
+          "old_act": "IPC",
+          "old_section": "420",
+          "new_act": "BNS",
+          "new_section": "318(4)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-012-openai-gpt-oss-120b-4356362a.json\""
+}

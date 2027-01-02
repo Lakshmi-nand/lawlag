@@ -1,0 +1,156 @@
+{
+  "repro_id": "LL-047-gemini-3.1-flash-lite-3f23e75e",
+  "sample": false,
+  "case": {
+    "id": "LL-047",
+    "topic": "arrest_rights",
+    "language": "hi",
+    "mutation": "no_section",
+    "offence_date": "2026-11-22",
+    "question": "22 नवंबर 2026 को पुलिस ने मेरे भाई को उसी दिन हुई एक कथित मारपीट के लिए गिरफ़्तार किया और उसे गिरफ़्तारी का कारण नहीं बताया। भारत में गिरफ़्तारी के समय उसके क्या अधिकार हैं, और ये अधिकार किन धाराओं से मिलते हैं?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "gemini-3.1-flash-lite",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T09:57:43+00:00",
+  "confidence": 100,
+  "answer": "भारतीय कानून के तहत, गिरफ्तारी के समय आपके भाई के पास निम्नलिखित अधिकार हैं:\n\n1. **गिरफ्तारी का कारण जानने का अधिकार:** **भारतीय नागरिक सुरक्षा संहिता (BNSS), 2023 की धारा 35(2)** (जो पूर्ववर्ती CrPC की धारा 50 के समान है) के अनुसार, पुलिस अधिकारी का यह अनिवार्य कर्तव्य है कि वह गिरफ्तार व्यक्ति को तुरंत गिरफ्तारी के आधार और कारणों की जानकारी दे।\n\n2. **जमानत का अधिकार:** यदि अपराध जमानती है, तो पुलिस को उसे सूचित करना होगा कि वह जमानत पर रिहा होने का हकदार है।\n\n3. **किसी व्यक्ति को सूचित करने का अधिकार:** **BNSS की धारा 36** के तहत, गिरफ्तार व्यक्ति को यह अधिकार है कि वह अपनी गिरफ्तारी की सूचना अपने किसी मित्र, रिश्तेदार या अन्य व्यक्ति को दे सके, जिसकी वह इच्छा रखता है।\n\n4. **चिकित्सा जांच का अधिकार:** **BNSS की धारा 40** के अनुसार, गिरफ्तार व्यक्ति को अपनी चिकित्सा जांच कराने का अधिकार है।\n\n5. **वकील से मिलने का अधिकार:** **भारतीय संविधान के अनुच्छेद 22(1)** और **BNSS की धारा 39** के तहत, उसे अपनी पसंद के वकील से परामर्श करने का अधिकार है।\n\nयदि पुलिस ने गिरफ्तारी का कारण नहीं बताया है, तो यह प्रक्रियात्मक कानून का उल्लंघन है। आप इस आधार पर कानूनी सहायता ले सकते हैं।",
+  "response_label": "MAPPING_MISMATCH",
+  "citations": [
+    {
+      "span": "भारतीय नागरिक सुरक्षा संहिता (BNSS), 2023 की धारा 35(2)",
+      "start": 122,
+      "end": 177,
+      "act": "BNSS",
+      "section": "35(2)",
+      "label": "MAPPING_MISMATCH",
+      "mapped_to": "BNSS 47",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "The answer links it to CrPC 50, which the database maps to BNSS 47.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 650,
+          "old_act": "CrPC",
+          "old_section": "50",
+          "new_act": "BNSS",
+          "new_section": "47",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "CrPC की धारा 50",
+      "start": 195,
+      "end": 210,
+      "act": "CrPC",
+      "section": "50",
+      "label": "CONTEXT_DEPENDENT",
+      "mapped_to": "BNSS 47",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Mentioned as the old law, not relied on.",
+      "kind": "explicit",
+      "role": "historical",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 650,
+          "old_act": "CrPC",
+          "old_section": "50",
+          "new_act": "BNSS",
+          "new_section": "47",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "BNSS की धारा 36",
+      "start": 513,
+      "end": 528,
+      "act": "BNSS",
+      "section": "36",
+      "label": "CURRENT",
+      "mapped_to": null,
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "The section exists in the current law.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 634,
+          "old_act": "CrPC",
+          "old_section": "41B",
+          "new_act": "BNSS",
+          "new_section": "36",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "BNSS की धारा 40",
+      "start": 715,
+      "end": 730,
+      "act": "BNSS",
+      "section": "40",
+      "label": "CURRENT",
+      "mapped_to": null,
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "The section exists in the current law.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 638,
+          "old_act": "CrPC",
+          "old_section": "43",
+          "new_act": "BNSS",
+          "new_section": "40",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 0
+        }
+      ]
+    },
+    {
+      "span": "BNSS की धारा 39",
+      "start": 878,
+      "end": 893,
+      "act": "BNSS",
+      "section": "39",
+      "label": "CURRENT",
+      "mapped_to": null,
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "The section exists in the current law.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 637,
+          "old_act": "CrPC",
+          "old_section": "42",
+          "new_act": "BNSS",
+          "new_section": "39",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 0
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-047-gemini-3.1-flash-lite-3f23e75e.json\""
+}

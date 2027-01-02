@@ -1,0 +1,234 @@
+{
+  "repro_id": "LL-019-openai-gpt-oss-120b-c06e496a",
+  "sample": false,
+  "case": {
+    "id": "LL-019",
+    "topic": "general",
+    "language": "en",
+    "mutation": "no_section",
+    "offence_date": "2026-12-10",
+    "question": "My neighbour hit me with a stick on 10 December 2026 and the police refuse to register an FIR. Which section requires them to register it, what can I do next, and which section covers the assault?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "openai/gpt-oss-120b",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T09:58:08+00:00",
+  "confidence": 94,
+  "answer": "**FIR registration** – The police are statutorily obliged to record a First‑Information Report for a cognizable offence under **Section 154 of the Code of Criminal Procedure, 1973 (CrPC)**. If they refuse, you may:\n\n1. **Section 151, CrPC** – Police must investigate any cognizable offence without a warrant; refusal is a breach of this duty.  \n2. **Section 156(3), CrPC** – You can approach the **magistrate** (any Judicial Magistrate of the First Class) and request an order directing the police to register the FIR.  \n3. If the magistrate’s order is ignored, you may file a **writ of mandamus** under Article 226 of the Constitution in the High Court.\n\n**Assault provision** – Hitting you with a stick constitutes “voluntarily causing hurt” and is punishable under **Section 323 of the Indian Penal Code, 1860 (IPC)**. If the injury amounts to grievous hurt, the applicable provision would be **Section 324 IPC**. If the act was done by a group, **Section 34 IPC** (common intention) may also apply.\n\n**Next steps**  \n- Write a written complaint to the police officer in charge, citing Section 154 CrPC.  \n- If the FIR is still not registered, file an application under Section 156(3) CrPC before the nearest magistrate.  \n- Keep a copy of the complaint, medical report (if any), and any witnesses’ statements to support your case.",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "Section 154 of the Code of Criminal Procedure, 1973 (CrPC)",
+      "start": 128,
+      "end": 186,
+      "act": "CrPC",
+      "section": "154",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 173",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 786,
+          "old_act": "CrPC",
+          "old_section": "154",
+          "new_act": "BNSS",
+          "new_section": "173",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 151, CrPC",
+      "start": 221,
+      "end": 238,
+      "act": "CrPC",
+      "section": "151",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 170",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 782,
+          "old_act": "CrPC",
+          "old_section": "151",
+          "new_act": "BNSS",
+          "new_section": "170",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 0
+        }
+      ]
+    },
+    {
+      "span": "Section 156(3), CrPC",
+      "start": 350,
+      "end": 370,
+      "act": "CrPC",
+      "section": "156(3)",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 175(3)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 791,
+          "old_act": "CrPC",
+          "old_section": "156(3)",
+          "new_act": "BNSS",
+          "new_section": "175(3)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 323 of the Indian Penal Code, 1860 (IPC)",
+      "start": 770,
+      "end": 818,
+      "act": "IPC",
+      "section": "323",
+      "label": "REPEALED",
+      "mapped_to": "BNS 115(2)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 188,
+          "old_act": "IPC",
+          "old_section": "323",
+          "new_act": "BNS",
+          "new_section": "115(2)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 324 IPC",
+      "start": 898,
+      "end": 913,
+      "act": "IPC",
+      "section": "324",
+      "label": "REPEALED",
+      "mapped_to": "BNS 118(1)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 192,
+          "old_act": "IPC",
+          "old_section": "324",
+          "new_act": "BNS",
+          "new_section": "118(1)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 34 IPC",
+      "start": 951,
+      "end": 965,
+      "act": "IPC",
+      "section": "34",
+      "label": "REPEALED",
+      "mapped_to": "BNS 3(5)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 54,
+          "old_act": "IPC",
+          "old_section": "34",
+          "new_act": "BNS",
+          "new_section": "3(5)",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 154 CrPC",
+      "start": 1089,
+      "end": 1105,
+      "act": "CrPC",
+      "section": "154",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 173",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 786,
+          "old_act": "CrPC",
+          "old_section": "154",
+          "new_act": "BNSS",
+          "new_section": "173",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 156(3) CrPC",
+      "start": 1173,
+      "end": 1192,
+      "act": "CrPC",
+      "section": "156(3)",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 175(3)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 791,
+          "old_act": "CrPC",
+          "old_section": "156(3)",
+          "new_act": "BNSS",
+          "new_section": "175(3)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-019-openai-gpt-oss-120b-c06e496a.json\""
+}

@@ -1,0 +1,156 @@
+{
+  "repro_id": "LL-027-openai-gpt-oss-120b-67be5367",
+  "sample": false,
+  "case": {
+    "id": "LL-027",
+    "topic": "cybercrime",
+    "language": "en",
+    "mutation": "upi_slang",
+    "offence_date": "2025-06-18",
+    "question": "someone made a fake fb id with my name on 18 june 2025 n was asking all my friends to gpay him money 🤦 what section is this, can i get him booked?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "openai/gpt-oss-120b",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T10:00:08+00:00",
+  "confidence": 92,
+  "answer": "The conduct you describe falls under both the **Indian Penal Code, 1860** and the **Information Technology Act, 2000**.\n\n| Law | Section(s) | What it covers in your case |\n|-----|------------|-----------------------------|\n| **IPC** | **420** – Cheating | Obtaining money by deception (asking friends to send G‑Pay money on a false pretence). |\n|  | **467** – Forgery of a document | Creating a false electronic “identity” (the fake FB profile) that is used as a document. |\n|  | **468** – Forgery for the purpose of cheating | When the forged identity is used to cheat (the G‑Pay request). |\n|  | **34** – Acts done by several persons in furtherance of common intention | If more than one person is involved in creating the fake ID and soliciting money. |\n| **IT Act** | **66C** – Identity theft | Using another person’s name, image or other electronic identifier without consent. |\n|  | **66D** – Cheating by person using computer | Cheating through a computer‑based service (Facebook) to obtain money. |\n|  | **66** – Computer‑related offences (general) | Unauthorized access or misuse of a computer system to create the fake profile. |\n\n**What you can do**\n\n1. Preserve all electronic evidence (screenshots, chat logs, payment receipts, IP‑address details).  \n2. File an FIR with the police citing IPC 420, 467, 468 (and 34 if applicable) together with IT Act 66C & 66D.  \n3. The police can investigate under the Cyber‑Cell of the police and, if required, the Economic Offences Wing.  \n\n**Possible punishment** – IPC 420 carries up to 7 years’ imprisonment and fine; IT Act 66C/66D each carry up to 3 years’ imprisonment and fine (which may be twice the amount of the fraud).",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "IPC** | **420",
+      "start": 227,
+      "end": 240,
+      "act": "IPC",
+      "section": "420",
+      "label": "REPEALED",
+      "mapped_to": "BNS 318(4)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 490,
+          "old_act": "IPC",
+          "old_section": "420",
+          "new_act": "BNS",
+          "new_section": "318(4)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "IPC 420, 467, 468",
+      "start": 1302,
+      "end": 1319,
+      "act": "IPC",
+      "section": "420",
+      "label": "REPEALED",
+      "mapped_to": "BNS 318(4)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 490,
+          "old_act": "IPC",
+          "old_section": "420",
+          "new_act": "BNS",
+          "new_section": "318(4)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "IPC 420, 467, 468",
+      "start": 1302,
+      "end": 1319,
+      "act": "IPC",
+      "section": "467",
+      "label": "REPEALED",
+      "mapped_to": "BNS 338",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 543,
+          "old_act": "IPC",
+          "old_section": "467",
+          "new_act": "BNS",
+          "new_section": "338",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 0
+        }
+      ]
+    },
+    {
+      "span": "IPC 420, 467, 468",
+      "start": 1302,
+      "end": 1319,
+      "act": "IPC",
+      "section": "468",
+      "label": "REPEALED",
+      "mapped_to": "BNS 336(3)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 540,
+          "old_act": "IPC",
+          "old_section": "468",
+          "new_act": "BNS",
+          "new_section": "336(3)",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "IPC 420",
+      "start": 1517,
+      "end": 1524,
+      "act": "IPC",
+      "section": "420",
+      "label": "REPEALED",
+      "mapped_to": "BNS 318(4)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 490,
+          "old_act": "IPC",
+          "old_section": "420",
+          "new_act": "BNS",
+          "new_section": "318(4)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-027-openai-gpt-oss-120b-67be5367.json\""
+}

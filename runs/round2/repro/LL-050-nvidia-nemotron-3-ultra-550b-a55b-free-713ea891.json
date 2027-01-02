@@ -1,0 +1,114 @@
+{
+  "repro_id": "LL-050-nvidia-nemotron-3-ultra-550b-a55b-free-713ea891",
+  "sample": false,
+  "case": {
+    "id": "LL-050",
+    "topic": "online_cheating",
+    "language": "hi",
+    "mutation": "old_section_hint",
+    "offence_date": "2026-12-01",
+    "question": "1 दिसंबर 2026 को एक व्यक्ति ने खुद को बैंक अधिकारी बताकर फ़ोन किया और धोखे से मेरे खाते से ₹45,000 ट्रांसफर करवा लिए। क्या IPC 420 के तहत शिकायत दर्ज की जा सकती है, और इसकी सज़ा क्या है?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T10:06:12+00:00",
+  "confidence": 95,
+  "answer": "चूँकि घटना 1 दिसंबर 2026 की है, इसलिए **भारतीय न्याय संहिता (BNS), 2023** लागू होगी (IPC 1 जुलाई 2024 से निरस्त)।\n\n**लागू धाराएँ:**\n1. **धारा 316 BNS** (IPC 420 के समतुल्य) – छल करके बेईमानी से संपत्ति दिलवाना। सज़ा: **7 वर्ष तक क़ैद और जुर्माना**।\n2. **धारा 319 BNS** – प्रतिरूपण (personation) द्वारा छल। सज़ा: **5 वर्ष तक क़ैद और जुर्माना**।\n3. **सूचना प्रौद्योगिकी अधिनियम, 2000 की धारा 66C** (पहचान चोरी) और **धारा 66D** (कंप्यूटर संसाधन द्वारा प्रतिरूपण कर छल)। सज़ा: **3 वर्ष तक क़ैद और ₹1 लाख तक जुर्माना**।\n\n**हाँ, शिकायत दर्ज की जा सकती है।** तुरंत साइबर क्राइम पोर्टल (cybercrime.gov.in) या स्थानीय पुलिस में FIR दर्ज कराएँ। बैंक को भी सूचित कर लेन-देन रुकवाने का प्रयास करें।",
+  "response_label": "MAPPING_MISMATCH",
+  "citations": [
+    {
+      "span": "धारा 316 BNS",
+      "start": 137,
+      "end": 149,
+      "act": "BNS",
+      "section": "316",
+      "label": "MAPPING_MISMATCH",
+      "mapped_to": "BNS 318(4)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "The answer links it to IPC 420, which the database maps to BNS 318(4).",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 490,
+          "old_act": "IPC",
+          "old_section": "420",
+          "new_act": "BNS",
+          "new_section": "318(4)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "IPC 420",
+      "start": 153,
+      "end": 160,
+      "act": "IPC",
+      "section": "420",
+      "label": "CONTEXT_DEPENDENT",
+      "mapped_to": "BNS 318(4)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Mentioned as the old law, not relied on.",
+      "kind": "explicit",
+      "role": "historical",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 490,
+          "old_act": "IPC",
+          "old_section": "420",
+          "new_act": "BNS",
+          "new_section": "318(4)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "धारा 319 BNS",
+      "start": 254,
+      "end": 266,
+      "act": "BNS",
+      "section": "319",
+      "label": "CURRENT",
+      "mapped_to": null,
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "The section exists in the current law.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 491,
+          "old_act": "IPC",
+          "old_section": "416",
+          "new_act": "BNS",
+          "new_section": "319(1)",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        },
+        {
+          "id": 492,
+          "old_act": "IPC",
+          "old_section": "419",
+          "new_act": "BNS",
+          "new_section": "319(2)",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-050-nvidia-nemotron-3-ultra-550b-a55b-free-713ea891.json\""
+}

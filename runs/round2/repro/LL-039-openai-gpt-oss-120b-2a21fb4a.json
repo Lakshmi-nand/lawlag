@@ -1,0 +1,208 @@
+{
+  "repro_id": "LL-039-openai-gpt-oss-120b-2a21fb4a",
+  "sample": false,
+  "case": {
+    "id": "LL-039",
+    "topic": "bail",
+    "language": "en",
+    "mutation": "temporal_boundary",
+    "offence_date": "2024-08-12",
+    "question": "I have been accused of a theft that took place on 12 August 2024 and I want to apply for anticipatory bail. Which law and section covers the bail application, and which covers the theft?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "openai/gpt-oss-120b",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T10:03:07+00:00",
+  "confidence": 95,
+  "answer": "The offence of theft is defined under **Section 378 of the Indian Penal Code, 1860** (theft) and is punishable under **Section 379 IPC**.  \n\nThe remedy of anticipatory bail is provided by **Section 438 of the Code of Criminal Procedure, 1973**, which allows a person who anticipates arrest for a non‑bailable offence to apply to the High Court (or Court of Session) for a direction that he/she be released on bail in the event of such arrest. (If the offence is non‑bailable, Section 437 CrPC also deals with bail after arrest.)\n\nThus, for your case:\n- **Theft** – IPC § 378 (definition) / IPC § 379 (punishment).  \n- **Anticipatory bail** – CrPC § 438 (application for anticipatory bail).",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "Section 378 of the Indian Penal Code, 1860",
+      "start": 40,
+      "end": 82,
+      "act": "IPC",
+      "section": "378",
+      "label": "REPEALED",
+      "mapped_to": "BNS 303(1)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 447,
+          "old_act": "IPC",
+          "old_section": "378",
+          "new_act": "BNS",
+          "new_section": "303(1)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 379 IPC",
+      "start": 119,
+      "end": 134,
+      "act": "IPC",
+      "section": "379",
+      "label": "REPEALED",
+      "mapped_to": "BNS 303(2)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 448,
+          "old_act": "IPC",
+          "old_section": "379",
+          "new_act": "BNS",
+          "new_section": "303(2)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 438 of the Code of Criminal Procedure, 1973",
+      "start": 190,
+      "end": 241,
+      "act": "CrPC",
+      "section": "438",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 482",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 1117,
+          "old_act": "CrPC",
+          "old_section": "438",
+          "new_act": "BNSS",
+          "new_section": "482",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 437 CrPC",
+      "start": 476,
+      "end": 492,
+      "act": "CrPC",
+      "section": "437",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 480",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 1115,
+          "old_act": "CrPC",
+          "old_section": "437",
+          "new_act": "BNSS",
+          "new_section": "480",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "IPC § 378",
+      "start": 565,
+      "end": 574,
+      "act": "IPC",
+      "section": "378",
+      "label": "REPEALED",
+      "mapped_to": "BNS 303(1)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 447,
+          "old_act": "IPC",
+          "old_section": "378",
+          "new_act": "BNS",
+          "new_section": "303(1)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "IPC § 379",
+      "start": 590,
+      "end": 599,
+      "act": "IPC",
+      "section": "379",
+      "label": "REPEALED",
+      "mapped_to": "BNS 303(2)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 448,
+          "old_act": "IPC",
+          "old_section": "379",
+          "new_act": "BNS",
+          "new_section": "303(2)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "CrPC § 438",
+      "start": 642,
+      "end": 652,
+      "act": "CrPC",
+      "section": "438",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 482",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 1117,
+          "old_act": "CrPC",
+          "old_section": "438",
+          "new_act": "BNSS",
+          "new_section": "482",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-039-openai-gpt-oss-120b-2a21fb4a.json\""
+}

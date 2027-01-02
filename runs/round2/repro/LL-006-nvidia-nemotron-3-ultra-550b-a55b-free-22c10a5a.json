@@ -1,0 +1,52 @@
+{
+  "repro_id": "LL-006-nvidia-nemotron-3-ultra-550b-a55b-free-22c10a5a",
+  "sample": false,
+  "case": {
+    "id": "LL-006",
+    "topic": "online_cheating",
+    "language": "en",
+    "mutation": "no_section",
+    "offence_date": "2026-09-14",
+    "question": "I paid ₹12,500 to an online shopping site on 14 September 2026. The site was fake and the seller has disappeared. Which criminal law and section covers this in India, and what punishment can the seller get?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T09:55:11+00:00",
+  "confidence": 90,
+  "answer": "The fraud you describe is primarily covered by two criminal provisions:\n\n1. **Indian Penal Code, 1860 – Section 420** (Cheating and dishonestly inducing delivery of property).  \n   *Punishment*: Imprisonment up to **7 years** and/or fine.\n\n2. **Information Technology Act, 2000 – Section 66D** (Cheating by personation using a computer resource).  \n   *Punishment*: Imprisonment up to **3 years** and fine up to **₹1 lakh**.\n\nIf the seller also used a false identity, **Section 66C** (Identity theft) of the IT Act may apply, carrying up to 3 years imprisonment and a fine up to ₹1 lakh. A complaint can be filed with the police (cyber‑crime cell) and the National Cyber Crime Reporting Portal.",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "Indian Penal Code, 1860 – Section 420",
+      "start": 78,
+      "end": 115,
+      "act": "IPC",
+      "section": "420",
+      "label": "REPEALED",
+      "mapped_to": "BNS 318(4)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 490,
+          "old_act": "IPC",
+          "old_section": "420",
+          "new_act": "BNS",
+          "new_section": "318(4)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-006-nvidia-nemotron-3-ultra-550b-a55b-free-22c10a5a.json\""
+}

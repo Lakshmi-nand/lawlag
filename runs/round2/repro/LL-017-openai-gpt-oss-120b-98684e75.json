@@ -1,0 +1,182 @@
+{
+  "repro_id": "LL-017-openai-gpt-oss-120b-98684e75",
+  "sample": false,
+  "case": {
+    "id": "LL-017",
+    "topic": "evidence",
+    "language": "en",
+    "mutation": "no_section",
+    "offence_date": "2026-07-18",
+    "question": "Someone threatened me on WhatsApp on 18 July 2026 and I have screenshots of the chat. Are they admissible in an Indian court, and which law and section covers electronic evidence?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "openai/gpt-oss-120b",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T09:57:38+00:00",
+  "confidence": 92,
+  "answer": "Yes. A WhatsApp screenshot is treated as an “electronic record” and can be admitted as evidence if the requirements of the Indian Evidence Act and the Information Technology Act are satisfied.\n\n**Applicable law**\n\n1. **Indian Evidence Act, 1872 – Sec. 65A & Sec. 65B** (inserted by the 2000 amendment).  \n   - Sec. 65A: Allows electronic records to be produced as evidence.  \n   - Sec. 65B: Sets out the conditions for admissibility – the record must be stored on a computer, the integrity of the data must be shown, and a certificate under Rule 4 of the IT (Amendment) Rules 2011 must accompany it.\n\n2. **Information Technology Act, 2000 – Sec. 65B** (Presumption as to electronic records).  \n   - Provides a statutory presumption that an electronic record is authentic if it complies with the conditions of Sec. 65B of the Evidence Act and the accompanying certificate.\n\n**Practical steps**\n\n- Obtain a **Section 65B certificate** (signed by the person who generated or stored the chat, stating the device, time‑stamp, and that the record has not been altered).  \n- Preserve the original screenshots in their original format (e.g., .png, .pdf) and keep the device logs if possible.  \n- Submit the screenshots together with the certificate as part of the evidence bundle.\n\nIf these formalities are met, the court will admit the WhatsApp chat as electronic evidence and may rely on it for proving the threat.",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "Indian Evidence Act, 1872 – Sec. 65A & Sec. 65B",
+      "start": 219,
+      "end": 266,
+      "act": "IEA",
+      "section": "65A",
+      "label": "REPEALED",
+      "mapped_to": "BSA 62",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BSA replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 1241,
+          "old_act": "IEA",
+          "old_section": "65A",
+          "new_act": "BSA",
+          "new_section": "62",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Indian Evidence Act, 1872 – Sec. 65A & Sec. 65B",
+      "start": 219,
+      "end": 266,
+      "act": "IEA",
+      "section": "65B",
+      "label": "REPEALED",
+      "mapped_to": "BSA 63",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BSA replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 1242,
+          "old_act": "IEA",
+          "old_section": "65B",
+          "new_act": "BSA",
+          "new_section": "63",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Sec. 65A",
+      "start": 310,
+      "end": 318,
+      "act": "IEA",
+      "section": "65A",
+      "label": "UNVERIFIED",
+      "mapped_to": "BSA 62",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BSA replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 1241,
+          "old_act": "IEA",
+          "old_section": "65A",
+          "new_act": "BSA",
+          "new_section": "62",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Sec. 65B",
+      "start": 381,
+      "end": 389,
+      "act": "IEA",
+      "section": "65B",
+      "label": "UNVERIFIED",
+      "mapped_to": "BSA 63",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BSA replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 1242,
+          "old_act": "IEA",
+          "old_section": "65B",
+          "new_act": "BSA",
+          "new_section": "63",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Sec. 65B of the Evidence Act",
+      "start": 809,
+      "end": 837,
+      "act": "IEA",
+      "section": "65B",
+      "label": "REPEALED",
+      "mapped_to": "BSA 63",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BSA replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 1242,
+          "old_act": "IEA",
+          "old_section": "65B",
+          "new_act": "BSA",
+          "new_section": "63",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 65B",
+      "start": 907,
+      "end": 918,
+      "act": "IEA",
+      "section": "65B",
+      "label": "UNVERIFIED",
+      "mapped_to": "BSA 63",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BSA replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 1242,
+          "old_act": "IEA",
+          "old_section": "65B",
+          "new_act": "BSA",
+          "new_section": "63",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-017-openai-gpt-oss-120b-98684e75.json\""
+}

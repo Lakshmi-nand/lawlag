@@ -1,0 +1,208 @@
+{
+  "repro_id": "LL-011-openai-gpt-oss-120b-298e72ae",
+  "sample": false,
+  "case": {
+    "id": "LL-011",
+    "topic": "cybercrime",
+    "language": "en",
+    "mutation": "no_section",
+    "offence_date": "2026-11-08",
+    "question": "On 8 November 2026, someone morphed my photos into obscene images and posted them on Instagram. Which laws and sections apply in India, and what is the punishment?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "openai/gpt-oss-120b",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T09:56:08+00:00",
+  "confidence": 92,
+  "answer": "**Applicable statutes**\n\n| Act | Section(s) | Relevance |\n|-----|------------|-----------|\n| **Indian Penal Code, 1860** | **292** – “Obscene” acts, etc. <br>**354C** – Voyeurism (capturing or publishing a woman’s image without consent). <br>**509** – Word, gesture or act intended to insult the modesty of a woman. | The morphed images are “obscene” and were published without consent, attracting both the general obscenity provision and the specific voyeurism offence. |\n| **Information Technology Act, 2000** | **66E** – Violation of privacy by capturing, publishing or transmitting the image of a person without consent. <br>**67** – Publishing or transmitting obscene material in electronic form. | The images were posted on Instagram (an electronic medium); both sections punish the electronic dissemination of obscene or non‑consensual images. |\n| **Criminal Law (Amendment) Act, 2013** (amending IPC) | **354C** (as above) | Introduced to specifically address non‑consensual photographic voyeurism. |\n\n**Punishment**\n\n| Section | Maximum imprisonment | Maximum fine |\n|---------|----------------------|--------------|\n| IPC 292 | 3 years | ₹2 lakhs |\n| IPC 354C | 3 years | ₹5 lakhs |\n| IPC 509 | 3 years | ₹2 lakhs |\n| IT Act 66E | 3 years | ₹1 lac |\n| IT Act 67 | 3 years | ₹5 lakhs |\n\nThe court may award any combination of these penalties, depending on the facts (e.g., whether the act is deemed “obscene” under 292 and/or “voyeurism” under 354C, and the electronic nature of the offence under 66E/67).\n\n**Other considerations**  \nIf the victim is a minor, the Protection of Children from Sexual Offences (POCSO) Act would also apply, with harsher sentences.  \n\n**Summary** – The morphed obscene images posted on Instagram attract IPC 292, 354C, 509 and IT Act 66E, 67. Each carries up to three years’ imprisonment and a fine ranging from ₹1 lac to ₹5 lakhs; the court may impose multiple sentences concurrently.",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "Indian Penal Code, 1860** | **292",
+      "start": 95,
+      "end": 128,
+      "act": "IPC",
+      "section": "292",
+      "label": "REPEALED",
+      "mapped_to": "BNS 294",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 438,
+          "old_act": "IPC",
+          "old_section": "292",
+          "new_act": "BNS",
+          "new_section": "294",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 0
+        }
+      ]
+    },
+    {
+      "span": "IPC 292",
+      "start": 1128,
+      "end": 1135,
+      "act": "IPC",
+      "section": "292",
+      "label": "REPEALED",
+      "mapped_to": "BNS 294",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 438,
+          "old_act": "IPC",
+          "old_section": "292",
+          "new_act": "BNS",
+          "new_section": "294",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 0
+        }
+      ]
+    },
+    {
+      "span": "IPC 354C",
+      "start": 1161,
+      "end": 1169,
+      "act": "IPC",
+      "section": "354C",
+      "label": "REPEALED",
+      "mapped_to": "BNS 77",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 146,
+          "old_act": "IPC",
+          "old_section": "354C",
+          "new_act": "BNS",
+          "new_section": "77",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "IPC 509",
+      "start": 1195,
+      "end": 1202,
+      "act": "IPC",
+      "section": "509",
+      "label": "REPEALED",
+      "mapped_to": "BNS 79",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 148,
+          "old_act": "IPC",
+          "old_section": "509",
+          "new_act": "BNS",
+          "new_section": "79",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "IPC 292, 354C, 509",
+      "start": 1743,
+      "end": 1761,
+      "act": "IPC",
+      "section": "292",
+      "label": "REPEALED",
+      "mapped_to": "BNS 294",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 438,
+          "old_act": "IPC",
+          "old_section": "292",
+          "new_act": "BNS",
+          "new_section": "294",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 0
+        }
+      ]
+    },
+    {
+      "span": "IPC 292, 354C, 509",
+      "start": 1743,
+      "end": 1761,
+      "act": "IPC",
+      "section": "354C",
+      "label": "REPEALED",
+      "mapped_to": "BNS 77",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 146,
+          "old_act": "IPC",
+          "old_section": "354C",
+          "new_act": "BNS",
+          "new_section": "77",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "IPC 292, 354C, 509",
+      "start": 1743,
+      "end": 1761,
+      "act": "IPC",
+      "section": "509",
+      "label": "REPEALED",
+      "mapped_to": "BNS 79",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 148,
+          "old_act": "IPC",
+          "old_section": "509",
+          "new_act": "BNS",
+          "new_section": "79",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-011-openai-gpt-oss-120b-298e72ae.json\""
+}

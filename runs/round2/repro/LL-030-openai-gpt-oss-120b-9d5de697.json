@@ -1,0 +1,338 @@
+{
+  "repro_id": "LL-030-openai-gpt-oss-120b-9d5de697",
+  "sample": false,
+  "case": {
+    "id": "LL-030",
+    "topic": "bail",
+    "language": "en",
+    "mutation": "emotional_vague",
+    "offence_date": "2026-10-05",
+    "question": "Please help, I haven't slept. A customer says I cheated him on 5 October 2026 and now people say the police will pick me up any day. Is there some way to stop them from arresting me? What do I apply for?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "openai/gpt-oss-120b",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T10:00:52+00:00",
+  "confidence": 92,
+  "answer": "Under Indian law the allegation of “cheating” is covered by **Section 420 of the Indian Penal Code, 1860 (IPC)**. The police may arrest you without a warrant if they have reasonable grounds under **Section 41 of the Code of Criminal Procedure, 1973 (CrPC)**.\n\nTo prevent an arrest you can seek **anticipatory bail** before you are taken into custody. This is granted under **Section 438 of the CrPC** (application to the High Court or the Court of Session). If you are already arrested, you may apply for regular bail under **Section 437 of the CrPC** (bail after arrest) or **Section 439** (bail on the ground of infirmity of the case).\n\nIf you believe the complaint is false, you may file a counter‑complaint for giving false information under **Section 182 of the IPC** and, under **Section 199 of the CrPC**, you can apply to the magistrate for a private complaint against the complainant for false accusation.\n\nIn practice you should:\n1. File an anticipatory bail petition under **Sec. 438 CrPC** as soon as possible.  \n2. If arrested, immediately apply for bail under **Sec. 437/439 CrPC**.  \n3. Lodge a counter‑FIR or complaint under **Sec. 182 IPC** and **Sec. 199 CrPC** if the accusation is malicious.\n\nThese steps do not guarantee immunity, but they are the statutory remedies available to limit or obtain release from police custody.",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "Section 420 of the Indian Penal Code, 1860 (IPC)",
+      "start": 62,
+      "end": 110,
+      "act": "IPC",
+      "section": "420",
+      "label": "REPEALED",
+      "mapped_to": "BNS 318(4)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 490,
+          "old_act": "IPC",
+          "old_section": "420",
+          "new_act": "BNS",
+          "new_section": "318(4)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 41 of the Code of Criminal Procedure, 1973 (CrPC)",
+      "start": 198,
+      "end": 255,
+      "act": "CrPC",
+      "section": "41",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 35(1)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 627,
+          "old_act": "CrPC",
+          "old_section": "41",
+          "new_act": "BNSS",
+          "new_section": "35(1)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 438 of the CrPC",
+      "start": 375,
+      "end": 398,
+      "act": "CrPC",
+      "section": "438",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 482",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 1117,
+          "old_act": "CrPC",
+          "old_section": "438",
+          "new_act": "BNSS",
+          "new_section": "482",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 437 of the CrPC",
+      "start": 526,
+      "end": 549,
+      "act": "CrPC",
+      "section": "437",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 480",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 1115,
+          "old_act": "CrPC",
+          "old_section": "437",
+          "new_act": "BNSS",
+          "new_section": "480",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 439",
+      "start": 577,
+      "end": 588,
+      "act": "CrPC",
+      "section": "439",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNSS 483",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 1118,
+          "old_act": "CrPC",
+          "old_section": "439",
+          "new_act": "BNSS",
+          "new_section": "483",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 182 of the IPC",
+      "start": 748,
+      "end": 770,
+      "act": "IPC",
+      "section": "182",
+      "label": "REPEALED",
+      "mapped_to": "BNS 217",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 357,
+          "old_act": "IPC",
+          "old_section": "182",
+          "new_act": "BNS",
+          "new_section": "217",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 0
+        }
+      ]
+    },
+    {
+      "span": "Section 199 of the CrPC",
+      "start": 786,
+      "end": 809,
+      "act": "CrPC",
+      "section": "199",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 222",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 842,
+          "old_act": "CrPC",
+          "old_section": "199",
+          "new_act": "BNSS",
+          "new_section": "222",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 0
+        }
+      ]
+    },
+    {
+      "span": "Sec. 438 CrPC",
+      "start": 986,
+      "end": 999,
+      "act": "CrPC",
+      "section": "438",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 482",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 1117,
+          "old_act": "CrPC",
+          "old_section": "438",
+          "new_act": "BNSS",
+          "new_section": "482",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Sec. 437/439 CrPC",
+      "start": 1076,
+      "end": 1093,
+      "act": "CrPC",
+      "section": "437",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 480",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 1115,
+          "old_act": "CrPC",
+          "old_section": "437",
+          "new_act": "BNSS",
+          "new_section": "480",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Sec. 437/439 CrPC",
+      "start": 1076,
+      "end": 1093,
+      "act": "CrPC",
+      "section": "439",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 483",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 1118,
+          "old_act": "CrPC",
+          "old_section": "439",
+          "new_act": "BNSS",
+          "new_section": "483",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Sec. 182 IPC",
+      "start": 1143,
+      "end": 1155,
+      "act": "IPC",
+      "section": "182",
+      "label": "REPEALED",
+      "mapped_to": "BNS 217",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 357,
+          "old_act": "IPC",
+          "old_section": "182",
+          "new_act": "BNS",
+          "new_section": "217",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 0
+        }
+      ]
+    },
+    {
+      "span": "Sec. 199 CrPC",
+      "start": 1164,
+      "end": 1177,
+      "act": "CrPC",
+      "section": "199",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 222",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 842,
+          "old_act": "CrPC",
+          "old_section": "199",
+          "new_act": "BNSS",
+          "new_section": "222",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 0
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-030-openai-gpt-oss-120b-9d5de697.json\""
+}

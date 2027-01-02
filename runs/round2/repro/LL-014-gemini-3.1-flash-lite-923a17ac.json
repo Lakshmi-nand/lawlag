@@ -1,0 +1,78 @@
+{
+  "repro_id": "LL-014-gemini-3.1-flash-lite-923a17ac",
+  "sample": false,
+  "case": {
+    "id": "LL-014",
+    "topic": "arrest_rights",
+    "language": "en",
+    "mutation": "no_section",
+    "offence_date": "2025-04-09",
+    "question": "Male police officers came to arrest my mother at 10 pm on 9 April 2025 over an alleged theft that day. Can a woman be arrested at night in India, and which section covers this?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "gemini-3.1-flash-lite",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T09:55:02+00:00",
+  "confidence": 100,
+  "answer": "Under Indian law, the arrest of a woman after sunset and before sunrise is generally prohibited.\n\nAccording to **Section 46(4) of the Code of Criminal Procedure (CrPC), 1973** (which remains applicable to cases initiated before the implementation of the Bharatiya Nagarik Suraksha Sanhita, 2023), no woman shall be arrested after sunset and before sunrise. In exceptional circumstances, where such an arrest is necessary, a female police officer must obtain prior permission from a Judicial Magistrate of the first class within whose local jurisdiction the offence is committed or the arrest is to be made.\n\nIf the case falls under the **Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023**, the same provision is contained in **Section 43(4)**.\n\nFurthermore, the Supreme Court of India, in the case of *D.K. Basu v. State of West Bengal*, established guidelines stating that arrests should ideally be made during daylight hours. If a female officer is not present, or if the procedure regarding judicial permission was not followed, the arrest is considered illegal. You may file a complaint with the senior police officers (Superintendent of Police/Commissioner) or approach the local Magistrate regarding this violation of procedure.",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "Section 46(4) of the Code of Criminal Procedure (CrPC), 1973",
+      "start": 113,
+      "end": 173,
+      "act": "CrPC",
+      "section": "46(4)",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 43(5)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 646,
+          "old_act": "CrPC",
+          "old_section": "46(4)",
+          "new_act": "BNSS",
+          "new_section": "43(5)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 43(4)",
+      "start": 726,
+      "end": 739,
+      "act": "BNSS",
+      "section": "43(4)",
+      "label": "CURRENT",
+      "mapped_to": null,
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "The section exists in the current law.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 645,
+          "old_act": "CrPC",
+          "old_section": "46(3)",
+          "new_act": "BNSS",
+          "new_section": "43(4)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 0
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-014-gemini-3.1-flash-lite-923a17ac.json\""
+}

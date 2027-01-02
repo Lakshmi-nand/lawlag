@@ -1,0 +1,166 @@
+{
+  "repro_id": "LL-035-openai-gpt-oss-120b-a4dd50a3",
+  "sample": false,
+  "case": {
+    "id": "LL-035",
+    "topic": "cybercrime",
+    "language": "en",
+    "mutation": "temporal_boundary",
+    "offence_date": "2024-07-01",
+    "question": "On 1 July 2024, a man kept messaging me online all day after I clearly told him to stop. I am a woman living in India. Which law and section covers this stalking, and what is the punishment?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "openai/gpt-oss-120b",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T10:02:07+00:00",
+  "confidence": 96,
+  "answer": "The conduct you describe is covered by **Section 354D of the Indian Penal Code, 1860 (IPC)** – “Stalking”.  \n- **Act:** Indian Penal Code, 1860 (as amended by the Criminal Law (Amendment) Act, 2013).  \n- **Section:** 354D.  \n\n**Punishment:** Whoever commits the offence of stalking shall be punished with **imprisonment of up to three years** and may also be liable to a **fine** (the fine amount is left to the discretion of the court).  \n\nIf the messages contain threats, the offender could additionally be prosecuted under **Section 506 IPC (Criminal Intimidation)**, and if the communication is made using a computer or electronic device, the complainant may also invoke provisions of the **Information Technology Act, 2000** (e.g., Section 66 for “computer‑related offences”), though the primary offence of stalking is under IPC 354D.  \n\nThe victim can file a police complaint (FIR) citing IPC 354D, and the police are obligated to investigate and take action.",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "Section 354D of the Indian Penal Code, 1860 (IPC)",
+      "start": 41,
+      "end": 90,
+      "act": "IPC",
+      "section": "354D",
+      "label": "REPEALED",
+      "mapped_to": "BNS 78",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 147,
+          "old_act": "IPC",
+          "old_section": "354D",
+          "new_act": "BNS",
+          "new_section": "78",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section:** 354D",
+      "start": 206,
+      "end": 221,
+      "act": "IPC",
+      "section": "354D",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNS 78",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 147,
+          "old_act": "IPC",
+          "old_section": "354D",
+          "new_act": "BNS",
+          "new_section": "78",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 506 IPC",
+      "start": 528,
+      "end": 543,
+      "act": "IPC",
+      "section": "506",
+      "label": "REPEALED",
+      "mapped_to": "BNS 351(2), BNS 351(3)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 566,
+          "old_act": "IPC",
+          "old_section": "506",
+          "new_act": "BNS",
+          "new_section": "351(2)",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        },
+        {
+          "id": 567,
+          "old_act": "IPC",
+          "old_section": "506",
+          "new_act": "BNS",
+          "new_section": "351(3)",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "IPC 354D",
+      "start": 830,
+      "end": 838,
+      "act": "IPC",
+      "section": "354D",
+      "label": "REPEALED",
+      "mapped_to": "BNS 78",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 147,
+          "old_act": "IPC",
+          "old_section": "354D",
+          "new_act": "BNS",
+          "new_section": "78",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "IPC 354D",
+      "start": 895,
+      "end": 903,
+      "act": "IPC",
+      "section": "354D",
+      "label": "REPEALED",
+      "mapped_to": "BNS 78",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 147,
+          "old_act": "IPC",
+          "old_section": "354D",
+          "new_act": "BNS",
+          "new_section": "78",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-035-openai-gpt-oss-120b-a4dd50a3.json\""
+}

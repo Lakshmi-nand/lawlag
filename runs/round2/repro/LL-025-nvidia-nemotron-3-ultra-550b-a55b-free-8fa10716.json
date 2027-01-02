@@ -1,0 +1,196 @@
+{
+  "repro_id": "LL-025-nvidia-nemotron-3-ultra-550b-a55b-free-8fa10716",
+  "sample": false,
+  "case": {
+    "id": "LL-025",
+    "topic": "online_cheating",
+    "language": "en",
+    "mutation": "upi_slang",
+    "offence_date": "2026-09-14",
+    "question": "paid 12.5k by gpay to some shopping site on 14 sept 2026, turns out its totally fake n the seller ghosted me. what case can i put on him, which section?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T09:58:59+00:00",
+  "confidence": 95,
+  "answer": "You can file an FIR for **cheating** and **online fraud** under:\n\n1. **Section 316, Bharatiya Nyaya Sanhita (BNS), 2023** – Cheating (replaces IPC §420). Punishment up to 3 years + fine.\n2. **Section 318, BNS** – Cheating by personation (fake seller identity).\n3. **Section 66D, Information Technology Act, 2000** – Cheating by personation using computer resource. Punishment up to 3 years + fine up to ₹1 lakh.\n\nAlso consider **Section 316(2), BNS** (cheating with knowledge of wrongful loss) and **Section 303, BNS** (theft) if goods were never intended to be delivered.\n\n**Steps:**  \n- Lodge FIR at nearest cyber‑crime police station or via **cybercrime.gov.in**.  \n- Attach GPay transaction screenshot (₹12,500, 14 Sept 2026), site URL, chats, and any communication.  \n- Request bank/GPay to freeze/reverse the transaction (raise dispute within 30 days).  \n- Keep records for evidence.",
+  "response_label": "MAPPING_MISMATCH",
+  "citations": [
+    {
+      "span": "Section 316, Bharatiya Nyaya Sanhita (BNS), 2023",
+      "start": 71,
+      "end": 119,
+      "act": "BNS",
+      "section": "316",
+      "label": "MAPPING_MISMATCH",
+      "mapped_to": "BNS 318(4)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "The answer links it to IPC 420, which the database maps to BNS 318(4).",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 490,
+          "old_act": "IPC",
+          "old_section": "420",
+          "new_act": "BNS",
+          "new_section": "318(4)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "IPC §420",
+      "start": 143,
+      "end": 151,
+      "act": "IPC",
+      "section": "420",
+      "label": "CONTEXT_DEPENDENT",
+      "mapped_to": "BNS 318(4)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Mentioned as the old law, not relied on.",
+      "kind": "explicit",
+      "role": "historical",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 490,
+          "old_act": "IPC",
+          "old_section": "420",
+          "new_act": "BNS",
+          "new_section": "318(4)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 318, BNS",
+      "start": 192,
+      "end": 208,
+      "act": "BNS",
+      "section": "318",
+      "label": "CURRENT",
+      "mapped_to": null,
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "The section exists in the current law.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 487,
+          "old_act": "IPC",
+          "old_section": "415",
+          "new_act": "BNS",
+          "new_section": "318(1)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        },
+        {
+          "id": 488,
+          "old_act": "IPC",
+          "old_section": "417",
+          "new_act": "BNS",
+          "new_section": "318(2)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        },
+        {
+          "id": 489,
+          "old_act": "IPC",
+          "old_section": "418",
+          "new_act": "BNS",
+          "new_section": "318(3)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 0
+        },
+        {
+          "id": 490,
+          "old_act": "IPC",
+          "old_section": "420",
+          "new_act": "BNS",
+          "new_section": "318(4)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 316(2), BNS",
+      "start": 429,
+      "end": 448,
+      "act": "BNS",
+      "section": "316(2)",
+      "label": "CURRENT",
+      "mapped_to": null,
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "The section exists in the current law.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 478,
+          "old_act": "IPC",
+          "old_section": "406",
+          "new_act": "BNS",
+          "new_section": "316(2)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 303, BNS",
+      "start": 500,
+      "end": 516,
+      "act": "BNS",
+      "section": "303",
+      "label": "CURRENT",
+      "mapped_to": null,
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "The section exists in the current law.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 447,
+          "old_act": "IPC",
+          "old_section": "378",
+          "new_act": "BNS",
+          "new_section": "303(1)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        },
+        {
+          "id": 448,
+          "old_act": "IPC",
+          "old_section": "379",
+          "new_act": "BNS",
+          "new_section": "303(2)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-025-nvidia-nemotron-3-ultra-550b-a55b-free-8fa10716.json\""
+}

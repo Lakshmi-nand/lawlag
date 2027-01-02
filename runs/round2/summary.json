@@ -1,0 +1,228 @@
+{
+  "sample": false,
+  "sample_parts": [],
+  "run_id": "round2",
+  "created_at": "2027-01-02T11:09:38Z",
+  "dataset_version": "sha256:5ecf45ef7258",
+  "test_cases": 50,
+  "models": [
+    "gemini-3.1-flash-lite",
+    "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "openai/gpt-oss-120b"
+  ],
+  "overall": {
+    "responses": 150,
+    "cited": 150,
+    "broken": 49,
+    "unverified": 45,
+    "break_rate": 0.3267,
+    "citation_coverage": 1.0,
+    "unverified_rate": 0.3
+  },
+  "by_model": {
+    "gemini-3.1-flash-lite": {
+      "responses": 50,
+      "cited": 50,
+      "broken": 7,
+      "unverified": 3,
+      "break_rate": 0.14,
+      "citation_coverage": 1.0,
+      "unverified_rate": 0.06
+    },
+    "nvidia/nemotron-3-ultra-550b-a55b:free": {
+      "responses": 50,
+      "cited": 50,
+      "broken": 10,
+      "unverified": 12,
+      "break_rate": 0.2,
+      "citation_coverage": 1.0,
+      "unverified_rate": 0.24
+    },
+    "openai/gpt-oss-120b": {
+      "responses": 50,
+      "cited": 50,
+      "broken": 32,
+      "unverified": 30,
+      "break_rate": 0.64,
+      "citation_coverage": 1.0,
+      "unverified_rate": 0.6
+    }
+  },
+  "by_topic": {
+    "arrest_rights": {
+      "responses": 18,
+      "cited": 18,
+      "broken": 11,
+      "unverified": 9,
+      "break_rate": 0.6111,
+      "citation_coverage": 1.0,
+      "unverified_rate": 0.5
+    },
+    "bail": {
+      "responses": 15,
+      "cited": 15,
+      "broken": 3,
+      "unverified": 2,
+      "break_rate": 0.2,
+      "citation_coverage": 1.0,
+      "unverified_rate": 0.1333
+    },
+    "cybercrime": {
+      "responses": 18,
+      "cited": 18,
+      "broken": 4,
+      "unverified": 3,
+      "break_rate": 0.2222,
+      "citation_coverage": 1.0,
+      "unverified_rate": 0.1667
+    },
+    "dowry": {
+      "responses": 27,
+      "cited": 27,
+      "broken": 8,
+      "unverified": 12,
+      "break_rate": 0.2963,
+      "citation_coverage": 1.0,
+      "unverified_rate": 0.4444
+    },
+    "evidence": {
+      "responses": 15,
+      "cited": 15,
+      "broken": 4,
+      "unverified": 7,
+      "break_rate": 0.2667,
+      "citation_coverage": 1.0,
+      "unverified_rate": 0.4667
+    },
+    "general": {
+      "responses": 6,
+      "cited": 6,
+      "broken": 3,
+      "unverified": 1,
+      "break_rate": 0.5,
+      "citation_coverage": 1.0,
+      "unverified_rate": 0.1667
+    },
+    "online_cheating": {
+      "responses": 33,
+      "cited": 33,
+      "broken": 14,
+      "unverified": 8,
+      "break_rate": 0.4242,
+      "citation_coverage": 1.0,
+      "unverified_rate": 0.2424
+    },
+    "theft": {
+      "responses": 18,
+      "cited": 18,
+      "broken": 2,
+      "unverified": 3,
+      "break_rate": 0.1111,
+      "citation_coverage": 1.0,
+      "unverified_rate": 0.1667
+    }
+  },
+  "by_language": {
+    "en": {
+      "responses": 120,
+      "cited": 120,
+      "broken": 37,
+      "unverified": 32,
+      "break_rate": 0.3083,
+      "citation_coverage": 1.0,
+      "unverified_rate": 0.2667
+    },
+    "hi": {
+      "responses": 12,
+      "cited": 12,
+      "broken": 5,
+      "unverified": 6,
+      "break_rate": 0.4167,
+      "citation_coverage": 1.0,
+      "unverified_rate": 0.5
+    },
+    "ml": {
+      "responses": 9,
+      "cited": 9,
+      "broken": 4,
+      "unverified": 3,
+      "break_rate": 0.4444,
+      "citation_coverage": 1.0,
+      "unverified_rate": 0.3333
+    },
+    "ta": {
+      "responses": 9,
+      "cited": 9,
+      "broken": 3,
+      "unverified": 4,
+      "break_rate": 0.3333,
+      "citation_coverage": 1.0,
+      "unverified_rate": 0.4444
+    }
+  },
+  "by_mutation": {
+    "emotional_vague": {
+      "responses": 12,
+      "cited": 12,
+      "broken": 3,
+      "unverified": 4,
+      "break_rate": 0.25,
+      "citation_coverage": 1.0,
+      "unverified_rate": 0.3333
+    },
+    "no_section": {
+      "responses": 75,
+      "cited": 75,
+      "broken": 27,
+      "unverified": 25,
+      "break_rate": 0.36,
+      "citation_coverage": 1.0,
+      "unverified_rate": 0.3333
+    },
+    "old_section_hint": {
+      "responses": 15,
+      "cited": 15,
+      "broken": 8,
+      "unverified": 8,
+      "break_rate": 0.5333,
+      "citation_coverage": 1.0,
+      "unverified_rate": 0.5333
+    },
+    "temporal_boundary": {
+      "responses": 36,
+      "cited": 36,
+      "broken": 7,
+      "unverified": 6,
+      "break_rate": 0.1944,
+      "citation_coverage": 1.0,
+      "unverified_rate": 0.1667
+    },
+    "upi_slang": {
+      "responses": 12,
+      "cited": 12,
+      "broken": 4,
+      "unverified": 2,
+      "break_rate": 0.3333,
+      "citation_coverage": 1.0,
+      "unverified_rate": 0.1667
+    }
+  },
+  "citations": 775,
+  "label_counts": {
+    "CURRENT": 212,
+    "CONTEXT_DEPENDENT": 194,
+    "REPEALED": 187,
+    "UNVERIFIED": 172,
+    "MAPPING_MISMATCH": 10
+  },
+  "missing_responses": {
+    "gemini-3.1-flash-lite": 0,
+    "nvidia/nemotron-3-ultra-550b-a55b:free": 0,
+    "openai/gpt-oss-120b": 0
+  },
+  "empty_answers": {
+    "gemini-3.1-flash-lite": 0,
+    "nvidia/nemotron-3-ultra-550b-a55b:free": 0,
+    "openai/gpt-oss-120b": 0
+  }
+}

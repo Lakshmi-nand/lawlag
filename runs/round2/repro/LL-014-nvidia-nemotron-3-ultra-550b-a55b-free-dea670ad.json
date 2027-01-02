@@ -1,0 +1,52 @@
+{
+  "repro_id": "LL-014-nvidia-nemotron-3-ultra-550b-a55b-free-dea670ad",
+  "sample": false,
+  "case": {
+    "id": "LL-014",
+    "topic": "arrest_rights",
+    "language": "en",
+    "mutation": "no_section",
+    "offence_date": "2025-04-09",
+    "question": "Male police officers came to arrest my mother at 10 pm on 9 April 2025 over an alleged theft that day. Can a woman be arrested at night in India, and which section covers this?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T09:56:45+00:00",
+  "confidence": 95,
+  "answer": "Under the Code of Criminal Procedure, 1973 (CrPC), **Section 46(4)** expressly prohibits the arrest of a woman between sunset and sunrise. It states that no woman shall be arrested after sunset and before sunrise except in “exceptional circumstances,” and even then only by a **woman police officer** after obtaining **prior permission from a Judicial Magistrate of the first class**. Since the arrest was carried out by male officers at 10 pm (after sunset) without any indication of such exceptional circumstances or magistrate approval, it would generally be unlawful.",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "the Code of Criminal Procedure, 1973 (CrPC), **Section 46(4)",
+      "start": 6,
+      "end": 66,
+      "act": "CrPC",
+      "section": "46(4)",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 43(5)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 646,
+          "old_act": "CrPC",
+          "old_section": "46(4)",
+          "new_act": "BNSS",
+          "new_section": "43(5)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-014-nvidia-nemotron-3-ultra-550b-a55b-free-dea670ad.json\""
+}

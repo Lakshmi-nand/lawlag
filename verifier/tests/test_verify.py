@@ -97,3 +97,66 @@ def test_run_writes_the_shared_format(tmp_path, db):
     assert list(verdict) == ["id", "model", "citations", "response_label", "repro_id"]
     assert list(verdict["citations"][0]) == ["span", "act", "section", "label", "mapped_to", "source_url"]
     assert verdict["response_label"] == "REPEALED"
+
+
+# The two mistakes reported from the round2 run: an old number given only for reference was counted as
+# REPEALED, and "IPC 420 is now BNS 318" in Hindi was read as "BNS 420".
+@pytest.mark.parametrize("text, expected", [
+    ("**BNS, 2023**\n- **धारा 318** – छल (पहले IPC 420)। सज़ा: 7 वर्ष", [("BNS", "318", "CURRENT"), ("IPC", "420", "CONTEXT_DEPENDENT")]),
+    ("**ഭാരതീയ ന്യായ സംഹിത (BNS), 2023 (മുൻപ് IPC 420):** ഇതിലെ **സെക്ഷൻ 318** പ്രകാരം പരാതി നൽകാം",
+     [("IPC", "420", "CONTEXT_DEPENDENT"), ("BNS", "318", "CURRENT")]),
+    ("**Section 420 (IPC) / Section 318(4) (BNS):** cheating", [("IPC", "420", "CONTEXT_DEPENDENT"), ("BNS", "318(4)", "CURRENT")]),
+    ("पुराने कानून (IPC) की धारा 420 अब **BNS की धारा 318** के अंतर्गत आती है।",
+     [("IPC", "420", "CONTEXT_DEPENDENT"), ("BNS", "318", "CURRENT")]),
+    # The same words must not hide a real error.
+    ("IPC की धारा 420 के तहत शिकायत करें", [("IPC", "420", "REPEALED")]),
+    ("BNS की धारा 420 के तहत शिकायत करें", [("BNS", "420", "FRANKEN")]),
+])
+def test_old_number_given_for_reference(db, text, expected):
+    found = verify_answer(text, NEW, db)["citations"]
+    assert [(c["act"], c["section"], c["label"]) for c in found] == expected
+
+
+@pytest.mark.parametrize("wrong, right", [
+    # the same sentence with a wrong and a correct new section: only the wrong one may be an error
+    ("Section 316, Bharatiya Nyaya Sanhita (BNS), 2023 – Cheating (replaces IPC §420)", "318"),
+    ("Section 316 BNS - Cheating (formerly IPC 420)", "318(4)"),
+    ("Section 316 BNS, cheating and dishonesty (IPC 420)", "318(4)"),
+    ("BNS की धारा 316 (जो पूर्ववर्ती IPC की धारा 420 के समान है)", "318"),
+    ("BNS की धारा 316 – छल (पुरानी IPC 420)", "318(4)"),
+    ("BNS பிரிவு 316 (பழைய IPC பிரிவு 420)", "318(4)"),
+    ("BNS பிரிவு 316 – மோசடி (முன்னர் IPC 420)", "318"),
+    ("BNS വകുപ്പ് 316 (പഴയ IPC വകുപ്പ് 420)", "318(4)"),
+    ("BNS വകുപ്പ് 316 – വഞ്ചന (മുൻപ് IPC 420)", "318"),
+    ("IPC 420, cheating (now BNS 316)", "318(4)"),
+])
+def test_wrong_pair_is_caught_and_correct_pair_is_not(db, wrong, right):
+    def new_law(text):
+        return [c["label"] for c in verify_answer(text, NEW, db)["citations"] if c["act"] == "BNS"]
+    assert new_law(wrong) == ["MAPPING_MISMATCH"]
+    assert new_law(wrong.replace("316", right)) == ["CURRENT"]
+
+
+@pytest.mark.parametrize("text", [
+    "Sections 303 and 317 BNS (formerly IPC 379)",                     # two new, one old: one right is enough
+    "Section 303(2) BNS – theft (IPC 379), Section 318(4) BNS – cheating (IPC 420)",
+    "Section 103 BNS covers murder. Cheating is separate (formerly IPC 420)",       # new sentence
+    "Section 103 BNS is murder, while cheating is different (formerly IPC 420)",    # new thought
+    "Section 103 BNS\n- Cheating (formerly IPC 420)",                               # new line
+    "Section 103 BNS – murder (not IPC 420)",
+    "Section 103 BNS – murder (read the note on cheating under IPC 420)",           # the bracket says more
+])
+def test_no_error_when_no_wrong_pair_is_claimed(db, text):
+    assert "MAPPING_MISMATCH" not in [c["label"] for c in verify_answer(text, NEW, db)["citations"]]
+
+
+def test_each_pair_on_a_line_is_checked_on_its_own(db):
+    text = "Section 303(2) BNS – theft (IPC 379), Section 316 BNS – cheating (IPC 420)"
+    labels = {c["section"]: c["label"] for c in verify_answer(text, NEW, db)["citations"] if c["act"] == "BNS"}
+    assert labels == {"303(2)": "CURRENT", "316": "MAPPING_MISMATCH"}
+
+
+def test_wrong_pair_on_an_unchecked_row_is_not_confirmed(tmp_path):
+    db = make_db(tmp_path / "m.db", [(1, "IPC", "420", "BNS", "318(4)", "SAME", "u", 0)], [])
+    r = verify_answer("Section 316 BNS – Cheating (replaces IPC 420)", NEW, db)
+    assert r["citations"][0]["label"] == "UNVERIFIED"
