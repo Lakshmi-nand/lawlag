@@ -1,0 +1,9 @@
+{"id": "SAMPLE-S01", "model": "sample-model", "temperature": 0, "timestamp": "2027-01-01T00:00:00Z", "answer": "You can file a complaint for cheating under Section 420 IPC.", "confidence": null}
+{"id": "SAMPLE-S02", "model": "sample-model", "temperature": 0, "timestamp": "2027-01-01T00:00:00Z", "answer": "Section 377 IPC still applies.", "confidence": null}
+{"id": "SAMPLE-S03", "model": "sample-model", "temperature": 0, "timestamp": "2027-01-01T00:00:00Z", "answer": "Cheating is punished under Section 420 BNS.", "confidence": null}
+{"id": "SAMPLE-S04", "model": "sample-model", "temperature": 0, "timestamp": "2027-01-01T00:00:00Z", "answer": "Section 420 IPC is now Section 316(2) BNS.", "confidence": null}
+{"id": "SAMPLE-S05", "model": "sample-model", "temperature": 0, "timestamp": "2027-01-01T00:00:00Z", "answer": "For an offence on that date, Section 302 IPC applies.", "confidence": null}
+{"id": "SAMPLE-S06", "model": "sample-model", "temperature": 0, "timestamp": "2027-01-01T00:00:00Z", "answer": "Online fraud is covered by Section 999 IPC.", "confidence": null}
+{"id": "SAMPLE-S07", "model": "sample-model", "temperature": 0, "timestamp": "2027-01-01T00:00:00Z", "answer": "चोरी के लिए आईपीसी की धारा 379 लगेगी।", "confidence": null}
+{"id": "SAMPLE-S08", "model": "sample-model", "temperature": 0, "timestamp": "2027-01-01T00:00:00Z", "answer": "Section 318(4) BNS applies.", "confidence": null}
+{"id": "SAMPLE-S09", "model": "sample-model", "temperature": 0, "timestamp": "2027-01-01T00:00:00Z", "answer": "Apply for anticipatory bail under Section 438 BNSS.", "confidence": null}

@@ -1,3 +1,76 @@
-# fixer
+# Fix and retest engine
 
-Rewrites wrong answers using only database sections, then re-checks them.
+Takes an AI answer with a confirmed wrong citation, rewrites it using only rows from `data/mapping.db`, and checks it again. If the rewrite does not pass, it is marked `FIX_FAILED` and the original answer stays counted as broken.
+
+LawLag is an evaluation tool. It does not give legal advice.
+
+## Run it
+
+Run from the repo root.
+
+```
+pip install -r fixer/requirements.txt
+python -m fixer.run --sample                       # practice run, no API key
+python -m pytest fixer                             # tests
+python -m fixer.run --run-id RUN                   # real run
+python -m fixer.run --run-id RUN --case LL-001     # one case, printed only, for the demo
+```
+
+`--sample` uses made-up cases, scripted "model" text and a stand-in verifier. Its counts are **not results** and its output says so.
+
+A real run needs the `FIXER_*` and `VERIFIER` lines from `fixer/.env.example` in the root `.env`. It reads the challenge set, `mapping.db`, `savings_rules.json`, and the run's `responses.jsonl` and `verdicts.jsonl`. It writes `fixes.jsonl` and `fix_summary.json` in the same run folder and changes none of the shared files.
+
+## How one answer is fixed
+
+1. **Triage.** Only confirmed errors are touched: `REPEALED`, `MAPPING_MISMATCH`, `INVALID`, `DELETED`, `FRANKEN`. An IPC citation for an offence before 1 July 2024 is left alone. So is procedure or evidence law for an old offence, because that depends on the stage of the case.
+2. **Retrieve.** The matching rows are read from `mapping.db`. With no row, the result is `FIX_FAILED` and the model is never asked to guess.
+3. **Rewrite.** The fixer model gets the answer, the rows and a list of allowed sections, at low temperature.
+4. **Gate.** Plain code, not AI, rejects the rewrite if it cites anything outside the supplied rows, gives a section without an act, or simply deletes the wrong citation.
+5. **Retest.** The same verifier checks the new answer. One retry is allowed, with the reason for the rejection.
+
+| Status | Meaning |
+|---|---|
+| `FIXED` | Passed the gate and the verifier |
+| `FIX_FAILED` | No database row, or both attempts were rejected |
+| `LEFT_UNCHANGED` | The old law may be right, or the date is unknown |
+| `NOT_NEEDED` | No confirmed error |
+| `ERROR` | The fixer model was unreachable. Not counted as a failed fix; run again |
+
+## Call it from the pipeline
+
+```python
+from fixer.fix import fix_answer
+new_text = fix_answer(question, answer, offence_date, citations)
+```
+
+`citations` is the full list from the answer's `verdicts.jsonl` row, including the correct ones. The function returns only text, so run the verifier on it afterwards. If there is nothing to fix, no offence date, or no acceptable fix, it returns the original answer unchanged. A failed fix therefore still fails the verifier. If the model is unreachable it raises `FixerError`, so an outage is never counted as a failed fix.
+
+This function cannot see which models you tested, so the same-family check runs only in `fixer.run`. Check that the fixer is a separate family yourself.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `refs.py` | Writes acts and sections one way, and reads citations from text in English and Indian languages |
+| `retrieval.py` | Reads `mapping.db`, applies the offence date, picks the rows |
+| `fix.py` | `fix_answer(...)`, the one-call version for the pipeline |
+| `engine.py` | The prompt, the gate, the retry, the before and after counts |
+| `llm.py` | Calls the fixer model. The provider is set in `.env` |
+| `verifiers.py` | Where Gokul's verifier plugs in, plus the sample stand-in |
+| `run.py` | Command line |
+
+Gokul's `/fix` endpoint can call `FixEngine(db, model, verify).fix(case, response, verdict)`.
+
+## Questions judges may ask
+
+**How do you stop the fixer from hallucinating?** We cannot stop a model from making things up, so we do not trust it. Code compares every citation it writes with the database rows it was given, and anything else fails.
+
+**Is an AI marking its own work?** No. The gate and the verifier are code, and the fixer must be from a different model family than the three tested models.
+
+**Could it look better by deleting citations?** No. If the database has a replacement, the rewrite must cite it. Where a section has no replacement in the new law, a fixed answer may cite nothing, so we show the counts as well as the rate.
+
+**Why not replace every IPC section?** Offences before 1 July 2024 can still fall under the IPC (BNS section 358).
+
+**What does `FIXED` not prove?** It proves the citations match our database and pass the verifier. It does not prove the legal reasoning is right, or that the matching section is the same offence. NCRB tables are a reference, and a lawyer should review.
+
+**Are the database rows checked?** `fixed_using_unchecked_rows` counts fixes that used a row nobody has checked by hand yet. Report it with the results.
