@@ -1,0 +1,55 @@
+{
+  "sample": true,
+  "note": "SAMPLE: fake data for building the dashboard. Never quote these numbers.",
+  "run_id": "SAMPLE-run",
+  "created_at": "2027-01-01",
+  "dataset_version": "SAMPLE",
+  "test_cases": 4,
+  "models": [
+    "SAMPLE-model-a",
+    "SAMPLE-model-b",
+    "SAMPLE-model-c"
+  ],
+  "overall": {
+    "responses": 12,
+    "cited": 11,
+    "broken": 5,
+    "break_rate": 0.4545,
+    "citation_coverage": 0.9167,
+    "unverified_rate": 0.0909
+  },
+  "by_model": {
+    "SAMPLE-model-a": {
+      "responses": 4,
+      "cited": 4,
+      "broken": 2,
+      "break_rate": 0.5,
+      "citation_coverage": 1.0,
+      "unverified_rate": 0.0
+    },
+    "SAMPLE-model-b": {
+      "responses": 4,
+      "cited": 4,
+      "broken": 1,
+      "break_rate": 0.25,
+      "citation_coverage": 1.0,
+      "unverified_rate": 0.25
+    },
+    "SAMPLE-model-c": {
+      "responses": 4,
+      "cited": 3,
+      "broken": 2,
+      "break_rate": 0.6667,
+      "citation_coverage": 0.75,
+      "unverified_rate": 0.0
+    }
+  },
+  "label_counts": {
+    "REPEALED": 3,
+    "CURRENT": 4,
+    "UNVERIFIED": 1,
+    "FRANKEN": 1,
+    "CONTEXT_DEPENDENT": 2,
+    "MAPPING_MISMATCH": 1
+  }
+}
