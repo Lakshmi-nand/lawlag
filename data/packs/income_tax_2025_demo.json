@@ -1,0 +1,42 @@
+{
+  "pack_format": 1,
+  "pack_id": "income_tax_2025_demo",
+  "name": "Income-tax Act 1961 to Income-tax Act 2025 (DEMO)",
+  "is_demo": true,
+  "disclaimer": "Three example rules that show the format. Not a complete table, not reviewed by a lawyer, and not used in LawLag's results.",
+  "old_act": "ITA1961",
+  "new_act": "ITA2025",
+  "acts": {
+    "ITA1961": {"title": "Income-tax Act, 1961", "aliases": ["Income Tax Act 1961", "IT Act 1961"]},
+    "ITA2025": {"title": "Income-tax Act, 2025", "aliases": ["Income Tax Act 2025", "IT Act 2025"]}
+  },
+  "date_basis": "First day of the tax year the income belongs to. This is not the date the question is asked.",
+  "savings": {
+    "section": "536",
+    "summary": "The 1961 Act still governs tax years that began before 1 April 2026, including proceedings started later.",
+    "source": "https://www.incometaxindia.gov.in/w/section-536-1"
+  },
+  "rules": [
+    {
+      "old_rule": {"section": "80C", "title": "Deduction for life insurance premia, provident fund contributions, etc."},
+      "new_rule": {"section": "123", "title": "Deduction for life insurance premia, deferred annuity, contributions to provident fund, etc."},
+      "status": "CHANGED",
+      "effective_date": "2026-04-01",
+      "source": "https://cleartax.in/s/income-tax-act-2025-section-numbers-old-vs-new"
+    },
+    {
+      "old_rule": {"section": "80D", "title": "Deduction in respect of health insurance premia"},
+      "new_rule": {"section": "126", "title": "Deduction in respect of health insurance premia"},
+      "status": "CHANGED",
+      "effective_date": "2026-04-01",
+      "source": "https://cleartax.in/s/income-tax-act-2025-section-numbers-old-vs-new"
+    },
+    {
+      "old_rule": {"section": "87A", "title": "Rebate of income-tax in case of certain individuals"},
+      "new_rule": {"section": "156", "title": "Rebate of income-tax in case of certain individuals"},
+      "status": "CHANGED",
+      "effective_date": "2026-04-01",
+      "source": "https://cleartax.in/s/income-tax-act-2025-section-numbers-old-vs-new"
+    }
+  ]
+}
