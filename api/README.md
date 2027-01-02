@@ -39,7 +39,8 @@ Add the file, restart the API, and the endpoint works.
 
 ## When a fix counts as FIXED
 The verifier checks the rewritten answer from scratch. It is FIX_FAILED if it still has a confirmed error, if a
-citation it relies on is UNVERIFIED, or if it no longer relies on any section. NOT_NEEDED means the original
+citation it relies on is UNVERIFIED, or if it no longer relies on any section. It is also FIX_FAILED if an old
+section kept its number and only changed Act (CrPC 57 to BNSS 57), unless the database has that pairing. NOT_NEEDED means the original
 answer had no confirmed error, so the fix engine was not called.
 
 ## Security
