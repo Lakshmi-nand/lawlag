@@ -26,6 +26,9 @@
       "old_act": "IPC",
       "new_act": "BNS",
       "new_section": "358",
+      "start_date": "2024-07-01",
+      "savings_section": "BNS 358",
+      "applies_by": "offence_date",
       "turns_on": "offence_date",
       "plain_rule": "The date of the offence decides. Before 1 July 2024 the IPC still applies, even if the FIR or trial comes later. From 1 July 2024 the BNS applies.",
       "cases": [
@@ -77,6 +80,9 @@
       "old_act": "CrPC",
       "new_act": "BNSS",
       "new_section": "531",
+      "start_date": "2024-07-01",
+      "savings_section": "BNSS 531",
+      "applies_by": "pending_matter",
       "turns_on": "proceeding_pending",
       "plain_rule": "The offence date alone does not decide. An appeal, application, trial, inquiry or investigation pending immediately before 1 July 2024 carries on under the CrPC. One first started later follows the BNSS, even for an IPC offence.",
       "cases": [
@@ -144,6 +150,9 @@
       "old_act": "IEA",
       "new_act": "BSA",
       "new_section": "170",
+      "start_date": "2024-07-01",
+      "savings_section": "BSA 170",
+      "applies_by": "pending_matter",
       "turns_on": "proceeding_pending",
       "plain_rule": "The offence date alone does not decide. An application, trial, inquiry, investigation, proceeding or appeal pending immediately before 1 July 2024 uses the Evidence Act. One first started later uses the BSA.",
       "cases": [
