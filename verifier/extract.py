@@ -67,10 +67,10 @@ def _alias(names: str, short: str) -> re.Pattern:
 
 _ALIASES = {
     "IPC": _alias(r"(?:the\s+)?(?:indian\s+)?penal\s+code|भारतीय\s+दंड\s+संहिता|भारतीय\s+दण्ड\s+संहिता"
-                  r"|आईपीसी|இந்திய\s+தண்டனைச்?\s+சட்டம்|ஐபிசி|ഇന്ത്യൻ\s+ശിക്ഷാ\s*നിയമം|ഐപിസി",
+                  r"|आईपीसी|இந்திய\s+தண்டனை(?:ச்)?\s+சட்டம்|ஐபிசி|ഇന്ത്യൻ\s+ശിക്ഷാ\s*നിയമം|ഐപിസി",
                   r"I\.\s?P\.\s?C\.?|IPC"),
     "CrPC": _alias(r"(?:the\s+)?code\s+of\s+criminal\s+procedure|criminal\s+procedure\s+code"
-                   r"|दंड\s+प्रक्रिया\s+संहिता|सीआरपीसी|குற்றவியல்\s+நடைமுறைச்?\s+சட்டம்|സിആർപിസി",
+                   r"|दंड\s+प्रक्रिया\s+संहिता|सीआरपीसी|குற்றவியல்\s+நடைமுறை(?:ச்)?\s+சட்டம்|സിആർപിസി",
                    r"Cr\.?\s?P\.\s?C\.?|Cr\.?\s?PC"),
     "IEA": _alias(r"(?:the\s+)?(?:indian\s+)?evidence\s+act|भारतीय\s+साक्ष्य\s+अधिनियम(?!\s*,?\s*2023)"
                   r"|इंडियन\s+एविडेंस\s+एक्ट", r"I\.E\.A\.?|IEA"),
@@ -86,8 +86,19 @@ _ALIASES = {
 }
 # Any other "... Act". Case-sensitive, so "the act of cheating" is not an Act.
 _OTHER_ACT = re.compile(
-    r"(?<![A-Za-z0-9])(?:(?:[A-Z][A-Za-z&.]*|of|and|from|for|to|in|against|the|\([^)\n]{1,40}\))\s+){1,12}Act(?![A-Za-z])"
-    r"|(?<![A-Za-z])(?:POCSO|NDPS|PMLA|UAPA|CPC|Constitution(?:\s+of\s+India)?)(?![A-Za-z])")
+    r"(?<![A-Za-z0-9])(?:(?:[A-Z][A-Za-z&.]*|of|and|from|for|to|in|against|the|\([^)\n]{1,40}\))\s+){1,12}Act(?![A-Za-z])" + YEAR +
+    
+    r"|(?<![A-Za-z])(?:(?:IT|MV|DV)-Act|MVA|PWDVA|POCSO|NDPS|PMLA|UAPA|CPC|Constitution(?:\s+of\s+India)?)(?![A-Za-z])")
+# The same for Acts named in Hindi, Tamil or Malayalam: a known name, or "<words> Act, <year>".
+_LAW_WORD = r"(?:अधिनियम|एक्ट|சட்டம்|ஆக்ட்|നിയമം|ആക്ട്|ആക്റ്റ്)"
+_OTHER_ACT_INDIC = re.compile(
+    rf"(?:सूचना\s+प्रौद्योगिकी|आईटी|दहेज\s+(?:निषेध|प्रतिषेध)|मोटर\s+(?:वाहन|यान)|தகவல்\s+தொழில்நுட்ப(?:ச்)?|IT|DV|MV)\s+{_LAW_WORD}"
+    rf"(?:{H}*\([^()\n]{{1,40}}\))?{YEAR}"
+    rf"|(?:{INDIC}+[^\S\n]+){{1,6}}{_LAW_WORD}(?:{H}*\([^()\n]{{1,40}}\))?{H}*,?{H}*\(?(?!1860|1872|1973|2023)(?:18|19|20)\d\d\)?"
+    r"|(?:भारतीय\s+)?संविधान|(?:இந்திய\s+)?அரசியலமைப்பு(?:ச்)?(?:\s+சட்டம்)?|ഭരണഘടനാ?")
+# The Constitution has Articles, so a loose "Section 50" after it never belongs to it.
+_CONSTITUTION = re.compile(r"Constitution|संविधान|அரசியலமைப்பு|ഭരണഘടന")
+_LEADING_WORDS = re.compile(r"(?:(?:and|of|for|from|to|in|against|the)\s+)+")
 _GENERIC_ACT = re.compile(r"^(?:\W|the|this|that|said|new|old|an|under|of|and|in|to|for|from)*Act$", F)
 
 SEC = (rf"(?:(?<![A-Za-z\-])(?<!sub )(?:sections?|secs?\.?|u/{H}?ss?\.?|ss?\.|(?-i:S))(?![A-Za-z])|§{{1,2}}"
@@ -101,25 +112,28 @@ END = rf"(?!\d)(?:(?![A-Za-z])|(?={ACT_START}))"
 # A number followed by one of these is a quantity, not a section ("Section 318(4), 7 years").
 UNIT = (rf"(?!{H}*-?{H}*(?:years?|yrs?|months?|days?|weeks?|hours?|lakhs?|crores?|rupees|people|persons?"
         r"|witness(?:es)?|steps?|ways?|times|sections|provisions|offences|other|more|%"
-        r"|jan|feb|mar|apr|may\s\d|june?|july?|aug|sep|oct|nov|dec|साल|वर्ष))")
+        r"|jan|feb|mar|apr|may\s\d|june?|july?|aug|sep|oct|nov|dec|साल|वर्ष|महीन|माह|दिन|घंट|घण्ट|लाख|हज़ार|रुपय|रुपए|जनवरी|फरवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|अक्टूबर|नवंबर|दिसंबर"
+        r"|ஆண்டு|வருட|மாதம்|மாதங்|நாள்|நாட்கள்|மணிநேர|மணி\s|லட்ச|ஜூன்|ஜூலை|ஆகஸ்ட்|டிசம்பர்|വർഷ|വര്‍ഷ|മാസ|ദിവസ|മണിക്കൂ|ലക്ഷ|ജൂൺ|ജൂലൈ|ഓഗസ്റ്റ്|ഡിസംബർ))")
 FIRST = rf"(?<!\d)\d{{1,4}}{SUFFIX}{END}{SUB}{UNIT}"
 NEXT = rf"(?<!\d)\d{{1,3}}{SUFFIX}{END}{SUB}{UNIT}"
 SEP = (rf"{H}*(?:,{H}*(?:and|or|&)?|/|;|&|\+|–|-|(?:and|or|to|r/w|read{H}+with|along{H}+with|as{H}+well{H}+as)(?![A-Za-z])"
        rf"|और|एवं|तथा|या|மற்றும்|கூடிய){H}*")
+NOT_YEAR = r"(?!(?:18|19|20)\d\d(?!\d))"   # "From 1 July 2024 the BNS applies" is not Section 2024 BNS
 LIST = rf"{FIRST}(?:{SEP}(?:{SEC}{H}*)?{NEXT})*"
 
 _NUMBER = re.compile(rf"(\d{{1,4}})({SUFFIX}){END}({SUB})", F)
 _SEC_LIST = re.compile(rf"{SEC}{H}*(?:no\.?)?{H}*[:\-]?{H}*(?P<list>{LIST})", F)
 # Malayalam/Tamil put the number first: "420-ാം വകുപ്പ്", "420வது பிரிவு"
-_NUM_FIRST = re.compile(rf"(?P<list>{FIRST}){H}*-?{INDIC}{{0,6}}{H}*(?:വകുപ്പ|பிரிவ)", F)
-_BARE_LIST = re.compile(rf"(?<![\dA-Za-z.])(?P<list>{LIST})", F)
-_NOT_SECTION = re.compile(rf"(?:chapters?|clauses?|articles?|orders?|rules?|para(?:graph)?|pages?|schedules?|all|sub-?{H}?sections?)"
+_NUM_FIRST = re.compile(rf"{NOT_YEAR}(?P<list>{FIRST}){H}*-?{INDIC}{{0,6}}{H}*(?:വകുപ്പ|பிரிவ)", F)
+_BARE_LIST = re.compile(rf"(?<![\dA-Za-z.]){NOT_YEAR}(?P<list>{LIST})", F)
+_NOT_SECTION = re.compile(rf"(?:chapters?|clauses?|articles?|orders?|rules?|para(?:graph)?|pages?|schedules?|all|sub-?{H}?sections?"
+                          r"|january|february|march|april|may|june|july|august|september|october|november|december)"
                           rf"{H}*$", F)
 
-_JOINERS = r"(?!और|या|एवं|तथा|மற்றும்|അഥവാ)"
+_JOINERS = r"(?!और|या|एवं|तथा|மற்றும்|അഥവാ|अब|இப்போது|ഇപ്പോൾ|ഇപ്പോള്‍)"
 _INDIC_LINK = rf"(?:{H}*{_JOINERS}{INDIC}{{1,12}})?"
-_TO_ACT = re.compile(rf"{H}*(?:\([^()\n]{{1,60}}\){H}*)?(?P<weak>[,(\[])?{H}*(?:(?:of|under|in|from){H}+)?"
-                     rf"(?:the{H}+)?{_INDIC_LINK}{H}*", F)
+_TO_ACT = re.compile(rf"(?:\)(?={H}*(?:of|under){H}))?{H}*(?:\([^()\n]{{1,60}}\){H}*)?(?P<weak>[,(\[])?{H}*"
+                     rf"(?:(?:of|under|in|from){H}+)?(?:the{H}+)?(?P<old>(?:old|erstwhile|former|repealed){H}+)?{_INDIC_LINK}{H}*", F)
 _FROM_ACT = re.compile(rf"(?:['’]s)?{_INDIC_LINK}{H}*[,:\-–(]?{H}*(?:(?:under|the){H}+)?", F)
 _ACT_HAS_NUMBER = re.compile(rf"(?:['’]s)?{_INDIC_LINK}[\s,:\-(]*(?:{SEC}{H}*)?\d{{1,3}}(?!\d)", F)
 
@@ -131,7 +145,7 @@ _LINK_CUE = (r"now|replaced|replaces|replacing|corresponds?|corresponding|equiva
              r"இப்போது|മുമ്പ്|ഇപ്പോൾ")
 _LINK = re.compile(rf"(?:[^\w\n.]|(?:{_FILLER}|{_LINK_CUE})(?![A-Za-z]))*", F)
 _CUE = re.compile(rf"(?<![A-Za-z])(?:{_LINK_CUE})(?![A-Za-z])|→|⇒|->|=", F)
-_BARE_LINK = re.compile(rf"{H}*[(\[/|]{H}*")
+_BARE_LINK = re.compile(rf"{H}*\)?{H}*[(\[/|]{H}*")
 _SWAP_BEFORE = re.compile(r"(?:replac\w*|instead of|rather than)\W*(?:the\W+)?$", F)
 _OLD_BEFORE = re.compile(r"(?<![A-Za-z])(?:old|former|formerly|earlier|erstwhile|previously|repealed|instead of|rather than|"
                          r"replac(?:es|ed|ing))\W*(?:the\W+|under\W+|as\W+)*$", F)
@@ -142,8 +156,20 @@ _OLD_CASES = re.compile(r"(?<!not )(?:before|prior to|until|till|up to)\s+(?:the
                         r"(?:(?:1st|1|01)(?:\s+of)?\s+July|July\s+(?:1st|1|01))(?!\d)", F)
 _OLD_AFTER = re.compile(r"\W*(?:\([^)\n]{1,40}\)\W*)?(?:which\s+)?(?:has\s+been|have\s+been|was|were|is|are|stands?)\s+"
                         r"(?:now\s+|since\s+)?(?:repealed|replaced|deleted|omitted|superseded|no longer)", F)
-_NEG_BEFORE = re.compile(r"(?:no such|there is no|(?<![A-Za-z])not|(?:do not|don['’]t|never|avoid)\s+"
-                         r"(?:use|using|cite|citing|apply|applying|rely on|file under|invoke))\W*(?:under\W+|the\W+)*$", F)
+# The same idea in Hindi, Tamil and Malayalam. "पहले" and its Tamil/Malayalam twins also mean "first",
+# so they count only straight after a bracket: "(पहले IPC 420)".
+_OLD_BEFORE_INDIC = re.compile(
+    rf"(?:(?:पूर्ववर्ती|पुराने|पुरानी|तत्कालीन|பழைய|முந்தைய|പഴയ|മുൻകാല)(?:\s+{INDIC}+)?|\(\s*(?:पहले|पूर्व|முன்பு|முன்னர்|മുൻപ്|മുമ്പ്))[\s(:]*$")
+_OLD_AFTER_INDIC = re.compile(
+    r"[\s)]*(?:(?:के|की)\s+(?:समान|समतुल्य|बराबर|अनुरूप|जगह|स्थान\s+पर)"
+    r"|-?\s*(?:ன்|இன்|க்கு)\s+(?:பதில|இணையான|சமமான)|-?\s*(?:നു|ന്|ന്‌|ക്ക്)?\s*(?:സമാന|തുല്യ|പകര))")
+# An Act named only as the one that was replaced: "the BNS, which replaced the IPC".
+_REPLACED_ACT = re.compile(r"(?:replac(?:es|ed|ing)|superseded|in place of|instead of|old|former|formerly|erstwhile|previously|earlier)"
+                           r"\s+(?:the\s+)?(?:old\s+|erstwhile\s+)?$", F)
+_NEG_BEFORE = re.compile(r"(?:no such|there is no|(?<![A-Za-z])not|(?:do not|don['’]t|never|avoid|cannot|can not|can['’]t|"
+                         r"should not|shouldn['’]t|must not|no longer)\s+(?:be\s+)?"
+                         r"(?:use|using|used|cite|citing|cited|apply|applying|rely on|invoke|invoked|"
+                         r"(?:file|filed|register|registered)(?:\s+(?:an?|the|your)\s+(?:fir|case|complaint))?(?=\s+under)))\W*(?:under\W+|the\W+)*$", F)
 _NEG_AFTER = re.compile(r"[^.\n]{0,15}?(?:(?:does|do) not exist|doesn['’]t exist|is not a (?:valid|real)|"
                         r"no longer exists?)", F)
 _SENTENCE_END = re.compile(r"(?<!\bS)(?<!\bSs)(?<!\bSec)(?<!\bNo)(?<!/s)(?<!\bvs)[.!?](?=\s)|[\n।]")
@@ -164,6 +190,7 @@ class _Act:
     end: int
     act: str
     used_after_number: bool = False   # True for the IPC in "Section 420 IPC"
+    background: bool = False          # named only as the old law, so later sections do not belong to it
 
 
 @dataclass
@@ -174,6 +201,8 @@ class _Group:
     sections: list
     act: Optional[str] = None
     kind: str = "inferred"
+    named: Optional[_Act] = None      # the Act mention it was attached to
+    old_word: bool = False            # "Section 420 of the erstwhile IPC"
 
 
 def _find_acts(text: str) -> list:
@@ -185,7 +214,15 @@ def _find_acts(text: str) -> list:
             work = work[:a.start] + "\0" * (a.end - a.start) + work[a.end:]
     for m in _OTHER_ACT.finditer(work):
         if not _GENERIC_ACT.match(m.group()):
+            lead = _LEADING_WORDS.match(m.group())        # "506 and the Dowry Prohibition Act" is two items
+            found.append(_Act(m.start() + (lead.end() if lead else 0), m.end(), OTHER))
+    for m in _OTHER_ACT_INDIC.finditer(work):
+        if not any(a.start < m.end() and m.start() < a.end for a in found):
             found.append(_Act(m.start(), m.end(), OTHER))
+    for a in found:
+        a.background = a.act in OLD_TO_NEW and bool(
+            _REPLACED_ACT.search(text[max(0, a.start - 40):a.start]) or _OLD_BEFORE_INDIC.search(text[max(0, a.start - 40):a.start])
+            or _OLD_AFTER_INDIC.match(text, a.end))
     return sorted(found, key=lambda a: a.start)
 
 
@@ -208,6 +245,9 @@ def _find_groups(text: str, acts: list) -> list:
     for m in _BARE_LIST.finditer(text):
         s, e = m.span("list")
         before = any(a.act != OTHER and re.fullmatch(rf"{H}*[-–]?{H}*", text[a.end:s]) for a in acts if a.end <= s)
+        # A table row with the Act in one cell and the number in the next: "| IPC | 420 | Cheating |"
+        cell = next((a for a in acts if a.end <= s and re.fullmatch(rf"{H}*\|{H}*", text[a.end:s])), None)
+        before = before or bool(cell and re.match(rf"{H}*[|–(-]", text[e:]))
         after = any(a.act != OTHER and re.fullmatch(rf"{H}*(?:of{H}+)?(?:the{H}+)?", text[e:a.start], F)
                     and not re.match(rf"{H}*(?:sections|provisions)", text[a.end:], F)
                     for a in acts if a.start >= e)
@@ -222,11 +262,17 @@ def _find_groups(text: str, acts: list) -> list:
         has_own = bool(nxt and _ACT_HAS_NUMBER.match(text, nxt.end))
         if link and link["weak"] and has_own:
             link = None                                   # "Section 420, BNS 318": BNS belongs to 318
-        back = bool(prv and not prv.used_after_number and _FROM_ACT.fullmatch(text, prv.end, g.start))
+        back = False
+        if prv and not prv.used_after_number:
+            closed = text[prv.end:prv.end + 1] == ")" and text[max(0, prv.start - 1):prv.start] == "("   # "old law (IPC) Section 420"
+            back = bool(_FROM_ACT.fullmatch(text, prv.end + closed, g.start)
+                        or re.fullmatch(rf"{H}*\|{H}*", text[prv.end:g.start]))
         if link and not (back and has_own):
             g.act, g.kind, g.end, nxt.used_after_number = nxt.act, "explicit", nxt.end, True
+            g.named, g.old_word = nxt, bool(link["old"])
         elif back:
             g.act, g.kind, g.start = prv.act, "explicit", prv.start
+            g.named = prv
     return groups
 
 
@@ -239,20 +285,38 @@ def _gap_link(text: str, a: _Group, b: _Group) -> bool:
     return bool(_LINK.fullmatch(gap) and (_CUE.search(gap) or _SWAP_BEFORE.search(text[max(0, a.start - 25):a.start])))
 
 
-def _infer_acts(text: str, groups: list, acts: list) -> None:
-    """Fill in a missing Act from context. The result always stays 'inferred'."""
+def _infer_acts(text: str, groups: list, acts: list) -> list:
+    """Fill in a missing Act from context (the result always stays 'inferred') and give every group its role."""
+    roles, loose = [], [a for a in acts if not (a.act == OTHER and _CONSTITUTION.search(text[a.start:a.end]))]
     for i, g in enumerate(groups):
-        if g.act:
-            continue
         near = groups[i - 1] if i else None
-        if near and near.act in PARTNER and _gap_link(text, near, g):
-            g.act = PARTNER[near.act]                     # "Section 420 IPC (now Section 318(4))"
-            continue
-        earlier = [a for a in acts if a.end <= g.start]
-        if earlier:
-            g.act = earlier[-1].act
-        elif len({a.act for a in acts}) == 1:
-            g.act = acts[0].act
+        after = groups[i + 1] if i + 1 < len(groups) else None
+        if not g.act:
+            earlier = [a for a in loose if a.end <= g.start]
+            if after and after.act and after.sections == g.sections and _BARE_LINK.fullmatch(text[g.end:after.start]):
+                g.act = after.act                         # the same section twice: "धारा 66 (Section 66 of the IT Act)"
+            elif near and near.act in PARTNER and _gap_link(text, near, g):
+                same = near.sections == g.sections        # "பிரிவு 318(4) (Section 318(4))" is one section, not a pair
+                g.act = near.act if same else PARTNER[near.act]   # "Section 420 IPC (now Section 318(4))"
+            elif earlier:
+                g.act = next((a for a in reversed(earlier) if not a.background), earlier[-1]).act
+            elif len({a.act for a in loose}) == 1:
+                g.act = loose[0].act
+            if g.act == OTHER:                            # "(Section 50)" in a summary, after CrPC 50 was cited above
+                g.act = next((e.act for e in groups[:i] if e.act in PARTNER and e.sections == g.sections), OTHER)
+        role = _role(text, g)
+        if role == "asserted" and near and _is_old_name_in_brackets(text, near, g):
+            role = "historical"
+        if role == "historical" and g.named:
+            g.named.background = True
+        roles.append(role)
+    return roles
+
+
+def _is_old_name_in_brackets(text: str, near: _Group, g: _Group) -> bool:
+    """'Section 115 BNS - causing hurt (323 IPC)': the bracket only gives the old number."""
+    return (g.act in OLD_TO_NEW and near.act == OLD_TO_NEW[g.act] and "\n" not in text[near.end:g.start]
+            and text[:g.start].rstrip().endswith("(") and text[g.end:].lstrip().startswith(")"))
 
 
 def _role(text: str, g: _Group) -> str:
@@ -262,7 +326,8 @@ def _role(text: str, g: _Group) -> str:
         return "negated"
     left, right = sentence_bounds(text, g.start, g.end)
     clause = text[left:g.start].split(";")[-1] + text[g.start:right].split(";")[0]
-    if g.act in OLD_TO_NEW and (_OLD_BEFORE.search(before) or _EARLIER_UNDER.search(before)
+    if g.act in OLD_TO_NEW and (g.old_word or _OLD_BEFORE.search(before) or _EARLIER_UNDER.search(before)
+                                or _OLD_BEFORE_INDIC.search(before) or _OLD_AFTER_INDIC.match(after)
                                 or _OLD_AFTER.match(after) or _OLD_CASES.search(clause)):
         return "historical"
     return "asserted"
@@ -308,11 +373,10 @@ def _llm_citations(answer: str, llm: Callable[[str], str]) -> tuple:
 def extract_citations(answer: str, llm: Optional[Callable[[str], str]] = None) -> ExtractionResult:
     """Extract every cited section. `llm` is any function: prompt text -> reply text."""
     text = re.sub(r"[*`_]", " ", answer)   # hide markdown; same length, so offsets still match
+    text = re.sub("[\u2010\u2011]", "-", text)   # special hyphens: "IT\u2011Act", "467\u2011468"
     acts = _find_acts(text)
     groups = _find_groups(text, acts)
-    _infer_acts(text, groups, acts)
-
-    roles = [_role(text, g) for g in groups]
+    roles = _infer_acts(text, groups, acts)
     pairs = [[] for _ in groups]
     for i in range(len(groups) - 1):
         a, b = groups[i], groups[i + 1]

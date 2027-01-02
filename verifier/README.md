@@ -65,7 +65,10 @@ Only confirmed errors count. It shows that models fail alike, not why.
 - NCRB tables are a reference. Corresponding sections are not always the same offence.
 - "318 IPC" alone is a real old section (concealment of birth), so it is FRANKEN only when written
   318(4) or described as cheating.
-- An Act taken from context, or found by the LLM, never produces a confirmed error.
+- An Act taken from context, or found by the LLM, never produces a confirmed error. This includes a section listed
+  under a heading such as "Indian Penal Code" when the line itself does not name the Act, so the break rate is cautious.
+- "Section 498A (IPC) / Section 85 (BNS)" counts as giving the old number next to the new one, not as an error.
+- In a table, an Act and number in neighbouring cells are read. Rows that leave the Act cell blank are not.
 - An offence date cannot show whether a CrPC or IEA matter was already pending, so those stay CONTEXT_DEPENDENT.
 - Shared errors need the exact same section: "BNS 316" and "BNS 316(2)" count as different.
 - One date per question: an offence that continued across 1 July 2024 is not modelled.
