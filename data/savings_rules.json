@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.0",
+  "checked_on": "2027-01-02",
+  "purpose": "Which criminal law applies on a given date, for LawLag's temporal logic. Evaluation aid only, not legal advice.",
+  "commencement_date": "2024-07-01",
+  "how_to_use": [
+    "Pick the rule whose new_act or old_act matches the cited act.",
+    "Read its cases from top to bottom and stop at the first one whose 'when' conditions all match. An empty 'when' always matches.",
+    "OLD means old_act applies, NEW means new_act applies, DEPENDS means the facts are not enough, so use the label CONTEXT_DEPENDENT.",
+    "For a cited new_act section, also check not_in_force before calling it CURRENT."
+  ],
+  "inputs": {
+    "offence_date": "YYYY-MM-DD or null. before_commencement means earlier than 2024-07-01. 2024-07-01 itself is on_or_after_commencement.",
+    "proceeding_pending": "true if this same appeal, application, trial, inquiry, investigation (or, for evidence, other proceeding) was already pending immediately before 2024-07-01. false if nothing in the case was. null if unknown, or if an earlier stage was pending but this is a new step."
+  },
+  "verification": {
+    "method": "Each quoted section was read in the Gazette of India PDF hosted by NCRB and compared with the India Code copy, marked 'As on the 6th October, 2025'. The quoted words match in both.",
+    "india_code_checked": true,
+    "india_code_as_on": "2025-10-06",
+    "note": "Any amendment after 6 October 2025 has not been checked."
+  },
+  "rules": [
+    {
+      "id": "SAV-BNS-358",
+      "subject": "offences and punishment",
+      "old_act": "IPC",
+      "new_act": "BNS",
+      "new_section": "358",
+      "turns_on": "offence_date",
+      "plain_rule": "The date of the offence decides. Before 1 July 2024 the IPC still applies, even if the FIR or trial comes later. From 1 July 2024 the BNS applies.",
+      "cases": [
+        {
+          "when": {
+            "offence_date": "before_commencement"
+          },
+          "result": "OLD",
+          "why": "BNS 358(2) keeps IPC liability, punishment and proceedings alive as if the IPC had not been repealed."
+        },
+        {
+          "when": {
+            "offence_date": "on_or_after_commencement"
+          },
+          "result": "NEW",
+          "why": "The BNS is in force from 1 July 2024, except section 106(2)."
+        },
+        {
+          "when": {},
+          "result": "DEPENDS",
+          "why": "No offence date given."
+        }
+      ],
+      "caution": "An offence that runs across 1 July 2024 has no single date here. Pass offence_date as null so the result is DEPENDS.",
+      "india_code": {
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/8007a80e-259b-429d-9ca4-1a2f474b5000/content#page=110",
+        "pdf_page": 110,
+        "as_on": "2025-10-06",
+        "verified": true
+      },
+      "source": {
+        "title": "Bharatiya Nyaya Sanhita, 2023 (Act 45 of 2023), section 358",
+        "url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/DownloadPDF/GazetteBNS2023.pdf#page=102",
+        "pdf_page": 102,
+        "quote": "any such proceeding or remedy may be instituted, continued or enforced, and any such penalty may be imposed as if that Code had not been repealed",
+        "verified": true
+      },
+      "commencement_source": {
+        "title": "S.O. 850(E), 23 February 2024",
+        "url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/DownloadPDF/GazetteNotificationOfBNS,BNSS,BSA.pdf#page=2",
+        "pdf_page": 2,
+        "quote": "appoints the 1st day of July, 2024 as the date on which the provisions of the said Sanhita, except the provision of sub-section (2) of section 106, shall come into force",
+        "verified": true
+      }
+    },
+    {
+      "id": "SAV-BNSS-531",
+      "subject": "criminal procedure",
+      "old_act": "CrPC",
+      "new_act": "BNSS",
+      "new_section": "531",
+      "turns_on": "proceeding_pending",
+      "plain_rule": "The offence date alone does not decide. An appeal, application, trial, inquiry or investigation pending immediately before 1 July 2024 carries on under the CrPC. One first started later follows the BNSS, even for an IPC offence.",
+      "cases": [
+        {
+          "when": {
+            "offence_date": "on_or_after_commencement"
+          },
+          "result": "NEW",
+          "why": "No proceeding about this offence could have been pending before 1 July 2024."
+        },
+        {
+          "when": {
+            "offence_date": "before_commencement",
+            "proceeding_pending": true
+          },
+          "result": "OLD",
+          "why": "BNSS 531(2)(a): a matter pending immediately before 1 July 2024 carries on under the CrPC."
+        },
+        {
+          "when": {
+            "offence_date": "before_commencement",
+            "proceeding_pending": false
+          },
+          "result": "NEW",
+          "why": "The saving in BNSS 531(2)(a) covers only pending matters, so a matter first started on or after 1 July 2024 follows the BNSS, even for an older offence."
+        },
+        {
+          "when": {},
+          "result": "DEPENDS",
+          "why": "The offence is old or undated, and we do not know if this matter was pending. Do not guess."
+        }
+      ],
+      "caution": "A new step in an older case, such as an appeal filed after 1 July 2024, turns on how courts read 531(2)(a). Pass proceeding_pending as null so the result is DEPENDS.",
+      "india_code": {
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=174",
+        "pdf_page": 174,
+        "as_on": "2025-10-06",
+        "verified": true
+      },
+      "source": {
+        "title": "Bharatiya Nagarik Suraksha Sanhita, 2023 (Act 46 of 2023), section 531 (continues on PDF page 157)",
+        "url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/DownloadPDF/GazetteBNSS2023.pdf#page=156",
+        "pdf_page": 156,
+        "quote": "if, immediately before the date on which this Sanhita comes into force, there is any appeal, application, trial, inquiry or investigation pending",
+        "verified": true
+      },
+      "commencement_source": {
+        "title": "S.O. 848(E), 23 February 2024",
+        "url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/DownloadPDF/GazetteNotificationOfBNS,BNSS,BSA.pdf#page=4",
+        "pdf_page": 4,
+        "quote": "except the provisions of the entry relating to section 106(2) of the Bharatiya Nyaya Sanhita, 2023, in the First Schedule",
+        "verified": true
+      },
+      "case_law": {
+        "title": "Parvinder Singh v. Directorate of Enforcement, 2026 LiveLaw (SC) 522, 19 May 2026",
+        "url": "https://www.livelaw.in/pdf_upload/2026/06/17/2026-livelaw-sc-522-parvinder-singh-v-directorate-of-enforcement-19-may-2026-680356.pdf",
+        "point": "A complaint filed in June 2024 but only numbered and listed was not yet a pending inquiry, so the BNSS applied when the court took cognizance on 2 July 2024.",
+        "verified": false,
+        "note": "Read through a page-summary tool, not line by line."
+      }
+    },
+    {
+      "id": "SAV-BSA-170",
+      "subject": "evidence",
+      "old_act": "IEA",
+      "new_act": "BSA",
+      "new_section": "170",
+      "turns_on": "proceeding_pending",
+      "plain_rule": "The offence date alone does not decide. An application, trial, inquiry, investigation, proceeding or appeal pending immediately before 1 July 2024 uses the Evidence Act. One first started later uses the BSA.",
+      "cases": [
+        {
+          "when": {
+            "offence_date": "on_or_after_commencement"
+          },
+          "result": "NEW",
+          "why": "No proceeding about this offence could have been pending before 1 July 2024."
+        },
+        {
+          "when": {
+            "offence_date": "before_commencement",
+            "proceeding_pending": true
+          },
+          "result": "OLD",
+          "why": "BSA 170(2): a matter pending immediately before 1 July 2024 carries on under the IEA."
+        },
+        {
+          "when": {
+            "offence_date": "before_commencement",
+            "proceeding_pending": false
+          },
+          "result": "NEW",
+          "why": "The saving in BSA 170(2) covers only pending matters, so a matter first started on or after 1 July 2024 follows the BSA, even for an older offence."
+        },
+        {
+          "when": {},
+          "result": "DEPENDS",
+          "why": "The offence is old or undated, and we do not know if this matter was pending. Do not guess."
+        }
+      ],
+      "caution": "Same as BNSS 531: a new step in an older case is DEPENDS. Section 170 also lists 'proceeding', a word BNSS 531(2)(a) does not use.",
+      "india_code": {
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/fa0f7526-d871-41f2-a644-2a42952211f5/content#page=51",
+        "pdf_page": 51,
+        "as_on": "2025-10-06",
+        "verified": true
+      },
+      "source": {
+        "title": "Bharatiya Sakshya Adhiniyam, 2023 (Act 47 of 2023), section 170",
+        "url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/DownloadPDF/GazetteBSA2023.pdf#page=45",
+        "pdf_page": 45,
+        "quote": "shall be dealt with under the provisions of the Indian Evidence Act, 1872, as in force immediately before such commencement, as if this Adhiniyam had not come into force",
+        "verified": true
+      },
+      "commencement_source": {
+        "title": "S.O. 849(E), 23 February 2024",
+        "url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/DownloadPDF/GazetteNotificationOfBNS,BNSS,BSA.pdf#page=6",
+        "pdf_page": 6,
+        "quote": "appoints the 1st day of July, 2024 as the date on which the provisions of the said Adhiniyam, shall come into force",
+        "verified": true
+      }
+    }
+  ],
+  "not_in_force": [
+    {
+      "id": "EXC-BNS-106-2",
+      "act": "BNS",
+      "section": "106(2)",
+      "subject": "causing death by rash and negligent driving, then escaping without reporting it (up to ten years)",
+      "plain_rule": "Enacted, but left out when the BNS commenced. An answer that treats it as law in force is wrong; one that says it is not yet in force is right.",
+      "in_force_from": null,
+      "suggested_label": "CONTEXT_DEPENDENT",
+      "label_note": "Never CURRENT. Not INVALID either, because the section exists. None of the agreed labels means 'not in force', so Gokul should confirm this choice.",
+      "related": "Section 106(1), death by negligence, is in force. The matching First Schedule entry in the BNSS is also held back by S.O. 848(E).",
+      "india_code": {
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/8007a80e-259b-429d-9ca4-1a2f474b5000/content#page=47",
+        "pdf_page": 47,
+        "as_on": "2025-10-06",
+        "verified": true
+      },
+      "source": {
+        "title": "S.O. 850(E), 23 February 2024",
+        "url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/DownloadPDF/GazetteNotificationOfBNS,BNSS,BSA.pdf#page=2",
+        "pdf_page": 2,
+        "quote": "except the provision of sub-section (2) of section 106",
+        "verified": true
+      },
+      "text_source": {
+        "title": "BNS section 106",
+        "url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/DownloadPDF/GazetteBNS2023.pdf#page=34",
+        "pdf_page": 34,
+        "quote": "escapes without reporting it to a police officer or a Magistrate soon after the incident",
+        "verified": true
+      },
+      "status_since": {
+        "finding": "Still not in force on India Code as on 2025-10-06. No later notification found as of 2027-01-02.",
+        "verified": false,
+        "evidence": [
+          {
+            "title": "Delhi High Court dismisses PIL to enforce the unnotified section 106(2), 15 July 2026",
+            "url": "https://news.webindia123.com/news/Articles/India/20260715/4475064.html"
+          },
+          {
+            "title": "Law firm status note, December 2026: not yet in force",
+            "url": "https://neelambarjha.com/section-106-2-bns/"
+          }
+        ],
+        "note": "India Code's commencement footnote, as on 2025-10-06, still excludes 106(2). After that date this rests on news and a law firm page, because the e-Gazette could not be opened. Recheck before submission."
+      }
+    }
+  ]
+}
