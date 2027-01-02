@@ -21,3 +21,6 @@ runs/**/raw/
 # Verifier tests and sample database
 .pytest_cache/
 verifier/sample_mapping.db
+
+# Saved model answers and the call log
+.cache/
