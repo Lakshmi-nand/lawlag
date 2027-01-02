@@ -1,0 +1,316 @@
+{
+  "repro_id": "LL-047-nvidia-nemotron-3-ultra-550b-a55b-free-6cb6f154",
+  "sample": false,
+  "case": {
+    "id": "LL-047",
+    "topic": "arrest_rights",
+    "language": "hi",
+    "mutation": "no_section",
+    "offence_date": "2026-11-22",
+    "question": "22 नवंबर 2026 को पुलिस ने मेरे भाई को उसी दिन हुई एक कथित मारपीट के लिए गिरफ़्तार किया और उसे गिरफ़्तारी का कारण नहीं बताया। भारत में गिरफ़्तारी के समय उसके क्या अधिकार हैं, और ये अधिकार किन धाराओं से मिलते हैं?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T10:05:23+00:00",
+  "confidence": 95,
+  "answer": "भारत में गिरफ़्तारी के समय हर व्यक्ति को निम्नलिखित अधिकार प्राप्त हैं:\n\n1. **गिरफ़्तारी का कारण बताना** – दंड प्रक्रिया संहिता (CrPC) की **धारा 50(1)** के तहत पुलिस को गिरफ़्तार व्यक्ति को तुरंत गिरफ़्तारी के कारणों की लिखित सूचना देनी होगी।  \n2. **नामित व्यक्ति को सूचना** – **धारा 50A** के अनुसार गिरफ़्तार व्यक्ति के किसी परिजन या मित्र को गिरफ़्तारी की सूचना दी जानी चाहिए।  \n3. **24 घंटे के भीतर मजिस्ट्रेट के सामने पेशी** – **धारा 57** और **धारा 167** के तहत गिरफ़्तार व्यक्ति को 24 घंटे के अंदर निकटतम मजिस्ट्रेट के समक्ष प्रस्तुत करना अनिवार्य है।  \n4. **वकील से मिलने का अधिकार** – **धारा 41D** और संविधान के **अनुच्छेद 22(1)** के अनुसार गिरफ़्तार व्यक्ति को अपनी पसंद के वकील से परामर्श करने का अधिकार है।  \n5. **गिरफ़्तारी की प्रक्रिया का पालन** – **धारा 41, 41A, 41B, 41C** में गिरफ़्तारी की प्रक्रिया, नोटिस, रिकॉर्ड और अधिकारों का विवरण दिया गया है।  \n\nयदि पुलिस ने गिरफ़्तारी का कारण नहीं बताया, तो यह **धारा 50(1)** का उल्लंघन है और गिरफ़्तार व्यक्ति या उसके परिजन इस आधार पर न्यायालय में चुनौती दे सकते हैं।",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "दंड प्रक्रिया संहिता (CrPC) की **धारा 50(1)",
+      "start": 107,
+      "end": 150,
+      "act": "CrPC",
+      "section": "50(1)",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 47",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 650,
+          "old_act": "CrPC",
+          "old_section": "50",
+          "new_act": "BNSS",
+          "new_section": "47",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "धारा 50A",
+      "start": 279,
+      "end": 287,
+      "act": "CrPC",
+      "section": "50A",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNSS 48",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 651,
+          "old_act": "CrPC",
+          "old_section": "50A",
+          "new_act": "BNSS",
+          "new_section": "48",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "धारा 57** और **धारा 167",
+      "start": 433,
+      "end": 456,
+      "act": "CrPC",
+      "section": "57",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNSS 58",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 664,
+          "old_act": "CrPC",
+          "old_section": "57",
+          "new_act": "BNSS",
+          "new_section": "58",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "धारा 57** और **धारा 167",
+      "start": 433,
+      "end": 456,
+      "act": "CrPC",
+      "section": "167",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNSS 187",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 807,
+          "old_act": "CrPC",
+          "old_section": "167",
+          "new_act": "BNSS",
+          "new_section": "187",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "धारा 41D",
+      "start": 594,
+      "end": 602,
+      "act": "CrPC",
+      "section": "41D",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNSS 38",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 636,
+          "old_act": "CrPC",
+          "old_section": "41D",
+          "new_act": "BNSS",
+          "new_section": "38",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "धारा 41, 41A, 41B, 41C",
+      "start": 762,
+      "end": 784,
+      "act": "CrPC",
+      "section": "41",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNSS 35(1)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 627,
+          "old_act": "CrPC",
+          "old_section": "41",
+          "new_act": "BNSS",
+          "new_section": "35(1)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "धारा 41, 41A, 41B, 41C",
+      "start": 762,
+      "end": 784,
+      "act": "CrPC",
+      "section": "41A",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNSS 35(3), BNSS 35(4), BNSS 35(5), BNSS 35(6)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 629,
+          "old_act": "CrPC",
+          "old_section": "41A",
+          "new_act": "BNSS",
+          "new_section": "35(3)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        },
+        {
+          "id": 630,
+          "old_act": "CrPC",
+          "old_section": "41A",
+          "new_act": "BNSS",
+          "new_section": "35(4)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        },
+        {
+          "id": 631,
+          "old_act": "CrPC",
+          "old_section": "41A",
+          "new_act": "BNSS",
+          "new_section": "35(5)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        },
+        {
+          "id": 632,
+          "old_act": "CrPC",
+          "old_section": "41A",
+          "new_act": "BNSS",
+          "new_section": "35(6)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "धारा 41, 41A, 41B, 41C",
+      "start": 762,
+      "end": 784,
+      "act": "CrPC",
+      "section": "41B",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNSS 36",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 634,
+          "old_act": "CrPC",
+          "old_section": "41B",
+          "new_act": "BNSS",
+          "new_section": "36",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "धारा 41, 41A, 41B, 41C",
+      "start": 762,
+      "end": 784,
+      "act": "CrPC",
+      "section": "41C",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNSS 37",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 635,
+          "old_act": "CrPC",
+          "old_section": "41C",
+          "new_act": "BNSS",
+          "new_section": "37",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 0
+        }
+      ]
+    },
+    {
+      "span": "धारा 50(1)",
+      "start": 920,
+      "end": 930,
+      "act": "CrPC",
+      "section": "50(1)",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNSS 47",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 650,
+          "old_act": "CrPC",
+          "old_section": "50",
+          "new_act": "BNSS",
+          "new_section": "47",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-047-nvidia-nemotron-3-ultra-550b-a55b-free-6cb6f154.json\""
+}

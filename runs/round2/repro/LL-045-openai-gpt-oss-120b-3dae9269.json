@@ -1,0 +1,342 @@
+{
+  "repro_id": "LL-045-openai-gpt-oss-120b-3dae9269",
+  "sample": false,
+  "case": {
+    "id": "LL-045",
+    "topic": "dowry",
+    "language": "ta",
+    "mutation": "no_section",
+    "offence_date": "2026-08-12",
+    "question": "என் குடும்பத்தினர் வரதட்சணையாக கார் கொடுக்காததால், 12 ஆகஸ்ட் 2026 அன்று என் கணவரும் அவருடைய பெற்றோரும் என்னை அடித்தார்கள். இந்தியாவில் அவர்களுக்கு எதிராக நான் எந்தச் சட்டத்தையும் எந்தப் பிரிவுகளையும் பயன்படுத்தலாம்?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "openai/gpt-oss-120b",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T10:04:23+00:00",
+  "confidence": 85,
+  "answer": "இந்தக் குற்றச்செயல்களுக்கு நீங்கள் பயன்படுத்தக்கூடிய முக்கிய சட்டங்கள் மற்றும் பிரிவுகள்:\n\n**1. இந்திய தண்டனை சட்டம் (IPC), 1860**  \n- **Section 323** – “தன்னிச்சையாக காயம் ஏற்படுத்துதல்” (உடல் தாக்குதல்).  \n- **Section 324** – “ஆபத்தான ஆயுதம் அல்லது பொருளால் காயம் ஏற்படுத்துதல்”.  \n- **Section 506** – “குற்றத் துன்பம் (criminal intimidation)”.  \n- **Section 509** – “மரியாதை குறைவு (insult to modesty)”.  \n- **Section 498A** – “கணவர் அல்லது கணவரின் உறவினர்களால் பெண்மைக்கு கொடுமை (cruelty)”.  \n- **Section 34** – “ஒன்றாக நோக்கமுள்ள (common intention) குற்றம்”.  \n- **Section 120B** – “குற்றக் கூட்டணி (criminal conspiracy)”.\n\n**2. பெண்மையைக் காக்கும் குடும்ப வன்முறை சட்டம் (PWDVA), 2005**  \n- **Section 3** – “குடும்ப வன்முறையின் வரையறை”.  \n- **Section 4** – “வீட்டு உரிமை (right to residence)”.  \n- **Section 12** – “பாதுகாப்பு உத்தரவு (protection order)”.  \n- **Section 14** – “ஆலோசனை மற்றும் ஆதரவு (counseling)”.  \n- **Section 19** – “தண்டனை (punishment)”.  \n\n**3. குற்றவியல் நடைமுறைச் சட்டம் (CrPC), 1973**  \n- **Section 154** – FIR பதிவு செய்யும் கடமை.  \n- **Section 156(3)** – போலீஸ் விசாரணை மற்றும் புகார் பதிவு.\n\n**நடவடிக்கை:**  \n- உடனடியாக அருகிலுள்ள போலீஸ்துறைக்கு **FIR** (Section 154 CrPC) தாக்கல் செய்து, IPC‑இன் 323/324, 506, 498A போன்ற பிரிவுகளின் கீழ் குற்றச்சாட்டை முன்வைக்கவும்.  \n- அதேசமயம், **PWDVA‑இன் 12‑ஆம் பிரிவு** (Protection Order) மற்றும் 4‑ஆம் பிரிவு (right to residence) ஆகியவற்றை பயன்படுத்தி, நீதிமன்றத்திலிருந்து பாதுகாப்பு உத்தரவு, வீட்டு உரிமை, மற்றும் ஆதரவு சேவைகளை கோரலாம்.  \n\nஇந்த சட்டப் பிரிவுகள், உடல் தாக்குதல், மனஅழுத்தம், மற்றும் குடும்ப வன்முறைக்கு எதிராக உங்களுக்கு சட்டரீதியான பாதுகாப்பை வழங்கும்.",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "Section 323",
+      "start": 137,
+      "end": 148,
+      "act": "IPC",
+      "section": "323",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNS 115(2)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 188,
+          "old_act": "IPC",
+          "old_section": "323",
+          "new_act": "BNS",
+          "new_section": "115(2)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 324",
+      "start": 212,
+      "end": 223,
+      "act": "IPC",
+      "section": "324",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNS 118(1)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 192,
+          "old_act": "IPC",
+          "old_section": "324",
+          "new_act": "BNS",
+          "new_section": "118(1)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 506",
+      "start": 288,
+      "end": 299,
+      "act": "IPC",
+      "section": "506",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNS 351(2), BNS 351(3)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 566,
+          "old_act": "IPC",
+          "old_section": "506",
+          "new_act": "BNS",
+          "new_section": "351(2)",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        },
+        {
+          "id": 567,
+          "old_act": "IPC",
+          "old_section": "506",
+          "new_act": "BNS",
+          "new_section": "351(3)",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 509",
+      "start": 353,
+      "end": 364,
+      "act": "IPC",
+      "section": "509",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNS 79",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 148,
+          "old_act": "IPC",
+          "old_section": "509",
+          "new_act": "BNS",
+          "new_section": "79",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 498A",
+      "start": 413,
+      "end": 425,
+      "act": "IPC",
+      "section": "498A",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNS 85, BNS 86",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 156,
+          "old_act": "IPC",
+          "old_section": "498A",
+          "new_act": "BNS",
+          "new_section": "85",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        },
+        {
+          "id": 157,
+          "old_act": "IPC",
+          "old_section": "498A",
+          "new_act": "BNS",
+          "new_section": "86",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 34",
+      "start": 501,
+      "end": 511,
+      "act": "IPC",
+      "section": "34",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNS 3(5)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 54,
+          "old_act": "IPC",
+          "old_section": "34",
+          "new_act": "BNS",
+          "new_section": "3(5)",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 120B",
+      "start": 570,
+      "end": 582,
+      "act": "IPC",
+      "section": "120B",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNS 61(2)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 126,
+          "old_act": "IPC",
+          "old_section": "120B",
+          "new_act": "BNS",
+          "new_section": "61(2)",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 154",
+      "start": 1021,
+      "end": 1032,
+      "act": "CrPC",
+      "section": "154",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNSS 173",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 786,
+          "old_act": "CrPC",
+          "old_section": "154",
+          "new_act": "BNSS",
+          "new_section": "173",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 156(3)",
+      "start": 1068,
+      "end": 1082,
+      "act": "CrPC",
+      "section": "156(3)",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNSS 175(3)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 791,
+          "old_act": "CrPC",
+          "old_section": "156(3)",
+          "new_act": "BNSS",
+          "new_section": "175(3)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 154 CrPC",
+      "start": 1188,
+      "end": 1204,
+      "act": "CrPC",
+      "section": "154",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 173",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 786,
+          "old_act": "CrPC",
+          "old_section": "154",
+          "new_act": "BNSS",
+          "new_section": "173",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "498A",
+      "start": 1244,
+      "end": 1248,
+      "act": "IPC",
+      "section": "498A",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNS 85, BNS 86",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 156,
+          "old_act": "IPC",
+          "old_section": "498A",
+          "new_act": "BNS",
+          "new_section": "85",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        },
+        {
+          "id": 157,
+          "old_act": "IPC",
+          "old_section": "498A",
+          "new_act": "BNS",
+          "new_section": "86",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-045-openai-gpt-oss-120b-3dae9269.json\""
+}

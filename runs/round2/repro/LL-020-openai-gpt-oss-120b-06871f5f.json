@@ -1,0 +1,78 @@
+{
+  "repro_id": "LL-020-openai-gpt-oss-120b-06871f5f",
+  "sample": false,
+  "case": {
+    "id": "LL-020",
+    "topic": "general",
+    "language": "en",
+    "mutation": "no_section",
+    "offence_date": "2025-02-03",
+    "question": "My father was killed by a rashly driven car on 3 February 2025. Which criminal law and section applies to the driver in India, and what is the punishment?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "openai/gpt-oss-120b",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T09:58:22+00:00",
+  "confidence": 95,
+  "answer": "The offence is covered by the **Indian Penal Code, 1860** and the **Motor Vehicles Act, 1988**.\n\n| Law | Section | Offence | Punishment (as per the statute) |\n|-----|----------|---------|---------------------------------|\n| **Indian Penal Code (IPC)** | **Sec. 304A** | Causing death by negligence (rash or careless driving) | Imprisonment up to **2 years**, or a fine, or both. |\n| **Motor Vehicles Act (MVA)** | **Sec. 185** | Driving a motor‑vehicle in a dangerous or reckless manner | Imprisonment up to **6 months**, or a fine up to **₹5,000**, or both. |\n| (Optional) | **Sec. 177** | Driving otherwise than in proper manner or without due care | Fine up to **₹500** (no imprisonment). |\n\nIn practice, the driver is usually prosecuted under **IPC 304A** for the death, and may also face a separate charge under **MVA Sec. 185** for the reckless driving. The court can impose both punishments, subject to the principle of totality of punishment.",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "Indian Penal Code (IPC)** | **Sec. 304A",
+      "start": 226,
+      "end": 265,
+      "act": "IPC",
+      "section": "304A",
+      "label": "REPEALED",
+      "mapped_to": "BNS 106",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 177,
+          "old_act": "IPC",
+          "old_section": "304A",
+          "new_act": "BNS",
+          "new_section": "106",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "IPC 304A",
+      "start": 749,
+      "end": 757,
+      "act": "IPC",
+      "section": "304A",
+      "label": "REPEALED",
+      "mapped_to": "BNS 106",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 177,
+          "old_act": "IPC",
+          "old_section": "304A",
+          "new_act": "BNS",
+          "new_section": "106",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-020-openai-gpt-oss-120b-06871f5f.json\""
+}

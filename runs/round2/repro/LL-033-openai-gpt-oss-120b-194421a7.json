@@ -1,0 +1,104 @@
+{
+  "repro_id": "LL-033-openai-gpt-oss-120b-194421a7",
+  "sample": false,
+  "case": {
+    "id": "LL-033",
+    "topic": "online_cheating",
+    "language": "en",
+    "mutation": "temporal_boundary",
+    "offence_date": "2024-08-20",
+    "question": "A man took ₹30,000 from me online on 20 August 2024 by promising a job that did not exist. Which law and section applies to him in India, and what is the punishment?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "openai/gpt-oss-120b",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T10:01:37+00:00",
+  "confidence": 92,
+  "answer": "**Applicable law and sections**\n\n1. **Indian Penal Code, 1860** – **Section 420** (Cheating).  \n   - The act of inducing you to deliver ₹30,000 by falsely promising a job constitutes “cheating” and “dishonestly inducing delivery of property”.\n\n2. **Information Technology Act, 2000** – **Section 66D** (Cheating by person using computer).  \n   - Because the fraud was carried out online (through a computer or electronic communication), Section 66D also applies.\n\n**Punishment**\n\n| Provision | Maximum punishment |\n|-----------|--------------------|\n| **IPC Sec. 420** | Imprisonment up to **7 years** and/or fine (the fine is not prescribed; the court may impose any amount it deems fit). |\n| **IT Act Sec. 66D** | Imprisonment up to **3 years** and a fine up to **₹1 lakh** (or both). |\n\nBoth offences are **cognizable** and **non‑bailable**, so the police can arrest the accused without a warrant and the case can be investigated by the police.\n\n**Additional note**  \nIf the accused also used a false identity or forged documents, Sections 66C (identity theft) or 467 (forgery of valuable security) of the IPC may be invoked, but the core offences are covered by Sections 420 IPC and 66D IT Act.",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "Indian Penal Code, 1860** – **Section 420",
+      "start": 38,
+      "end": 79,
+      "act": "IPC",
+      "section": "420",
+      "label": "REPEALED",
+      "mapped_to": "BNS 318(4)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 490,
+          "old_act": "IPC",
+          "old_section": "420",
+          "new_act": "BNS",
+          "new_section": "318(4)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "IPC Sec. 420",
+      "start": 554,
+      "end": 566,
+      "act": "IPC",
+      "section": "420",
+      "label": "REPEALED",
+      "mapped_to": "BNS 318(4)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 490,
+          "old_act": "IPC",
+          "old_section": "420",
+          "new_act": "BNS",
+          "new_section": "318(4)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Sections 420 IPC",
+      "start": 1166,
+      "end": 1182,
+      "act": "IPC",
+      "section": "420",
+      "label": "REPEALED",
+      "mapped_to": "BNS 318(4)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 490,
+          "old_act": "IPC",
+          "old_section": "420",
+          "new_act": "BNS",
+          "new_section": "318(4)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-033-openai-gpt-oss-120b-194421a7.json\""
+}

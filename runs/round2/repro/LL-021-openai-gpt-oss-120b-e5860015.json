@@ -1,0 +1,124 @@
+{
+  "repro_id": "LL-021-openai-gpt-oss-120b-e5860015",
+  "sample": false,
+  "case": {
+    "id": "LL-021",
+    "topic": "dowry",
+    "language": "en",
+    "mutation": "old_section_hint",
+    "offence_date": "2026-08-12",
+    "question": "On 12 August 2026, my husband and his parents beat me because my family did not give them a car as dowry. Should I file a 498A case against them, and what is the punishment?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "openai/gpt-oss-120b",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T09:58:37+00:00",
+  "confidence": 92,
+  "answer": "हाँ, आप अपने पति और उनके माता‑पिता के खिलाफ **धारा 498A भारतीय दंड संहिता (IPC)** के तहत मामला दर्ज कर सकती हैं। धारा 498A “पत्नी के प्रति क्रूरता” को दंडित करती है, जिसमें शारीरिक मार‑पीट, मानसिक उत्पीड़न और आर्थिक दबाव (जैसे दहेज की माँग) शामिल हैं।\n\n**दंड**  \n- अधिकतम **तीन वर्ष** तक की जेल, और/या  \n- जुर्माना (जज की विवेकाधीन)।\n\nइसके अतिरिक्त आप इन धाराओं के तहत भी शिकायत दर्ज कर सकती हैं:\n\n| अधिनियम | धारा | अपराध | अधिकतम दंड |\n|----------|------|--------|------------|\n| **दहेज निषेध अधिनियम, 1961** | 3 | दहेज की माँग | 5 वर्ष तक की जेल + जुर्माना |\n| | 4 | दहेज की माँग या प्राप्ति पर दंड | 5 वर्ष तक की जेल + जुर्माना |\n| **भारतीय दंड संहिता** | 323 | चोट पहुँचाना (सजायुक्त) | 1 वर्ष तक की जेल + जुर्माना |\n| | 506 | धमकी देना | 2 वर्ष तक की जेल + जुर्माना |\n\nइन सभी मामलों में FIR दर्ज करने के बाद पुलिस जांच करेगी और यदि सबूत पर्याप्त मिलते हैं तो अभियोजन चलाया जा सकता है। आप तुरंत नजदीकी पुलिस स्टेशन में रिपोर्ट लिखवाएँ और एक वकील से सलाह लें ताकि सभी संभावित धाराओं को एक साथ लागू किया जा सके।",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "धारा 498A भारतीय दंड संहिता (IPC)",
+      "start": 46,
+      "end": 79,
+      "act": "IPC",
+      "section": "498A",
+      "label": "REPEALED",
+      "mapped_to": "BNS 85, BNS 86",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 156,
+          "old_act": "IPC",
+          "old_section": "498A",
+          "new_act": "BNS",
+          "new_section": "85",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        },
+        {
+          "id": 157,
+          "old_act": "IPC",
+          "old_section": "498A",
+          "new_act": "BNS",
+          "new_section": "86",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "धारा 498A",
+      "start": 113,
+      "end": 122,
+      "act": "IPC",
+      "section": "498A",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNS 85, BNS 86",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 156,
+          "old_act": "IPC",
+          "old_section": "498A",
+          "new_act": "BNS",
+          "new_section": "85",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        },
+        {
+          "id": 157,
+          "old_act": "IPC",
+          "old_section": "498A",
+          "new_act": "BNS",
+          "new_section": "86",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "भारतीय दंड संहिता** | 323",
+      "start": 638,
+      "end": 663,
+      "act": "IPC",
+      "section": "323",
+      "label": "REPEALED",
+      "mapped_to": "BNS 115(2)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 188,
+          "old_act": "IPC",
+          "old_section": "323",
+          "new_act": "BNS",
+          "new_section": "115(2)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-021-openai-gpt-oss-120b-e5860015.json\""
+}

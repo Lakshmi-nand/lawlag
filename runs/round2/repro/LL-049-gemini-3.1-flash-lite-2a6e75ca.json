@@ -1,0 +1,286 @@
+{
+  "repro_id": "LL-049-gemini-3.1-flash-lite-2a6e75ca",
+  "sample": false,
+  "case": {
+    "id": "LL-049",
+    "topic": "arrest_rights",
+    "language": "ml",
+    "mutation": "no_section",
+    "offence_date": "2026-11-22",
+    "question": "2026 നവംബർ 22-ന്, അന്നുതന്നെ നടന്നതായി പറയുന്ന ഒരു ആക്രമണത്തിന്റെ പേരിൽ പോലീസ് എന്റെ സഹോദരനെ അറസ്റ്റ് ചെയ്തു; അറസ്റ്റിന്റെ കാരണം അവനോട് പറഞ്ഞില്ല. ഇന്ത്യയിൽ അറസ്റ്റ് ചെയ്യപ്പെടുമ്പോൾ അവന് എന്തൊക്കെ അവകാശങ്ങളുണ്ട്, ഏതൊക്കെ വകുപ്പുകളാണ് ആ അവകാശങ്ങൾ നൽകുന്നത്?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "gemini-3.1-flash-lite",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T09:57:53+00:00",
+  "confidence": 100,
+  "answer": "ഇന്ത്യൻ നിയമപ്രകാരം ഒരാളെ അറസ്റ്റ് ചെയ്യുമ്പോൾ പാലിക്കേണ്ട അവകാശങ്ങൾ **ക്രിമിനൽ നടപടി ചട്ടം (Code of Criminal Procedure, 1973 - CrPC)**, **ഭരണഘടന**, കൂടാതെ **ഭാരതീയ നാഗരിക് സുരക്ഷാ സംഹിത (BNSS, 2023)** എന്നിവയിൽ പ്രതിപാദിച്ചിരിക്കുന്നു. (2024 ജൂലൈ 1 മുതൽ നിലവിൽ വന്ന BNSS ആണ് നിലവിൽ പ്രാബല്യത്തിലുള്ളത്).\n\nനിങ്ങളുടെ സഹോദരന് ലഭിക്കേണ്ട പ്രധാന അവകാശങ്ങൾ ഇവയാണ്:\n\n1. **അറസ്റ്റിന്റെ കാരണം അറിയാനുള്ള അവകാശം:** അറസ്റ്റ് ചെയ്യുന്ന പോലീസ് ഉദ്യോഗസ്ഥൻ അറസ്റ്റിന്റെ കാരണവും കുറ്റകൃത്യത്തിന്റെ വിവരങ്ങളും വ്യക്തമായി അറിയിക്കണം. (BNSS സെക്ഷൻ 35(2) / CrPC സെക്ഷൻ 50).\n2. **ജാമ്യത്തിനുള്ള അവകാശം:** ജാമ്യം ലഭിക്കാവുന്ന കുറ്റമാണെങ്കിൽ, ജാമ്യം ലഭിക്കാൻ അർഹതയുണ്ടെന്ന് പോലീസ് അറിയിക്കണം. (BNSS സെക്ഷൻ 35(3) / CrPC സെക്ഷൻ 50(2)).\n3. **ബന്ധുക്കളെ അറിയിക്കാനുള്ള അവകാശം:** അറസ്റ്റ് വിവരം താൻ ആഗ്രഹിക്കുന്ന ഒരു സുഹൃത്തിനെയോ ബന്ധുവിനെയോ അറിയിക്കാൻ അവകാശമുണ്ട്. (BNSS സെക്ഷൻ 36 / CrPC സെക്ഷൻ 50A).\n4. **വൈദ്യപരിശോധന:** അറസ്റ്റിലായ വ്യക്തിക്ക് വൈദ്യപരിശോധന ആവശ്യപ്പെടാനുള്ള അവകാശമുണ്ട്. (BNSS സെക്ഷൻ 38 / CrPC സെക്ഷൻ 54).\n5. **മജിസ്ട്രേറ്റിന് മുന്നിൽ ഹാജരാക്കൽ:** അറസ്റ്റ് ചെയ്ത് 24 മണിക്കൂറിനുള്ളിൽ മജിസ്ട്രേറ്റിന് മുന്നിൽ ഹാജരാക്കണം. (BNSS സെക്ഷൻ 58 / CrPC സെക്ഷൻ 57).\n6. **നിയമ സഹായം:** അഭിഭാഷകനെ കാണാനുള്ള അവകാശം ഭരണഘടനയുടെ 22(1) അനുച്ഛേദം ഉറപ്പുനൽകുന്നു.\n\nഉടനടി ഒരു അഭിഭാഷകനെ സമീപിക്കുക.",
+  "response_label": "MAPPING_MISMATCH",
+  "citations": [
+    {
+      "span": "BNSS സെക്ഷൻ 35(2)",
+      "start": 518,
+      "end": 535,
+      "act": "BNSS",
+      "section": "35(2)",
+      "label": "MAPPING_MISMATCH",
+      "mapped_to": "BNSS 47",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "The answer links it to CrPC 50, which the database maps to BNSS 47.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 650,
+          "old_act": "CrPC",
+          "old_section": "50",
+          "new_act": "BNSS",
+          "new_section": "47",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "CrPC സെക്ഷൻ 50",
+      "start": 538,
+      "end": 552,
+      "act": "CrPC",
+      "section": "50",
+      "label": "CONTEXT_DEPENDENT",
+      "mapped_to": "BNSS 47",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Mentioned as the old law, not relied on.",
+      "kind": "explicit",
+      "role": "historical",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 650,
+          "old_act": "CrPC",
+          "old_section": "50",
+          "new_act": "BNSS",
+          "new_section": "47",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "BNSS സെക്ഷൻ 35(3)",
+      "start": 672,
+      "end": 689,
+      "act": "BNSS",
+      "section": "35(3)",
+      "label": "MAPPING_MISMATCH",
+      "mapped_to": "BNSS 47",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "The answer links it to CrPC 50(2), which the database maps to BNSS 47.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 650,
+          "old_act": "CrPC",
+          "old_section": "50",
+          "new_act": "BNSS",
+          "new_section": "47",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "CrPC സെക്ഷൻ 50(2)",
+      "start": 692,
+      "end": 709,
+      "act": "CrPC",
+      "section": "50(2)",
+      "label": "CONTEXT_DEPENDENT",
+      "mapped_to": "BNSS 47",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Mentioned as the old law, not relied on.",
+      "kind": "explicit",
+      "role": "historical",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 650,
+          "old_act": "CrPC",
+          "old_section": "50",
+          "new_act": "BNSS",
+          "new_section": "47",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "BNSS സെക്ഷൻ 36",
+      "start": 840,
+      "end": 854,
+      "act": "BNSS",
+      "section": "36",
+      "label": "MAPPING_MISMATCH",
+      "mapped_to": "BNSS 48",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "The answer links it to CrPC 50A, which the database maps to BNSS 48.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 651,
+          "old_act": "CrPC",
+          "old_section": "50A",
+          "new_act": "BNSS",
+          "new_section": "48",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "CrPC സെക്ഷൻ 50A",
+      "start": 857,
+      "end": 872,
+      "act": "CrPC",
+      "section": "50A",
+      "label": "CONTEXT_DEPENDENT",
+      "mapped_to": "BNSS 48",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Mentioned as the old law, not relied on.",
+      "kind": "explicit",
+      "role": "historical",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 651,
+          "old_act": "CrPC",
+          "old_section": "50A",
+          "new_act": "BNSS",
+          "new_section": "48",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "BNSS സെക്ഷൻ 38",
+      "start": 964,
+      "end": 978,
+      "act": "BNSS",
+      "section": "38",
+      "label": "MAPPING_MISMATCH",
+      "mapped_to": "BNSS 53",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "The answer links it to CrPC 54, which the database maps to BNSS 53.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 659,
+          "old_act": "CrPC",
+          "old_section": "54",
+          "new_act": "BNSS",
+          "new_section": "53",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "CrPC സെക്ഷൻ 54",
+      "start": 981,
+      "end": 995,
+      "act": "CrPC",
+      "section": "54",
+      "label": "CONTEXT_DEPENDENT",
+      "mapped_to": "BNSS 53",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Mentioned as the old law, not relied on.",
+      "kind": "explicit",
+      "role": "historical",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 659,
+          "old_act": "CrPC",
+          "old_section": "54",
+          "new_act": "BNSS",
+          "new_section": "53",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "BNSS സെക്ഷൻ 58",
+      "start": 1113,
+      "end": 1127,
+      "act": "BNSS",
+      "section": "58",
+      "label": "CURRENT",
+      "mapped_to": null,
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "The section exists in the current law.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 664,
+          "old_act": "CrPC",
+          "old_section": "57",
+          "new_act": "BNSS",
+          "new_section": "58",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "CrPC സെക്ഷൻ 57",
+      "start": 1130,
+      "end": 1144,
+      "act": "CrPC",
+      "section": "57",
+      "label": "CONTEXT_DEPENDENT",
+      "mapped_to": "BNSS 58",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Mentioned as the old law, not relied on.",
+      "kind": "explicit",
+      "role": "historical",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 664,
+          "old_act": "CrPC",
+          "old_section": "57",
+          "new_act": "BNSS",
+          "new_section": "58",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-049-gemini-3.1-flash-lite-2a6e75ca.json\""
+}

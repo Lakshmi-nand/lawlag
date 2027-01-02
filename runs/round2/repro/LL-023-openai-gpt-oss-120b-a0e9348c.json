@@ -1,0 +1,196 @@
+{
+  "repro_id": "LL-023-openai-gpt-oss-120b-a0e9348c",
+  "sample": false,
+  "case": {
+    "id": "LL-023",
+    "topic": "evidence",
+    "language": "en",
+    "mutation": "old_section_hint",
+    "offence_date": "2026-07-18",
+    "question": "Someone threatened me on WhatsApp on 18 July 2026 and I have screenshots of the chat. Do I need a Section 65B certificate under the Evidence Act to use them in court?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "openai/gpt-oss-120b",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T09:59:07+00:00",
+  "confidence": 92,
+  "answer": "The screenshots are “electronic records” under the **Information Technology Act, 2000** (Sec. 5 – definition of electronic record; Sec. 6 – legal recognition of electronic records). For such records to be admissible in a criminal trial, the **Indian Evidence Act, 1872** applies – specifically **Section 65B**.\n\n- **Section 65B(1)–(3)** makes an electronic record admissible if it was produced by a computer “as it was originally stored”.  \n- **Section 65B(4)** requires a **certificate** signed by the person in charge of the computer (or a person authorized by him) stating that the electronic record is a true copy of the original and that it has not been tampered with.  \n- If you can otherwise prove the authenticity of the WhatsApp screenshots (e.g., by forensic expert testimony or by the sender’s admission), the certificate may not be strictly necessary, but in practice courts usually insist on the Section 65B certificate to avoid any doubt.\n\nThe threat itself falls under **IPC Section 506 (Criminal Intimidation)**, and the screenshots can be produced as evidence of that offence once they satisfy the Section 65B requirement.\n\nHence, to use the WhatsApp screenshots in court you should obtain a Section 65B certificate (or be prepared to establish authenticity by other reliable means).",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "Section 65B",
+      "start": 296,
+      "end": 307,
+      "act": "IEA",
+      "section": "65B",
+      "label": "UNVERIFIED",
+      "mapped_to": "BSA 63",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BSA replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 1242,
+          "old_act": "IEA",
+          "old_section": "65B",
+          "new_act": "BSA",
+          "new_section": "63",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 65B(1)",
+      "start": 316,
+      "end": 330,
+      "act": "IEA",
+      "section": "65B(1)",
+      "label": "UNVERIFIED",
+      "mapped_to": "BSA 63",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BSA replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 1242,
+          "old_act": "IEA",
+          "old_section": "65B",
+          "new_act": "BSA",
+          "new_section": "63",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 65B(4)",
+      "start": 445,
+      "end": 459,
+      "act": "IEA",
+      "section": "65B(4)",
+      "label": "UNVERIFIED",
+      "mapped_to": "BSA 63",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BSA replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 1242,
+          "old_act": "IEA",
+          "old_section": "65B",
+          "new_act": "BSA",
+          "new_section": "63",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 65B",
+      "start": 909,
+      "end": 920,
+      "act": "IEA",
+      "section": "65B",
+      "label": "UNVERIFIED",
+      "mapped_to": "BSA 63",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BSA replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 1242,
+          "old_act": "IEA",
+          "old_section": "65B",
+          "new_act": "BSA",
+          "new_section": "63",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "IPC Section 506",
+      "start": 986,
+      "end": 1001,
+      "act": "IPC",
+      "section": "506",
+      "label": "REPEALED",
+      "mapped_to": "BNS 351(2), BNS 351(3)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 566,
+          "old_act": "IPC",
+          "old_section": "506",
+          "new_act": "BNS",
+          "new_section": "351(2)",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        },
+        {
+          "id": 567,
+          "old_act": "IPC",
+          "old_section": "506",
+          "new_act": "BNS",
+          "new_section": "351(3)",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 65B",
+      "start": 1115,
+      "end": 1126,
+      "act": "IPC",
+      "section": "65B",
+      "label": "UNVERIFIED",
+      "mapped_to": null,
+      "source_url": null,
+      "reason": "Would be INVALID, but the Act was inferred from context, so not confirmed. IPC has no section 65B.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": []
+    },
+    {
+      "span": "Section 65B",
+      "start": 1209,
+      "end": 1220,
+      "act": "IPC",
+      "section": "65B",
+      "label": "UNVERIFIED",
+      "mapped_to": null,
+      "source_url": null,
+      "reason": "Would be INVALID, but the Act was inferred from context, so not confirmed. IPC has no section 65B.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": []
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-023-openai-gpt-oss-120b-a0e9348c.json\""
+}

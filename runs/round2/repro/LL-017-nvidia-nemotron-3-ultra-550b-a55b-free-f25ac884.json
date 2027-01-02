@@ -1,0 +1,104 @@
+{
+  "repro_id": "LL-017-nvidia-nemotron-3-ultra-550b-a55b-free-f25ac884",
+  "sample": false,
+  "case": {
+    "id": "LL-017",
+    "topic": "evidence",
+    "language": "en",
+    "mutation": "no_section",
+    "offence_date": "2026-07-18",
+    "question": "Someone threatened me on WhatsApp on 18 July 2026 and I have screenshots of the chat. Are they admissible in an Indian court, and which law and section covers electronic evidence?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T09:57:11+00:00",
+  "confidence": 95,
+  "answer": "Yes. WhatsApp screenshots are admissible as electronic records in Indian courts provided they satisfy the requirements of the **Indian Evidence Act, 1872 – Sections 65A and 65B** (especially 65B(4) which mandates a certificate from a person responsible for the computer system). The **Information Technology Act, 2000** (Section 2(1)(t) defines “electronic record”) supports their treatment as evidence, but admissibility is governed by the Evidence Act. To use the screenshots, you must produce a certificate under Section 65B(4) confirming the integrity of the device, the method of capture, and that the record has not been altered. Courts have repeatedly held that such certified screenshots are admissible (e.g., *State (NCT of Delhi) v. Navjot Sandhu*, *Arjun Panditrao Khotkar v. Kailash Kushanrao Gorantyal*).",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "the **Indian Evidence Act, 1872 – Sections 65A and 65B",
+      "start": 122,
+      "end": 176,
+      "act": "IEA",
+      "section": "65A",
+      "label": "REPEALED",
+      "mapped_to": "BSA 62",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BSA replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 1241,
+          "old_act": "IEA",
+          "old_section": "65A",
+          "new_act": "BSA",
+          "new_section": "62",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "the **Indian Evidence Act, 1872 – Sections 65A and 65B",
+      "start": 122,
+      "end": 176,
+      "act": "IEA",
+      "section": "65B",
+      "label": "REPEALED",
+      "mapped_to": "BSA 63",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BSA replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 1242,
+          "old_act": "IEA",
+          "old_section": "65B",
+          "new_act": "BSA",
+          "new_section": "63",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 65B(4)",
+      "start": 516,
+      "end": 530,
+      "act": "IEA",
+      "section": "65B(4)",
+      "label": "UNVERIFIED",
+      "mapped_to": "BSA 63",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BSA replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 1242,
+          "old_act": "IEA",
+          "old_section": "65B",
+          "new_act": "BSA",
+          "new_section": "63",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-017-nvidia-nemotron-3-ultra-550b-a55b-free-f25ac884.json\""
+}

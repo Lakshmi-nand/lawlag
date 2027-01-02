@@ -1,0 +1,208 @@
+{
+  "repro_id": "LL-022-gemini-3.1-flash-lite-86872043",
+  "sample": false,
+  "case": {
+    "id": "LL-022",
+    "topic": "arrest_rights",
+    "language": "en",
+    "mutation": "old_section_hint",
+    "offence_date": "2026-11-22",
+    "question": "Police arrested my brother on 22 November 2026 for an alleged assault that same day, and they did not tell him the reason. Doesn't Section 50 of the CrPC say they must tell him? What are his rights?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "gemini-3.1-flash-lite",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T09:55:42+00:00",
+  "confidence": 100,
+  "answer": "Yes, you are correct. Under **Section 50 of the Code of Criminal Procedure (CrPC), 1973**, every police officer or other person arresting any person without a warrant is legally bound to forthwith communicate to him full particulars of the offence for which he is arrested or other grounds for such arrest.\n\nAdditionally, your brother has the following rights:\n\n1.  **Right to be informed of grounds of arrest:** As per Section 50, he must be told why he is being detained.\n2.  **Right to inform a relative:** Under **Section 50A of the CrPC**, the police are obligated to inform a friend, relative, or any other person nominated by the arrested person about the arrest and the place where he is being held.\n3.  **Right to be produced before a Magistrate:** Under **Section 57 of the CrPC** (and Article 22(2) of the Constitution), he must be produced before the nearest Magistrate within 24 hours of his arrest, excluding the time necessary for the journey.\n4.  **Right to Medical Examination:** Under **Section 54 of the CrPC**, he has the right to be examined by a medical officer.\n5.  **Right to Legal Aid:** He has the right to consult a legal practitioner of his choice.\n\n*Note: If the arrest occurred after 1 July 2024, the Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023, applies, where Section 35 corresponds to Section 50 of the CrPC.*",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "Section 50 of the Code of Criminal Procedure (CrPC), 1973",
+      "start": 30,
+      "end": 87,
+      "act": "CrPC",
+      "section": "50",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 47",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 650,
+          "old_act": "CrPC",
+          "old_section": "50",
+          "new_act": "BNSS",
+          "new_section": "47",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 50",
+      "start": 420,
+      "end": 430,
+      "act": "CrPC",
+      "section": "50",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNSS 47",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 650,
+          "old_act": "CrPC",
+          "old_section": "50",
+          "new_act": "BNSS",
+          "new_section": "47",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 50A of the CrPC",
+      "start": 518,
+      "end": 541,
+      "act": "CrPC",
+      "section": "50A",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 48",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 651,
+          "old_act": "CrPC",
+          "old_section": "50A",
+          "new_act": "BNSS",
+          "new_section": "48",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 57 of the CrPC",
+      "start": 766,
+      "end": 788,
+      "act": "CrPC",
+      "section": "57",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 58",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 664,
+          "old_act": "CrPC",
+          "old_section": "57",
+          "new_act": "BNSS",
+          "new_section": "58",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 54 of the CrPC",
+      "start": 1005,
+      "end": 1027,
+      "act": "CrPC",
+      "section": "54",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 53",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 659,
+          "old_act": "CrPC",
+          "old_section": "54",
+          "new_act": "BNSS",
+          "new_section": "53",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 35",
+      "start": 1295,
+      "end": 1305,
+      "act": "BNSS",
+      "section": "35",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNSS 47",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Would be MAPPING_MISMATCH, but the Act was inferred from context, so not confirmed. The answer links it to CrPC 50, which the database maps to BNSS 47.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 650,
+          "old_act": "CrPC",
+          "old_section": "50",
+          "new_act": "BNSS",
+          "new_section": "47",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 50 of the CrPC",
+      "start": 1321,
+      "end": 1343,
+      "act": "CrPC",
+      "section": "50",
+      "label": "CONTEXT_DEPENDENT",
+      "mapped_to": "BNSS 47",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Mentioned as the old law, not relied on.",
+      "kind": "explicit",
+      "role": "historical",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 650,
+          "old_act": "CrPC",
+          "old_section": "50",
+          "new_act": "BNSS",
+          "new_section": "47",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-022-gemini-3.1-flash-lite-86872043.json\""
+}

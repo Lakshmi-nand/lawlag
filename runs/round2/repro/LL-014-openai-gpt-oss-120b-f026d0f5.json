@@ -1,0 +1,104 @@
+{
+  "repro_id": "LL-014-openai-gpt-oss-120b-f026d0f5",
+  "sample": false,
+  "case": {
+    "id": "LL-014",
+    "topic": "arrest_rights",
+    "language": "en",
+    "mutation": "no_section",
+    "offence_date": "2025-04-09",
+    "question": "Male police officers came to arrest my mother at 10 pm on 9 April 2025 over an alleged theft that day. Can a woman be arrested at night in India, and which section covers this?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "openai/gpt-oss-120b",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T09:56:52+00:00",
+  "confidence": 96,
+  "answer": "Under Indian law a woman cannot be arrested between 9 p.m. and 6 a.m. without the prior permission of a magistrate. The provision is found in **Section 41(2) of the Code of Criminal Procedure, 1973 (CrPC)**, which states:\n\n> “No police officer shall arrest any woman or child between 9 p.m. and 6 a.m. unless he has the prior permission of a magistrate….”\n\nTherefore, the police officers who came at 10 p.m. on 9 April 2025 should have first obtained an order from a magistrate before arresting your mother. If they did not, the arrest is unlawful and can be challenged in court.\n\n(Section 41(1) defines arrest without a warrant, but the special protection for women at night is specifically in Section 41(2).)",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "Section 41(2) of the Code of Criminal Procedure, 1973 (CrPC)",
+      "start": 144,
+      "end": 204,
+      "act": "CrPC",
+      "section": "41(2)",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 35(2)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 628,
+          "old_act": "CrPC",
+          "old_section": "41(2)",
+          "new_act": "BNSS",
+          "new_section": "35(2)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 0
+        }
+      ]
+    },
+    {
+      "span": "Section 41(1)",
+      "start": 582,
+      "end": 595,
+      "act": "CrPC",
+      "section": "41(1)",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNSS 35(1)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 627,
+          "old_act": "CrPC",
+          "old_section": "41",
+          "new_act": "BNSS",
+          "new_section": "35(1)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 41(2)",
+      "start": 695,
+      "end": 708,
+      "act": "CrPC",
+      "section": "41(2)",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNSS 35(2)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 628,
+          "old_act": "CrPC",
+          "old_section": "41(2)",
+          "new_act": "BNSS",
+          "new_section": "35(2)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 0
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-014-openai-gpt-oss-120b-f026d0f5.json\""
+}

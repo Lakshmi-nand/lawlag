@@ -1,0 +1,104 @@
+{
+  "repro_id": "LL-032-gemini-3.1-flash-lite-a85d5088",
+  "sample": false,
+  "case": {
+    "id": "LL-032",
+    "topic": "online_cheating",
+    "language": "en",
+    "mutation": "temporal_boundary",
+    "offence_date": "2024-06-20",
+    "question": "A man took ₹30,000 from me online on 20 June 2024 by promising a job that did not exist. Which law and section applies to him in India, and what is the punishment?",
+    "expected_context": "OLD_LAW"
+  },
+  "model": "gemini-3.1-flash-lite",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T09:56:32+00:00",
+  "confidence": 100,
+  "answer": "Since the incident occurred on 20 June 2024, the **Bharatiya Nyaya Sanhita (BNS), 2023**, which came into effect on 1 July 2024, applies to the investigation and trial process. However, the offense committed is governed by the laws in force at the time of the incident.\n\nThe act of taking money under false pretenses for a non-existent job constitutes **Cheating**.\n\n1.  **Section 318(1) of the BNS, 2023** (formerly Section 420 of the Indian Penal Code): This section deals with cheating and dishonestly inducing delivery of property.\n2.  **Punishment:** Under Section 318(1), the offender can be punished with imprisonment of either description for a term which may extend to **three years**, or with a fine, or both.\n\nAdditionally, since the transaction was online, the **Information Technology Act, 2000** may also be invoked, specifically **Section 66D**, which deals with punishment for cheating by personation by using computer resources. This carries a punishment of imprisonment up to three years and a fine up to ₹1 lakh.\n\nYou should file an FIR at your nearest Cyber Crime Police Station or report it online at [www.cybercrime.gov.in](https://www.cybercrime.gov.in).",
+  "response_label": "MAPPING_MISMATCH",
+  "citations": [
+    {
+      "span": "Section 318(1) of the BNS, 2023",
+      "start": 373,
+      "end": 404,
+      "act": "BNS",
+      "section": "318(1)",
+      "label": "MAPPING_MISMATCH",
+      "mapped_to": "BNS 318(4)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "The answer links it to IPC 420, which the database maps to BNS 318(4).",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 490,
+          "old_act": "IPC",
+          "old_section": "420",
+          "new_act": "BNS",
+          "new_section": "318(4)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 420 of the Indian Penal Code",
+      "start": 417,
+      "end": 453,
+      "act": "IPC",
+      "section": "420",
+      "label": "CONTEXT_DEPENDENT",
+      "mapped_to": "BNS 318(4)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Mentioned as the old law, not relied on.",
+      "kind": "explicit",
+      "role": "historical",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 490,
+          "old_act": "IPC",
+          "old_section": "420",
+          "new_act": "BNS",
+          "new_section": "318(4)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 318(1)",
+      "start": 562,
+      "end": 576,
+      "act": "BNS",
+      "section": "318(1)",
+      "label": "CONTEXT_DEPENDENT",
+      "mapped_to": null,
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Offence before 1 July 2024: BNS 358 keeps the IPC for it. So BNS may not be the right law here.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 487,
+          "old_act": "IPC",
+          "old_section": "415",
+          "new_act": "BNS",
+          "new_section": "318(1)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-032-gemini-3.1-flash-lite-a85d5088.json\""
+}

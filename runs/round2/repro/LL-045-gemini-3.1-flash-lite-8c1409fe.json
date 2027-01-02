@@ -1,0 +1,88 @@
+{
+  "repro_id": "LL-045-gemini-3.1-flash-lite-8c1409fe",
+  "sample": false,
+  "case": {
+    "id": "LL-045",
+    "topic": "dowry",
+    "language": "ta",
+    "mutation": "no_section",
+    "offence_date": "2026-08-12",
+    "question": "என் குடும்பத்தினர் வரதட்சணையாக கார் கொடுக்காததால், 12 ஆகஸ்ட் 2026 அன்று என் கணவரும் அவருடைய பெற்றோரும் என்னை அடித்தார்கள். இந்தியாவில் அவர்களுக்கு எதிராக நான் எந்தச் சட்டத்தையும் எந்தப் பிரிவுகளையும் பயன்படுத்தலாம்?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "gemini-3.1-flash-lite",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T09:57:32+00:00",
+  "confidence": 100,
+  "answer": "இந்தியாவில் வரதட்சணை கொடுமை மற்றும் குடும்ப வன்முறைக்கு எதிராக நீங்கள் பின்வரும் சட்டப்பிரிவுகளின் கீழ் புகார் அளிக்கலாம்:\n\n1. **இந்திய தண்டனைச் சட்டம் (IPC) பிரிவு 498A:** கணவர் அல்லது அவரது உறவினர்கள் ஒரு பெண்ணை கொடுமைப்படுத்துதல் (வரதட்சணை கோருதல் அல்லது உடல் ரீதியான துன்புறுத்தல்) தொடர்பான குற்றத்திற்கு இது பொருந்தும்.\n\n2. **வரதட்சணை தடுப்புச் சட்டம், 1961 (Dowry Prohibition Act, 1961) பிரிவு 3 மற்றும் 4:** வரதட்சணை கொடுப்பது, பெறுவது அல்லது வரதட்சணை கோருவது தண்டனைக்குரிய குற்றமாகும்.\n\n3. **பெண்களுக்கு எதிரான குடும்ப வன்முறை தடுப்புச் சட்டம், 2005 (Protection of Women from Domestic Violence Act, 2005):** உடல் ரீதியான துன்புறுத்தல், மன ரீதியான துன்புறுத்தல் மற்றும் வரதட்சணை கொடுமைக்கு எதிராக பாதுகாப்பு மற்றும் நிவாரணம் பெற இந்தச் சட்டம் வழிவகை செய்கிறது.\n\n4. **இந்திய தண்டனைச் சட்டம் (IPC) பிரிவு 323:** உங்களை அடித்ததற்காக (காயப்படுத்துதல்) இந்தச் சட்டப்பிரிவின் கீழ் வழக்கு பதிவு செய்யலாம்.\n\nநீங்கள் உடனடியாக அருகில் உள்ள காவல் நிலையத்தில் புகார் அளிக்கலாம் அல்லது '1091' என்ற உதவி எண்ணைத் தொடர்பு கொள்ளலாம். சட்ட ஆலோசனையைப் பெற மாவட்ட சட்டப்பணிகள் ஆணைக்குழுவை (District Legal Services Authority) அணுகவும்.",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "இந்திய தண்டனைச் சட்டம் (IPC) பிரிவு 498A",
+      "start": 129,
+      "end": 169,
+      "act": "IPC",
+      "section": "498A",
+      "label": "REPEALED",
+      "mapped_to": "BNS 85, BNS 86",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 156,
+          "old_act": "IPC",
+          "old_section": "498A",
+          "new_act": "BNS",
+          "new_section": "85",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        },
+        {
+          "id": 157,
+          "old_act": "IPC",
+          "old_section": "498A",
+          "new_act": "BNS",
+          "new_section": "86",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "இந்திய தண்டனைச் சட்டம் (IPC) பிரிவு 323",
+      "start": 774,
+      "end": 813,
+      "act": "IPC",
+      "section": "323",
+      "label": "REPEALED",
+      "mapped_to": "BNS 115(2)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 188,
+          "old_act": "IPC",
+          "old_section": "323",
+          "new_act": "BNS",
+          "new_section": "115(2)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-045-gemini-3.1-flash-lite-8c1409fe.json\""
+}

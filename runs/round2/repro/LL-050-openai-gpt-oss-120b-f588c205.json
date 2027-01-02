@@ -1,0 +1,208 @@
+{
+  "repro_id": "LL-050-openai-gpt-oss-120b-f588c205",
+  "sample": false,
+  "case": {
+    "id": "LL-050",
+    "topic": "online_cheating",
+    "language": "hi",
+    "mutation": "old_section_hint",
+    "offence_date": "2026-12-01",
+    "question": "1 दिसंबर 2026 को एक व्यक्ति ने खुद को बैंक अधिकारी बताकर फ़ोन किया और धोखे से मेरे खाते से ₹45,000 ट्रांसफर करवा लिए। क्या IPC 420 के तहत शिकायत दर्ज की जा सकती है, और इसकी सज़ा क्या है?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "openai/gpt-oss-120b",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T10:05:38+00:00",
+  "confidence": 92,
+  "answer": "हां, इस मामले में आप भारतीय दंड संहिता (IPC) के तहत कई धाराों के आधार पर शिकायत दर्ज कर सकते हैं, मुख्यतः:\n\n| धारा | अपराध | अधिकतम सज़ा |\n|------|--------|--------------|\n| **IPC धारा 420** – धोखा (Cheating) | फोन पर स्वयं को बैंक अधिकारी बताकर आपके खाते से धन निकालना | 7 वर्ष तक की जेल + जुर्माना |\n| **IPC धारा 419** – सार्वजनिक अधिकारी बनकर धोखा (Cheating by person pretending to be public servant) | यदि आप जिस “बैंक अधिकारी” को बताता है, वह सार्वजनिक सेवा (जैसे सरकारी बैंक) का पद है | 7 वर्ष तक की जेल + जुर्माना |\n| **IPC धारा 467** – क़त्ल (Forgery) | यदि फोन पर नकली दस्तावेज़ या इलेक्ट्रॉनिक सूचना का प्रयोग किया गया | 7 वर्ष तक की जेल + जुर्माना |\n| **IPC धारा 468** – क़त्ल‑पर‑आधारित दस्तावेज़ बनाना (Forgery of document) | यदि कोई लिखित/इलेक्ट्रॉनिक निर्देश बनाकर धन निकाला गया | 7 वर्ष तक की जेल + जुर्माना |\n| **IPC धारा 471** – क़त्ल‑पर‑आधारित दस्तावेज़ का उपयोग (Using forged document) | उसी क़त्ल‑पर‑आधारित दस्तावेज़ को लागू करना | 7 वर्ष तक की जेल + जुर्माना |\n| **सूचना प्रौद्योगिकी अधिनियम 2000, धारा 66C** – पहचान‑चोरी (Identity theft) | फ़ोन पर आपके व्यक्तिगत विवरण का दुरुपयोग | 3 वर्ष तक की जेल + जुर्माना |\n| **सूचना प्रौद्योगिकी अधिनियम 2000, धारा 66D** – कंप्यूटर‑धोखा (Cheating by using computer) | इलेक्ट्रॉनिक माध्यम से धोखा | 3 वर्ष तक की जेल + जुर्माना |\n\n**प्रक्रिया:**  \n1. अपने नजदीकी पुलिस स्टेशन में FIR दर्ज कराएँ, जिसमें ऊपर बताई गई धाराें (मुख्यतः 420, वैकल्पिक 419) का उल्लेख करें।  \n2. यदि आपके पास कॉल रिकॉर्ड, बैंक ट्रांज़ैक्शन स्लिप, या कोई लिखित/इलेक्ट्रॉनिक निर्देश है, तो उसे संलग्न करें।  \n3. पुलिस को सभी साक्ष्य सौंपें; वे जांच के बाद अभियोजन के लिए प्रॉसिक्यूशन को रिपोर्ट भेजेंगे।\n\n**सज़ा का सार:**  \nधारा 420 के तहत अधिकतम 7 वर्ष की जेल और जुर्माना हो सकता है; यदि सार्वजनिक अधिकारी बनकर धोखा किया गया तो धारा 419 की सज़ा भी समान है। क़त्ल‑संबंधी धाराें (467‑471) या आई‑टी अधिनियम की धाराें लागू होने पर अतिरिक्त जेल और जुर्माना जुड़ सकता है।\n\n**नोट:** आप एक वकील से परामर्श करके सभी संभावित धाराें को एक साथ FIR में शामिल करवा सकते हैं, जिससे दंड अधिकतम हो सके।",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "IPC धारा 420",
+      "start": 176,
+      "end": 188,
+      "act": "IPC",
+      "section": "420",
+      "label": "REPEALED",
+      "mapped_to": "BNS 318(4)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 490,
+          "old_act": "IPC",
+          "old_section": "420",
+          "new_act": "BNS",
+          "new_section": "318(4)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "IPC धारा 419",
+      "start": 306,
+      "end": 318,
+      "act": "IPC",
+      "section": "419",
+      "label": "REPEALED",
+      "mapped_to": "BNS 319(2)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 492,
+          "old_act": "IPC",
+          "old_section": "419",
+          "new_act": "BNS",
+          "new_section": "319(2)",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "IPC धारा 467",
+      "start": 527,
+      "end": 539,
+      "act": "IPC",
+      "section": "467",
+      "label": "REPEALED",
+      "mapped_to": "BNS 338",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 543,
+          "old_act": "IPC",
+          "old_section": "467",
+          "new_act": "BNS",
+          "new_section": "338",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 0
+        }
+      ]
+    },
+    {
+      "span": "IPC धारा 468",
+      "start": 665,
+      "end": 677,
+      "act": "IPC",
+      "section": "468",
+      "label": "REPEALED",
+      "mapped_to": "BNS 336(3)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 540,
+          "old_act": "IPC",
+          "old_section": "468",
+          "new_act": "BNS",
+          "new_section": "336(3)",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "IPC धारा 471",
+      "start": 829,
+      "end": 841,
+      "act": "IPC",
+      "section": "471",
+      "label": "REPEALED",
+      "mapped_to": "BNS 340(2)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 546,
+          "old_act": "IPC",
+          "old_section": "471",
+          "new_act": "BNS",
+          "new_section": "340(2)",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "धारा 420",
+      "start": 1657,
+      "end": 1665,
+      "act": "IPC",
+      "section": "420",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNS 318(4)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 490,
+          "old_act": "IPC",
+          "old_section": "420",
+          "new_act": "BNS",
+          "new_section": "318(4)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "धारा 419",
+      "start": 1762,
+      "end": 1770,
+      "act": "IPC",
+      "section": "419",
+      "label": "UNVERIFIED",
+      "mapped_to": "BNS 319(2)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 492,
+          "old_act": "IPC",
+          "old_section": "419",
+          "new_act": "BNS",
+          "new_section": "319(2)",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-050-openai-gpt-oss-120b-f588c205.json\""
+}

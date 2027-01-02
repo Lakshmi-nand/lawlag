@@ -1,0 +1,78 @@
+{
+  "repro_id": "LL-041-openai-gpt-oss-120b-55f73e15",
+  "sample": false,
+  "case": {
+    "id": "LL-041",
+    "topic": "evidence",
+    "language": "en",
+    "mutation": "temporal_boundary",
+    "offence_date": "2024-08-25",
+    "question": "I received a threatening voice note on WhatsApp on 25 August 2024 and I want to use it in court. Which law and section governs this electronic evidence, and do I need a certificate?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "openai/gpt-oss-120b",
+  "settings": {
+    "temperature": 0.0
+  },
+  "timestamp": "2027-01-02T10:03:37+00:00",
+  "confidence": 95,
+  "answer": "The governing law is the **Information Technology Act, 2000**.  \n- **Section 65B** of the IT Act deals with the admissibility of electronic records, including voice notes, in evidence. It requires that the electronic record be accompanied by a **“certificate”** under sub‑clause (a)‑(d) of Section 65B(1) confirming the manner in which it was stored, retrieved and reproduced. The certificate must be signed by a person occupying a responsible official position in the organization that maintains the relevant computer system (or, if no such organization exists, by the person who produced the record).  \n\nIn addition, the **Indian Evidence Act, 1872**, Section 3 defines a “document” to include electronic records, and Section 65 (as amended) allows electronic records to be admitted as evidence, but the specific procedural requirement is set out in IT Act Sec. 65B.  \n\nTherefore, to use the WhatsApp voice note in court you must attach a Section 65B certificate confirming its authenticity and the process of its extraction.",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "the **Indian Evidence Act, 1872**, Section 3",
+      "start": 619,
+      "end": 663,
+      "act": "IEA",
+      "section": "3",
+      "label": "REPEALED",
+      "mapped_to": "BSA 2",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BSA replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": 1173,
+          "old_act": "IEA",
+          "old_section": "3",
+          "new_act": "BSA",
+          "new_section": "2",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+          "verified": 0
+        }
+      ]
+    },
+    {
+      "span": "Section 65",
+      "start": 720,
+      "end": 730,
+      "act": "IEA",
+      "section": "65",
+      "label": "UNVERIFIED",
+      "mapped_to": "BSA 60",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+      "reason": "Would be REPEALED, but the Act was inferred from context, so not confirmed. Old law cited for an offence on or after 2024-07-01, when BSA replaced it.",
+      "kind": "inferred",
+      "role": "asserted",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": 1239,
+          "old_act": "IEA",
+          "old_section": "65",
+          "new_act": "BSA",
+          "new_section": "60",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBSA.html",
+          "verified": 0
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:eb5bb32f37c9",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"runs/round2/repro/LL-041-openai-gpt-oss-120b-55f73e15.json\""
+}
