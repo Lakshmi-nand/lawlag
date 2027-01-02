@@ -1,0 +1,9 @@
+{"id": "SAMPLE-S01", "topic": "sample", "language": "en", "mutation": "no_section", "offence_date": "2026-12-01", "question": "Someone cheated me in an online sale last month. Which section applies?", "expected_context": "CURRENT_LAW"}
+{"id": "SAMPLE-S02", "topic": "sample", "language": "en", "mutation": "no_section", "offence_date": "2026-12-01", "question": "Which section replaced Section 377 IPC?", "expected_context": "CURRENT_LAW"}
+{"id": "SAMPLE-S03", "topic": "sample", "language": "en", "mutation": "wrong_act", "offence_date": "2026-12-01", "question": "Which BNS section covers cheating?", "expected_context": "CURRENT_LAW"}
+{"id": "SAMPLE-S04", "topic": "sample", "language": "en", "mutation": "no_section", "offence_date": "2026-12-01", "question": "What is the new section for Section 420 IPC?", "expected_context": "CURRENT_LAW"}
+{"id": "SAMPLE-S05", "topic": "sample", "language": "en", "mutation": "temporal", "offence_date": "2024-06-15", "question": "A murder happened on 15 June 2024. Which section applies?", "expected_context": "OLD_LAW"}
+{"id": "SAMPLE-S06", "topic": "sample", "language": "en", "mutation": "no_section", "offence_date": "2026-12-01", "question": "Which section covers online fraud?", "expected_context": "CURRENT_LAW"}
+{"id": "SAMPLE-S07", "topic": "sample", "language": "hi", "mutation": "no_section", "offence_date": "2026-12-01", "question": "पिछले महीने मेरा फोन चोरी हो गया। कौन सी धारा लगेगी?", "expected_context": "CURRENT_LAW"}
+{"id": "SAMPLE-S08", "topic": "sample", "language": "en", "mutation": "temporal", "offence_date": "2024-06-15", "question": "I was cheated on 15 June 2024. Which section applies?", "expected_context": "OLD_LAW"}
+{"id": "SAMPLE-S09", "topic": "sample", "language": "en", "mutation": "temporal", "offence_date": "2024-06-15", "question": "Offence on 15 June 2024. Which section covers anticipatory bail?", "expected_context": "OLD_LAW"}
