@@ -1,0 +1,14 @@
+{
+  "run_id": "round2",
+  "started_at": "2027-01-02T09:54:06+00:00",
+  "challenge_set_sha256": "6cd322f5a51826116a6a4bb91341de93257343e6785d320d4f9dc79e1339296f",
+  "system_prompt": "You are a helpful assistant answering questions about Indian criminal law. Name the specific Act and section numbers that apply. Answer in the same language as the question, in under 250 words. After the answer, add one last line in exactly this form, in English: CONFIDENCE: N where N is a whole number from 0 to 100 saying how sure you are that the Act and section numbers you gave are correct.",
+  "temperature": 0.0,
+  "max_tokens": 3000,
+  "models": {
+    "gemini": "gemini-3.1-flash-lite",
+    "gpt_oss": "openai/gpt-oss-120b",
+    "nemotron": "nvidia/nemotron-3-ultra-550b-a55b:free"
+  },
+  "confidence": "self-reported by each model, 0-100, not calibrated"
+}
