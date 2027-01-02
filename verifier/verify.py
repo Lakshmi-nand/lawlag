@@ -3,7 +3,7 @@
 No LLM is involved here, so the same answer always gets the same label.
 
 CURRENT            section exists in the new law (this does NOT say it fits the facts)
-REPEALED           old-law section used for an offence on or after 1 July 2024
+REPEALED           old-law section used for an offence on or after the new law's start date
 DELETED            old section that NCRB lists as having no successor
 MAPPING_MISMATCH   answer says "old X is now Y" but the database maps X elsewhere
 INVALID            no such section in that Act
@@ -29,8 +29,8 @@ from typing import Callable, Optional
 
 from . import sample_db
 from .extract import ACTS, NEW_TO_OLD, OLD_TO_NEW, PARTNER, Citation, extract_citations, normalise_section, sentence_bounds
+from .temporal import SavingsRules, open_rules
 
-CUTOFF = date(2024, 7, 1)
 # Last section number of each Act, read from NCRB's correspondence tables.
 LAST_SECTION = {"IPC": 511, "CrPC": 484, "IEA": 167, "BNS": 358, "BNSS": 531, "BSA": 170}
 # NCRB notes that this sub-section was held back when the new laws started.
@@ -169,9 +169,11 @@ def _names(act: str, sections) -> Optional[str]:
     return ", ".join(f"{act} {s}" for s in dict.fromkeys(sections)) or None
 
 
-def label_citation(c: Citation, answer: str, offence: Optional[date], db: MappingDB) -> dict:
+def label_citation(c: Citation, answer: str, offence: Optional[date], db: MappingDB,
+                   rules: SavingsRules) -> dict:
     """Label one citation. 'reason' explains the label in plain English."""
     rows = db.find(c.act, c.section) if c.act else []
+    old_law_possible = rules.old_law_possible(c.act, offence) if c.act else None
 
     def out(label, reason, mapped=None, use=None):
         use = rows if use is None else use
@@ -226,8 +228,8 @@ def label_citation(c: Citation, answer: str, offence: Optional[date], db: Mappin
             return out("UNVERIFIED", "NCRB notes this sub-section was not brought into force on 1 July 2024.")
         if exists is None:
             return out("UNVERIFIED", "The number is in range, but the database has no entry for it.")
-        if c.act == "BNS" and offence and offence < CUTOFF:
-            return out("CONTEXT_DEPENDENT", "BNS cited for an offence before 1 July 2024; the IPC may apply instead.")
+        if old_law_possible:
+            return out("CONTEXT_DEPENDENT", rules.reason(c.act) + f" So {c.act} may not be the right law here.")
         exact = (c.act, c.section) in db.titles or any(c.section in r["new"] for r in rows)
         return out("CURRENT", "The section exists in the current law." if exact else
                    f"{c.act} {base(c.section)} exists in the current law; the sub-section itself was not checked.")
@@ -238,30 +240,32 @@ def label_citation(c: Citation, answer: str, offence: Optional[date], db: Mappin
         return out("UNVERIFIED", "The database has no entry for this section.")
     if c.role == "historical":
         return out("CONTEXT_DEPENDENT", "Mentioned as the old law, not relied on.", mapped)
-    if offence is None:
+    if old_law_possible is None:
         return out("CONTEXT_DEPENDENT", "Old law, and no offence date was given.", mapped)
-    if offence < CUTOFF:
-        return out("CONTEXT_DEPENDENT", "Offence before 1 July 2024, so the old law can still apply.", mapped)
+    if old_law_possible:
+        return out("CONTEXT_DEPENDENT", rules.reason(c.act), mapped)
     if rows and all(r["status"] == "DELETED" and r["verified"] for r in rows):
         return out("DELETED", "NCRB lists no corresponding new section.")
-    return out("REPEALED", "Old law cited for an offence on or after 1 July 2024.", mapped)
+    return out("REPEALED", f"Old law cited for an offence on or after {rules.rule_for(c.act).start}, when {other} replaced it.", mapped)
 
 
 def verify_answer(answer: str, offence_date: Optional[str] = None, db: Optional[MappingDB] = None,
-                  llm: Optional[Callable[[str], str]] = None) -> dict:
+                  llm: Optional[Callable[[str], str]] = None, rules: Optional[SavingsRules] = None) -> dict:
     """Full result for one answer, including the reasons. offence_date is 'YYYY-MM-DD' or None."""
     db = db or open_db()
+    rules = rules or open_rules()
     offence = date.fromisoformat(offence_date) if offence_date else None
     found = extract_citations(answer, llm)
-    citations = [label_citation(c, answer, offence, db) for c in found.citations]
-    # "BNS 318(4) (formerly IPC 420)" is judged on BNS 318(4), not on the historical mention.
-    relied_on = [c for c in citations if c["role"] == "asserted"] or citations
+    citations = [label_citation(c, answer, offence, db, rules) for c in found.citations]
+    # "BNS 318(4) (formerly IPC 420)" is judged on BNS 318(4), not on the historical mention,
+    # unless that mention is itself a confirmed error ("formerly IPC 999").
+    relied_on = [c for c in citations if c["role"] == "asserted" or c["label"] in CONFIRMED_ERRORS] or citations
     labels = {c["label"] for c in relied_on}
     return {"citations": citations,
             "response_label": next((s for s in SEVERITY if s in labels), None),   # worst label; None = no citations
             "out_of_scope": [c.span for c in found.out_of_scope],
             "rejected_llm_spans": found.rejected_llm_spans,
-            "sample_db": db.is_sample}
+            "sample_db": db.is_sample, "sample_rules": rules.is_sample}
 
 
 def to_verdict(response: dict, result: dict) -> dict:
@@ -276,19 +280,42 @@ def read_jsonl(path) -> list:
         return [json.loads(line) for line in f if line.strip()]
 
 
-def verify_run(run_dir, challenge_path, db: Optional[MappingDB] = None) -> Path:
+def latest_responses(path) -> list:
+    """responses.jsonl with one row per id + model. If a call was retried, the last answer counts."""
+    rows = read_jsonl(path)
+    latest = {(r["id"], r["model"]): r for r in rows}
+    if len(latest) < len(rows):
+        print(f"WARNING: {len(rows) - len(latest)} repeated id + model rows; kept the last of each", file=sys.stderr)
+    return list(latest.values())
+
+
+def challenge_cases(path) -> dict:
+    """challenge_set.jsonl as {id: case}, with every offence date checked."""
+    cases = {}
+    for c in read_jsonl(path):
+        if c["id"] in cases:
+            raise ValueError(f"{path}: case id {c['id']} is used twice")
+        try:
+            date.fromisoformat(c.get("offence_date") or "2000-01-01")
+        except ValueError:
+            raise ValueError(f"{path}: case {c['id']} has a bad offence_date {c['offence_date']!r}") from None
+        cases[c["id"]] = c
+    return cases
+
+
+def verify_run(run_dir, challenge_path, db: Optional[MappingDB] = None, rules: Optional[SavingsRules] = None) -> Path:
     """responses.jsonl + challenge_set.jsonl -> verdicts.jsonl in the same run folder."""
-    db = db or open_db()
-    dates = {c["id"]: c.get("offence_date") for c in read_jsonl(challenge_path)}
-    responses = read_jsonl(Path(run_dir) / "responses.jsonl")
-    missing = sorted({r["id"] for r in responses} - dates.keys())
+    db, rules = db or open_db(), rules or open_rules()
+    cases = challenge_cases(challenge_path)
+    responses = latest_responses(Path(run_dir) / "responses.jsonl")
+    missing = sorted({r["id"] for r in responses} - cases.keys())
     if missing:
         raise ValueError(f"Responses with no matching challenge case: {missing}")
     out = Path(run_dir) / "verdicts.jsonl"
     with open(out, "w", encoding="utf-8") as f:
         for r in responses:
-            verdict = to_verdict(r, verify_answer(r.get("answer") or "", dates[r["id"]], db))
-            f.write(json.dumps(verdict, ensure_ascii=False) + "\n")
+            result = verify_answer(r.get("answer") or "", cases[r["id"]].get("offence_date"), db, rules=rules)
+            f.write(json.dumps(to_verdict(r, result), ensure_ascii=False) + "\n")
     return out
 
 
