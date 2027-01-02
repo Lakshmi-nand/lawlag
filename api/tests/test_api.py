@@ -134,6 +134,23 @@ def test_fix_is_checked_again(client, monkeypatch, rewritten, status):
     assert (r["status"], r["fixed_answer"], r["before"]["response_label"]) == (status, rewritten, "REPEALED")
 
 
+@pytest.mark.parametrize("answer, rewritten, status", [
+    # IPC 103 is not in the database as BNS 103, and BNS 103 exists, so the verifier alone would pass it
+    ("Section 420 IPC. Also Section 103.", "Section 318(4) BNS. Also Section 103.", "FIX_FAILED"),
+    ("Section 420 IPC. Also Section 103.", "Section 318(4) BNS. Also Section 103 BNS.", "FIX_FAILED"),
+    # IPC 302 really is BNS 103, so here BNS 103 is a correct replacement
+    ("Section 302 IPC. Also Section 103 IPC.", "Section 103 BNS.", "FIXED"),
+    # cited before the fix too
+    ("Section 420 IPC, not Section 103 IPC. Section 103 BNS is murder.", "Section 318(4) BNS. Section 103 BNS is murder.", "FIXED"),
+    # the old number kept for reference
+    ("Section 420 IPC.", "Section 318(4) BNS (formerly Section 420 IPC).", "FIXED"),
+])
+def test_fix_cannot_keep_the_old_number_under_the_new_act(client, monkeypatch, answer, rewritten, status):
+    plug(monkeypatch, "FIXER", lambda *_: rewritten)
+    r = client.post("/fix", json={"question": Q, "answer": answer, "offence_date": NEW}).json()
+    assert r["status"] == status, r["reason"]
+
+
 def test_fix_receives_the_failed_citations(client, monkeypatch):
     seen = []
     plug(monkeypatch, "FIXER", lambda *args: seen.append(args) or "Use Section 318(4) BNS.")
