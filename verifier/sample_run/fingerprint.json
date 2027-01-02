@@ -1,0 +1,49 @@
+{
+  "sample": true,
+  "run_id": "sample_run",
+  "cases_compared": 5,
+  "cases_with_shared_error": 1,
+  "shared_errors": [
+    {
+      "id": "S-05",
+      "topic": "cruelty",
+      "language": "en",
+      "mutation": "no_section",
+      "offence_date": "2026-10-10",
+      "question": "[SAMPLE] My husband and his family are cruel to me. Which section applies?",
+      "act": "IPC",
+      "section": "498A",
+      "label": "REPEALED",
+      "mapped_to": "BNS 85, BNS 86",
+      "model_count": 2,
+      "models_answered": 3,
+      "models": [
+        {
+          "model": "SAMPLE-model-a",
+          "span": "Section 498A IPC",
+          "repro_id": "SAMPLE-S-05-SAMPLE-model-a-a5f39706"
+        },
+        {
+          "model": "SAMPLE-model-b",
+          "span": "u/s 498A of the Indian Penal Code",
+          "repro_id": "SAMPLE-S-05-SAMPLE-model-b-1b18799e"
+        }
+      ]
+    }
+  ],
+  "by_citation": [
+    {
+      "act": "IPC",
+      "section": "498A",
+      "label": "REPEALED",
+      "mapped_to": "BNS 85, BNS 86",
+      "cases": [
+        "S-05"
+      ],
+      "models": [
+        "SAMPLE-model-a",
+        "SAMPLE-model-b"
+      ]
+    }
+  ]
+}

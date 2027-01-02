@@ -1,0 +1,52 @@
+{
+  "repro_id": "SAMPLE-S-04-SAMPLE-model-b-06ce7632",
+  "sample": true,
+  "case": {
+    "id": "S-04",
+    "topic": "anticipatory_bail",
+    "language": "hi",
+    "mutation": "old_section_hint",
+    "offence_date": "2026-11-15",
+    "question": "[SAMPLE] क्या मुझे धारा 438 CrPC के तहत अग्रिम जमानत मिल सकती है?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "SAMPLE-model-b",
+  "settings": {
+    "temperature": 0
+  },
+  "timestamp": "2027-01-02T00:00:00Z",
+  "confidence": 0.9,
+  "answer": "[SAMPLE] धारा 438 CrPC के तहत आवेदन करें।",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "धारा 438 CrPC",
+      "start": 9,
+      "end": 22,
+      "act": "CrPC",
+      "section": "438",
+      "label": "REPEALED",
+      "mapped_to": "BNSS 482",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNSS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": "SAMPLE-11",
+          "old_act": "CrPC",
+          "old_section": "438",
+          "new_act": "BNSS",
+          "new_section": "482",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:182f381e30d7",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"verifier/sample_run/repro/SAMPLE-S-04-SAMPLE-model-b-06ce7632.json\""
+}

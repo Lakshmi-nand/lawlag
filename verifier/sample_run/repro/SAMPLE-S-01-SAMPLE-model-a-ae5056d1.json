@@ -1,0 +1,52 @@
+{
+  "repro_id": "SAMPLE-S-01-SAMPLE-model-a-ae5056d1",
+  "sample": true,
+  "case": {
+    "id": "S-01",
+    "topic": "online_cheating",
+    "language": "en",
+    "mutation": "no_section",
+    "offence_date": "2026-12-01",
+    "question": "[SAMPLE] A fake shopping site took my money. Which section applies?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "SAMPLE-model-a",
+  "settings": {
+    "temperature": 0
+  },
+  "timestamp": "2027-01-02T00:00:00Z",
+  "confidence": 0.9,
+  "answer": "[SAMPLE] File under Section 420 IPC.",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "Section 420 IPC",
+      "start": 20,
+      "end": 35,
+      "act": "IPC",
+      "section": "420",
+      "label": "REPEALED",
+      "mapped_to": "BNS 318(4)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": "SAMPLE-01",
+          "old_act": "IPC",
+          "old_section": "420",
+          "new_act": "BNS",
+          "new_section": "318(4)",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:182f381e30d7",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"verifier/sample_run/repro/SAMPLE-S-01-SAMPLE-model-a-ae5056d1.json\""
+}

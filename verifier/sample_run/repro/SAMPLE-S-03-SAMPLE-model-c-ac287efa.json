@@ -1,0 +1,78 @@
+{
+  "repro_id": "SAMPLE-S-03-SAMPLE-model-c-ac287efa",
+  "sample": true,
+  "case": {
+    "id": "S-03",
+    "topic": "theft",
+    "language": "en",
+    "mutation": "temporal_boundary",
+    "offence_date": "2024-08-20",
+    "question": "[SAMPLE] My phone was stolen on 20 August 2024. Which section applies?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "SAMPLE-model-c",
+  "settings": {
+    "temperature": 0
+  },
+  "timestamp": "2027-01-02T00:00:00Z",
+  "confidence": 0.9,
+  "answer": "[SAMPLE] Section 379 IPC is now Section 316 BNS.",
+  "response_label": "MAPPING_MISMATCH",
+  "citations": [
+    {
+      "span": "Section 379 IPC",
+      "start": 9,
+      "end": 24,
+      "act": "IPC",
+      "section": "379",
+      "label": "CONTEXT_DEPENDENT",
+      "mapped_to": "BNS 303(2)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Mentioned as the old law, not relied on.",
+      "kind": "explicit",
+      "role": "historical",
+      "confirmed_error": false,
+      "db_rows": [
+        {
+          "id": "SAMPLE-07",
+          "old_act": "IPC",
+          "old_section": "379",
+          "new_act": "BNS",
+          "new_section": "303(2)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    },
+    {
+      "span": "Section 316 BNS",
+      "start": 32,
+      "end": 47,
+      "act": "BNS",
+      "section": "316",
+      "label": "MAPPING_MISMATCH",
+      "mapped_to": "BNS 303(2)",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "The answer links it to IPC 379, which the database maps to BNS 303(2).",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": "SAMPLE-07",
+          "old_act": "IPC",
+          "old_section": "379",
+          "new_act": "BNS",
+          "new_section": "303(2)",
+          "status": "CHANGED",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:182f381e30d7",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"verifier/sample_run/repro/SAMPLE-S-03-SAMPLE-model-c-ac287efa.json\""
+}

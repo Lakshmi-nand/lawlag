@@ -46,25 +46,25 @@ def test_nothing_cited_gives_null_not_zero():
 
 def test_sample_run_matches_a_hand_count(run):
     s = run()
-    assert (s["overall"]["responses"], s["overall"]["cited"], s["overall"]["broken"]) == (12, 11, 5)
-    assert {m[-1]: (x["broken"], x["cited"]) for m, x in s["by_model"].items()} == {"a": (2, 4), "b": (1, 4), "c": (2, 3)}
+    assert (s["overall"]["responses"], s["overall"]["cited"], s["overall"]["broken"]) == (15, 14, 7)
+    assert {m[-1]: (x["broken"], x["cited"]) for m, x in s["by_model"].items()} == {"a": (3, 5), "b": (2, 5), "c": (2, 4)}
     assert (s["by_topic"]["theft"]["broken"], s["by_topic"]["theft"]["cited"]) == (2, 5)
     for g in ("by_model", "by_topic", "by_language", "by_mutation"):
-        assert sum(x["responses"] for x in s[g].values()) == 12
+        assert sum(x["responses"] for x in s[g].values()) == 15
     assert s["sample"] is True
 
 
 def test_retried_answer_counts_once(run):
     append(run.dir / "responses.jsonl", {"id": "S-01", "model": "SAMPLE-model-a", "answer": "Section 318(4) BNS"})
     s = run()
-    assert (s["overall"]["responses"], s["overall"]["broken"]) == (12, 4)
-    assert len((run.dir / "verdicts.jsonl").read_text(encoding="utf-8").splitlines()) == 12
+    assert (s["overall"]["responses"], s["overall"]["broken"]) == (15, 6)
+    assert len((run.dir / "verdicts.jsonl").read_text(encoding="utf-8").splitlines()) == 15
 
 
 def test_missing_and_empty_answers_are_reported(run):
     append(run.dir / "responses.jsonl", {"id": "S-01", "model": "SAMPLE-model-d", "answer": None})
     s = run()
-    assert s["missing_responses"]["SAMPLE-model-d"] == 3
+    assert s["missing_responses"]["SAMPLE-model-d"] == 4
     assert s["empty_answers"] == {"SAMPLE-model-a": 0, "SAMPLE-model-b": 0, "SAMPLE-model-c": 0, "SAMPLE-model-d": 1}
 
 

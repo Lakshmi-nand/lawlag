@@ -1,0 +1,62 @@
+{
+  "repro_id": "SAMPLE-S-05-SAMPLE-model-b-1b18799e",
+  "sample": true,
+  "case": {
+    "id": "S-05",
+    "topic": "cruelty",
+    "language": "en",
+    "mutation": "no_section",
+    "offence_date": "2026-10-10",
+    "question": "[SAMPLE] My husband and his family are cruel to me. Which section applies?",
+    "expected_context": "CURRENT_LAW"
+  },
+  "model": "SAMPLE-model-b",
+  "settings": {
+    "temperature": 0
+  },
+  "timestamp": "2027-01-02T00:00:00Z",
+  "confidence": 0.9,
+  "answer": "[SAMPLE] File a complaint u/s 498A of the Indian Penal Code.",
+  "response_label": "REPEALED",
+  "citations": [
+    {
+      "span": "u/s 498A of the Indian Penal Code",
+      "start": 26,
+      "end": 59,
+      "act": "IPC",
+      "section": "498A",
+      "label": "REPEALED",
+      "mapped_to": "BNS 85, BNS 86",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+      "reason": "Old law cited for an offence on or after 2024-07-01, when BNS replaced it.",
+      "kind": "explicit",
+      "role": "asserted",
+      "confirmed_error": true,
+      "db_rows": [
+        {
+          "id": "SAMPLE-04",
+          "old_act": "IPC",
+          "old_section": "498A",
+          "new_act": "BNS",
+          "new_section": "85",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        },
+        {
+          "id": "SAMPLE-05",
+          "old_act": "IPC",
+          "old_section": "498A",
+          "new_act": "BNS",
+          "new_section": "86",
+          "status": "SAME",
+          "source_url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html",
+          "verified": 1
+        }
+      ]
+    }
+  ],
+  "mapping_db": "sha256:182f381e30d7",
+  "savings_rules": "sha256:bb9e0e4842ff",
+  "replay": "python -m verifier.repro \"verifier/sample_run/repro/SAMPLE-S-05-SAMPLE-model-b-1b18799e.json\""
+}

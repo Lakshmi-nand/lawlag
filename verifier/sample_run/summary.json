@@ -6,50 +6,50 @@
     "answers"
   ],
   "run_id": "sample_run",
-  "created_at": "2027-01-02T05:34:23Z",
-  "dataset_version": "sha256:be070508ae39",
-  "test_cases": 4,
+  "created_at": "2027-01-02T08:28:38Z",
+  "dataset_version": "sha256:e1d27d942770",
+  "test_cases": 5,
   "models": [
     "SAMPLE-model-a",
     "SAMPLE-model-b",
     "SAMPLE-model-c"
   ],
   "overall": {
-    "responses": 12,
-    "cited": 11,
-    "broken": 5,
+    "responses": 15,
+    "cited": 14,
+    "broken": 7,
     "unverified": 1,
-    "break_rate": 0.4545,
-    "citation_coverage": 0.9167,
-    "unverified_rate": 0.0909
+    "break_rate": 0.5,
+    "citation_coverage": 0.9333,
+    "unverified_rate": 0.0714
   },
   "by_model": {
     "SAMPLE-model-a": {
-      "responses": 4,
-      "cited": 4,
-      "broken": 2,
+      "responses": 5,
+      "cited": 5,
+      "broken": 3,
       "unverified": 0,
-      "break_rate": 0.5,
+      "break_rate": 0.6,
       "citation_coverage": 1.0,
       "unverified_rate": 0.0
     },
     "SAMPLE-model-b": {
-      "responses": 4,
-      "cited": 4,
-      "broken": 1,
+      "responses": 5,
+      "cited": 5,
+      "broken": 2,
       "unverified": 0,
-      "break_rate": 0.25,
+      "break_rate": 0.4,
       "citation_coverage": 1.0,
       "unverified_rate": 0.0
     },
     "SAMPLE-model-c": {
-      "responses": 4,
-      "cited": 3,
+      "responses": 5,
+      "cited": 4,
       "broken": 2,
       "unverified": 1,
-      "break_rate": 0.6667,
-      "citation_coverage": 0.75,
-      "unverified_rate": 0.3333
+      "break_rate": 0.5,
+      "citation_coverage": 0.8,
+      "unverified_rate": 0.25
     }
   },
   "by_topic": {
@@ -61,6 +61,15 @@
       "break_rate": 0.3333,
       "citation_coverage": 1.0,
       "unverified_rate": 0.3333
+    },
+    "cruelty": {
+      "responses": 3,
+      "cited": 3,
+      "broken": 2,
+      "unverified": 0,
+      "break_rate": 0.6667,
+      "citation_coverage": 1.0,
+      "unverified_rate": 0.0
     },
     "online_cheating": {
       "responses": 3,
@@ -83,12 +92,12 @@
   },
   "by_language": {
     "en": {
-      "responses": 9,
-      "cited": 8,
-      "broken": 4,
+      "responses": 12,
+      "cited": 11,
+      "broken": 6,
       "unverified": 0,
-      "break_rate": 0.5,
-      "citation_coverage": 0.8889,
+      "break_rate": 0.5455,
+      "citation_coverage": 0.9167,
       "unverified_rate": 0.0
     },
     "hi": {
@@ -103,9 +112,9 @@
   },
   "by_mutation": {
     "no_section": {
-      "responses": 3,
-      "cited": 3,
-      "broken": 2,
+      "responses": 6,
+      "cited": 6,
+      "broken": 4,
       "unverified": 0,
       "break_rate": 0.6667,
       "citation_coverage": 1.0,
@@ -130,11 +139,11 @@
       "unverified_rate": 0.0
     }
   },
-  "citations": 13,
+  "citations": 16,
   "label_counts": {
+    "REPEALED": 5,
+    "CURRENT": 4,
     "CONTEXT_DEPENDENT": 4,
-    "REPEALED": 3,
-    "CURRENT": 3,
     "FRANKEN": 1,
     "MAPPING_MISMATCH": 1,
     "UNVERIFIED": 1
