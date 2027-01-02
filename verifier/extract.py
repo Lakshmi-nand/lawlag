@@ -34,6 +34,7 @@ class Citation:
     role: str = "asserted"    # asserted | historical ("formerly IPC 420") | negated ("no such section")
     # The other side of a claim such as "IPC 420 is now BNS 318(4)": [(act, section), ...]
     paired_with: list = field(default_factory=list)
+    siblings: list = field(default_factory=list)   # every section in the same phrase: "Sections 303 and 304 BNS"
 
 
 @dataclass
@@ -139,13 +140,17 @@ _ACT_HAS_NUMBER = re.compile(rf"(?:['’]s)?{_INDIC_LINK}[\s,:\-(]*(?:{SEC}{H}*)
 
 # Words allowed between two citations for them to be read as "X became Y".
 _FILLER = (r"which|and|it|has|have|been|is|was|are|were|the|under|by|with|to|as|in|of|sections?|also|use|cite|apply|"
-           r"covered|punishable|punished|dealt|falls?|offences?|provision|code|law|you|should|please")
+           r"covered|punishable|punished|dealt|falls?|offences?|provision|code|law|you|should|please|that|this|former|"
+           r"जो|यह|की|के|का|धारा|முன்னாள்")
 _LINK_CUE = (r"now|replaced|replaces|replacing|corresponds?|corresponding|equivalent|equals?|became|becomes|renumbered|"
-             r"formerly|earlier|previously|erstwhile|old|new|superseded|substituted|instead|अब|पहले|पूर्व|முன்பு|"
-             r"இப்போது|മുമ്പ്|ഇപ്പോൾ")
+             r"formerly|earlier|previously|erstwhile|old|new|superseded|substituted|instead|"
+             r"अब|पहले|पूर्ववर्ती|पूर्व|पुराने|पुरानी|तत्कालीन|முன்பு|முன்னர்|முந்தைய|பழைய|இப்போது|"
+             r"മുൻപ്|മുമ്പ്|മുൻ|പഴയ|ഇപ്പോൾ")
 _LINK = re.compile(rf"(?:[^\w\n.]|(?:{_FILLER}|{_LINK_CUE})(?![A-Za-z]))*", F)
 _CUE = re.compile(rf"(?<![A-Za-z])(?:{_LINK_CUE})(?![A-Za-z])|→|⇒|->|=", F)
 _BARE_LINK = re.compile(rf"{H}*\)?{H}*[(\[/|]{H}*")
+# Words that start a new thought, so a bracket after them is not about the citation before them.
+_NEW_CLAUSE = re.compile(r"(?<![A-Za-z])(?:while|whereas|but|however|unlike|different)(?![A-Za-z])|जबकि|लेकिन|ஆனால்|എന്നാൽ", F)
 _SWAP_BEFORE = re.compile(r"(?:replac\w*|instead of|rather than)\W*(?:the\W+)?$", F)
 _OLD_BEFORE = re.compile(r"(?<![A-Za-z])(?:old|former|formerly|earlier|erstwhile|previously|repealed|instead of|rather than|"
                          r"replac(?:es|ed|ing))\W*(?:the\W+|under\W+|as\W+)*$", F)
@@ -285,6 +290,21 @@ def _gap_link(text: str, a: _Group, b: _Group) -> bool:
     return bool(_LINK.fullmatch(gap) and (_CUE.search(gap) or _SWAP_BEFORE.search(text[max(0, a.start - 25):a.start])))
 
 
+def _bracket_link(text: str, a: _Group, b: _Group) -> bool:
+    """'Section 318 BNS - Cheating (formerly IPC 420)': words may stand between, if the bracket holds only b."""
+    gap = text[a.end:b.start]
+    words, bracket, inside = gap.rpartition("(")
+    closing = re.match(r"[^()\n]{0,40}\)", text[b.end:])
+    if (not bracket or not closing or len(gap) > 120 or "\n" in gap or ";" in words
+            or _SENTENCE_END.search(words) or _NEW_CLAUSE.search(words)):
+        return False
+    if not _LINK.fullmatch(inside):
+        return False
+    if b.act in OLD_TO_NEW:                              # "(IPC 420)", "(formerly IPC 420)", "(IPC 420 के समान)"
+        return not _NEG_BEFORE.search(inside)
+    return bool(_CUE.search(inside))                     # "(now BNS 318)"
+
+
 def _infer_acts(text: str, groups: list, acts: list) -> list:
     """Fill in a missing Act from context (the result always stays 'inferred') and give every group its role."""
     roles, loose = [], [a for a in acts if not (a.act == OTHER and _CONSTITUTION.search(text[a.start:a.end]))]
@@ -380,7 +400,9 @@ def extract_citations(answer: str, llm: Optional[Callable[[str], str]] = None) -
     pairs = [[] for _ in groups]
     for i in range(len(groups) - 1):
         a, b = groups[i], groups[i + 1]
-        if a.act in PARTNER and PARTNER[a.act] == b.act and _gap_link(text, a, b):
+        if a.act in PARTNER and PARTNER[a.act] == b.act and (_gap_link(text, a, b) or _bracket_link(text, a, b)):
+            if pairs[i] and a.act in OLD_TO_NEW:
+                continue                                  # "BNS 85 (IPC 498A) / BNS 115": 498A already has its partner
             pairs[i] = [(b.act, s) for s in b.sections]
             pairs[i + 1] = [(a.act, s) for s in a.sections]
             old = i if a.act in OLD_TO_NEW else i + 1
@@ -390,7 +412,7 @@ def extract_citations(answer: str, llm: Optional[Callable[[str], str]] = None) -
     citations, other = [], []
     for g, role, paired in zip(groups, roles, pairs):
         for section in g.sections:
-            c = Citation(answer[g.start:g.end], g.start, g.end, g.act, section, g.kind, "regex", role, paired)
+            c = Citation(answer[g.start:g.end], g.start, g.end, g.act, section, g.kind, "regex", role, paired, g.sections)
             (other if g.act == OTHER else citations).append(c)
 
     rejected = []
