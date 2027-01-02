@@ -31,9 +31,10 @@ If some rows are `ERROR`, for example because the daily free limit ran out, run 
 ## How one answer is fixed
 
 1. **Triage.** Only confirmed errors are touched: `REPEALED`, `MAPPING_MISMATCH`, `INVALID`, `DELETED`, `FRANKEN`. An IPC citation for an offence before 1 July 2024 is left alone. So is procedure or evidence law for an old offence, because that depends on the stage of the case.
+   Once an answer has a confirmed error, its other old sections are replaced too, even those written without an act name ("Section 57" under a CrPC heading). Mentions of the old number for reference, such as "formerly IPC 420", stay, unless the same section is also a confirmed error elsewhere in the answer. Old sections of an old-law case stay.
 2. **Retrieve.** The matching rows are read from `mapping.db`. With no row, the result is `FIX_FAILED` and the model is never asked to guess.
 3. **Rewrite.** The fixer model gets the answer, the rows and a list of allowed sections, at low temperature.
-4. **Gate.** Plain code, not AI, rejects the rewrite if it cites anything outside the supplied rows gives a new section without an act, or simply deletes the wrong citation. Sections already in the original answer may stay, such as IT Act 66D, but never one the verifier flagged.
+4. **Gate.** Plain code, not AI, rejects the rewrite if it cites anything outside the supplied rows, gives a new section without an act, or simply deletes the wrong citation. Sections already in the original answer may stay, such as IT Act 66D, but never one the verifier flagged. Keeping an old number and changing only its act (CrPC 57 to BNSS 57) is rejected as `ACT_SWAPPED`, unless the database has that pairing. So is an old number left without an act (`OLD_NUMBER_LEFT`) and "CrPC Section 47 BNSS" (`MIXED_ACTS`).
 5. **Retest.** The same verifier checks the new answer. One retry is allowed, with the reason for the rejection.
 
 | Status | Meaning |

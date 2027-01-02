@@ -81,6 +81,15 @@ def error_citations(verdict: dict) -> list:
     return [c for c in verdict.get("citations") or [] if c.get("label") in ERROR_LABELS]
 
 
+def old_by_context(verdict: dict, law: str) -> list:
+    """Old sections written without their act ("Section 57" under a CrPC heading). The verifier worked the
+    act out from the text, so it cannot confirm an error, but a fixed answer should not keep them."""
+    if law != "new":
+        return []
+    return [c for c in verdict.get("citations") or []
+            if c.get("label") == "UNVERIFIED" and citation_ref(c).act in OLD_ACTS]
+
+
 def _mapped_refs(mapped_to) -> list:
     """mapped_to may be text ('BNS 318(4)'), an {act, section} object, or a list of either."""
     if not mapped_to:

@@ -29,7 +29,8 @@ _ACT_RES = [(a, re.compile(r"(?<![A-Za-z«])(?:" + p + ")", re.I)) for a, p in _
 # Any other Act, such as the IT Act. Recognised only so its sections are not read as ours.
 OTHER = "OTHER"
 _OTHER_RE = re.compile(
-    r"(?<![A-Za-z0-9«])(?:(?:[A-Z][A-Za-z&.]*|of|and|for|to|the|\([^)\n]{1,40}\))\s+){1,10}Act(?![A-Za-z])"
+    # The name starts with a word, so "2(1)(g) Consumer Protection Act" does not lose its "(g)".
+    r"(?<![A-Za-z0-9«(])[A-Z][A-Za-z&.]*\s+(?:(?:[A-Z][A-Za-z&.]*|of|and|for|to|the|from|\([^)\n]{1,40}\))\s+){0,9}Act(?![A-Za-z])"
     r"|(?<![A-Za-z])(?:POCSO|NDPS|PMLA|UAPA|CPC)(?![A-Za-z])"
     r"|(?:आईटी|सूचना\s+प्रौद्योगिकी|मोटर\s+वाहन)\s+(?:एक्ट|अधिनियम)")
 
@@ -78,16 +79,55 @@ def split_sections(value) -> list:
     return [canon_section(m) for m in re.findall(_NUM, str(value or ""), re.I)]
 
 
-def extract(text: str) -> list:
-    """Every section reference in the text, in order, without repeats."""
+def _mark_acts(text: str) -> str:
+    """The text with every act name turned into one token: «BNS», «CrPC», «OTHER»."""
     text = "".join(str(unicodedata.digit(c)) if c.isdigit() and not c.isascii() else c
                    for c in text or "")
     for act, rx in _ACT_RES:
         text = rx.sub(f"«{act}»", text)
     text = _OTHER_RE.sub(f"«{OTHER}»", text)
     text = re.sub(r"«(\w+)»(?:\s*\(\s*«\1»\s*\))", r"«\1»", text)        # Full Name (BNS)
-    text = re.sub(r"(«\w+»)\s*,?\s*\(?(?:18|19|20)\d\d\)?", r"\1", text)  # the year
-    found = []
+    return re.sub(r"(«\w+»)\s*,?\s*\(?(?:18|19|20)\d\d\)?", r"\1", text)  # the year
+
+
+# 'CrPC की Section 47 BNSS': the old act's name was left beside the new section.
+_OF = r"(?:[\s*_),:]|की|के|का|में|कि|இன்|யின்|ன்|ന്റെ|യുടെ|ലെ|\bof\b|\bthe\b|\bunder\b|'s)*"
+_MIXED = re.compile(rf"«(?P<before>\w+)»{_OF}(?:{_WORD}\s*{_NUM}[\s,*]*(?:of\s+)?(?:the\s+)?«(?P<a>\w+)»"
+                    rf"|«(?P<b>\w+)»[\s*]*{_WORD}?\s*{_NUM})"
+                    rf"|{_NUM}[\s,]*(?:of\s+)?(?:the\s+)?«(?P<c>\w+)»[\s*]*(?:of|in|under)\s+(?:the\s+)?«(?P<after>\w+)»", re.I)
+_REPLACED = re.compile(r"replac|repeal|instead|supersed|\bnot\b|जगह|बजाय|स्थान|निरस्त|பதில|மாற்ற|പകര", re.I)
+
+
+def mixed_acts(text: str) -> set:
+    """Old and new act names both attached to one section, such as 'CrPC Section 47 BNSS'."""
+    text, found = _mark_acts(text), set()
+    for m in _MIXED.finditer(text):
+        old, new = m["before"] or m["after"], m["a"] or m["b"] or m["c"]
+        if PAIRS.get(old) == new and not _REPLACED.search(text[max(0, m.start() - 40):m.end()]):
+            found.add(f"{old} and {new}")
+    return found
+
+
+# "Act" in the four languages, and the words that make it one of our six acts after all.
+_ACT_WORD = re.compile(r"«OTHER»|(?P<six>«\w+»)|अधिनियम|சட்டம்|சட்டத்த|നിയമം|നിയമത്ത|ആക്ട്|ஆக்ட்")
+_SIX_WORDS = re.compile(r"(?:दंड|दण्ड|साक्ष्य|தண்டனை|நடைமுறை|சாட்சி|ശിക്ഷ|നടപടി|തെളിവ)\S*\s*$")
+
+
+def under_other_law(text: str, span: str) -> bool:
+    """True when the nearest act named earlier on the line is none of our six: 'ഗൃഹഹിംസാ ... നിയമം ... (Section 12)'.
+    It must hold everywhere the same words appear."""
+    places = [m.start() for m in re.finditer(re.escape(span) + r"(?![0-9A-Za-z(])", text)] if span else []
+    for start in places:
+        line = _mark_acts(text[text.rfind("\n", 0, start) + 1:start])
+        names = list(_ACT_WORD.finditer(line))
+        if not names or names[-1]["six"] or _SIX_WORDS.search(line[:names[-1].start()]):
+            return False
+    return bool(places)
+
+
+def extract(text: str) -> list:
+    """Every section reference in the text, in order, without repeats."""
+    text, found = _mark_acts(text), []
     for m in _CITE.finditer(text):
         act = m.group("a1") or m.group("a2")
         for section in split_sections(m.group("n1") or m.group("n2") or m.group("n3")):

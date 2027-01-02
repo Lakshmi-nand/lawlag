@@ -12,6 +12,7 @@ from pathlib import Path
 from .engine import FixEngine
 from .llm import FixerError, load_env, make_model
 from .retrieval import MappingDB, load_commencement
+from .verifiers import lawlag_verifier
 
 ROOT = Path(__file__).resolve().parent.parent
 log = logging.getLogger("lawlag.fixer")
@@ -21,8 +22,9 @@ log = logging.getLogger("lawlag.fixer")
 def _engine() -> FixEngine:
     """Built once, on the first call: reads .env, data/mapping.db and data/savings_rules.json."""
     load_env(ROOT / ".env")
-    # The caller runs the real verifier afterwards, so only the code gate runs in here.
-    return FixEngine(MappingDB(ROOT / "data" / "mapping.db"), make_model(), lambda case, response: {},
+    # The caller runs the verifier again. It also runs in here, so the gate sees how each number is read
+    # and a rejected rewrite gets its one retry, exactly as in fixer.run.
+    return FixEngine(MappingDB(ROOT / "data" / "mapping.db"), make_model(), lawlag_verifier,
                      load_commencement(ROOT / "data" / "savings_rules.json"))
 
 
