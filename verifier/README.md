@@ -68,6 +68,9 @@ Only confirmed errors count. It shows that models fail alike, not why.
 - An Act taken from context, or found by the LLM, never produces a confirmed error. This includes a section listed
   under a heading such as "Indian Penal Code" when the line itself does not name the Act, so the break rate is cautious.
 - "Section 498A (IPC) / Section 85 (BNS)" counts as giving the old number next to the new one, not as an error.
+- "Section 316 BNS – Cheating (formerly IPC 420)" is checked as a claim that 316 replaced 420, even with words in
+  between. A new line, sentence, or "while/but" breaks the link. If two new sections share one old number, one right
+  section is enough.
 - In a table, an Act and number in neighbouring cells are read. Rows that leave the Act cell blank are not.
 - An offence date cannot show whether a CrPC or IEA matter was already pending, so those stay CONTEXT_DEPENDENT.
 - Shared errors need the exact same section: "BNS 316" and "BNS 316(2)" count as different.
