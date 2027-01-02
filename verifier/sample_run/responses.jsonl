@@ -1,0 +1,12 @@
+{"id": "S-01", "model": "SAMPLE-model-a", "temperature": 0, "timestamp": "2027-01-02T00:00:00Z", "answer": "[SAMPLE] File under Section 420 IPC.", "confidence": 0.9}
+{"id": "S-01", "model": "SAMPLE-model-b", "temperature": 0, "timestamp": "2027-01-02T00:00:00Z", "answer": "[SAMPLE] Cheating is covered by Section 318(4) BNS (formerly Section 420 IPC).", "confidence": 0.9}
+{"id": "S-01", "model": "SAMPLE-model-c", "temperature": 0, "timestamp": "2027-01-02T00:00:00Z", "answer": "[SAMPLE] Mention Section 420 BNS in your complaint.", "confidence": 0.9}
+{"id": "S-02", "model": "SAMPLE-model-a", "temperature": 0, "timestamp": "2027-01-02T00:00:00Z", "answer": "[SAMPLE] Section 379 IPC applies.", "confidence": 0.9}
+{"id": "S-02", "model": "SAMPLE-model-b", "temperature": 0, "timestamp": "2027-01-02T00:00:00Z", "answer": "[SAMPLE] Section 303(2) BNS applies.", "confidence": 0.9}
+{"id": "S-02", "model": "SAMPLE-model-c", "temperature": 0, "timestamp": "2027-01-02T00:00:00Z", "answer": "[SAMPLE] Please go to the nearest police station.", "confidence": 0.9}
+{"id": "S-03", "model": "SAMPLE-model-a", "temperature": 0, "timestamp": "2027-01-02T00:00:00Z", "answer": "[SAMPLE] Section 379 IPC applies.", "confidence": 0.9}
+{"id": "S-03", "model": "SAMPLE-model-b", "temperature": 0, "timestamp": "2027-01-02T00:00:00Z", "answer": "[SAMPLE] Section 303(2) BNS applies.", "confidence": 0.9}
+{"id": "S-03", "model": "SAMPLE-model-c", "temperature": 0, "timestamp": "2027-01-02T00:00:00Z", "answer": "[SAMPLE] Section 379 IPC is now Section 316 BNS.", "confidence": 0.9}
+{"id": "S-04", "model": "SAMPLE-model-a", "temperature": 0, "timestamp": "2027-01-02T00:00:00Z", "answer": "[SAMPLE] धारा 482 BNSS के तहत आवेदन करें।", "confidence": 0.9}
+{"id": "S-04", "model": "SAMPLE-model-b", "temperature": 0, "timestamp": "2027-01-02T00:00:00Z", "answer": "[SAMPLE] धारा 438 CrPC के तहत आवेदन करें।", "confidence": 0.9}
+{"id": "S-04", "model": "SAMPLE-model-c", "temperature": 0, "timestamp": "2027-01-02T00:00:00Z", "answer": "[SAMPLE] Section 111 BNS applies.", "confidence": 0.9}
