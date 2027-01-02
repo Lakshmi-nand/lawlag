@@ -21,8 +21,9 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, RedirectResponse, Response
 
+from verifier.extract import PARTNER
 from verifier.temporal import open_rules
-from verifier.verify import CONFIRMED_ERRORS, open_db, verify_answer
+from verifier.verify import CONFIRMED_ERRORS, open_db, same_or_parent, verify_answer
 
 from . import engines
 from .schemas import (Checked, CitationOut, EvaluateRequest, EvaluateResponse, FixRequest, FixResponse,
@@ -84,8 +85,22 @@ def check(answer: str, offence_date) -> tuple:
                            has_error=any(c.confirmed_error for c in citations))
 
 
-def passes(result: dict) -> tuple:
+def swapped_acts(before: list, after: list) -> list:
+    """Sections that kept their old number and only changed Act, such as CrPC 57 coming back as BNSS 57.
+
+    BNSS 57 exists, so the verifier alone would call it CURRENT. It is right only if the database maps
+    some section of the first answer to it, or if the first answer already cited it."""
+    cited = {(c["act"], c["section"]) for c in before}
+    mapped = [m.split(" ", 1) for c in before if c["mapped_to"] for m in c["mapped_to"].split(", ")]
+    return sorted({f"{c['act']} {c['section']}" for c in after
+                   if (PARTNER.get(c["act"]), c["section"]) in cited and (c["act"], c["section"]) not in cited
+                   and not any(a == c["act"] and same_or_parent(c["section"], s) for a, s in mapped)})
+
+
+def passes(result: dict, before: list) -> tuple:
     """The FIX_FAILED gate. A fix passes only if it relies on a section and every one it relies on holds up."""
+    if swapped := swapped_acts(before, result["citations"]):
+        return False, f"The rewritten answer kept an old section number and only changed the Act: {', '.join(swapped)}."
     if any(c["label"] in CONFIRMED_ERRORS for c in result["citations"]):
         return False, "The rewritten answer still has a confirmed citation error."
     if not any(c["role"] == "asserted" for c in result["citations"]):
@@ -135,9 +150,9 @@ def fix(body: FixRequest) -> FixResponse:
     if not before.has_error:
         return FixResponse(status="NOT_NEEDED", reason="The answer has no confirmed citation error.", before=before,
                            fixed_answer=None, citations=[], response_label=None, sample_data=is_sample())
-    fixed = engines.fix_answer(body.question, body.answer, body.offence_date,
-                               [c.model_dump() for c in before.citations])
+    cited = [c.model_dump() for c in before.citations]
+    fixed = engines.fix_answer(body.question, body.answer, body.offence_date, cited)
     result, after = check(fixed, body.offence_date)
-    ok, reason = passes(result)
+    ok, reason = passes(result, cited)
     return FixResponse(status="FIXED" if ok else "FIX_FAILED", reason=reason, before=before, fixed_answer=fixed,
                        citations=after.citations, response_label=after.response_label, sample_data=is_sample())
